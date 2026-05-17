@@ -1,0 +1,15 @@
+# Otterly project context
+This is the Otterly Philippines-first ADHD mobile app per docs/tinystep-prd.md.
+Product was previously called TinyStep, now finalized as Otterly.
+
+- Read docs/tinystep-prd.md for PRD
+- Read docs/tinystep-decisions-log.md for D1-D22 decisions
+- Project brain is gbrain (Supabase), NOT fernando-brain
+- Apply Fernando's house style strictly
+- Customer-facing copy must run through fernando-adhd-ph-filter before commit
+
+## Methodology overlap rules
+- Use gstack /office-hours for product framing, NOT superpowers brainstorming
+- Use superpowers writing-plans for task plans, NOT mattpocock /to-prd
+- Use superpowers subagent-driven-development for heavy sprints, mattpocock /tdd for small fixes
+- Escalate debugging: mattpocock /diagnose → gstack /investigate → superpowers systematic-debugging
