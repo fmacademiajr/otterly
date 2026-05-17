@@ -20,12 +20,17 @@ comment on table public.profiles is
   'One row per Otterly user. id matches auth.users.id. display_name captured at onboarding (Phase 1 name screen).';
 
 -- 2. updated_at autoupdate trigger
+-- Explicit search_path = '' per /cso audit (docs/architecture/phase1-cso-audit.md).
+-- Forces fully-qualified pg_catalog.now() so a future malicious schema cannot
+-- intercept symbols. Function is invoker-rights (no SECURITY DEFINER) so it
+-- runs with the caller's RLS permissions.
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
-  new.updated_at = now();
+  new.updated_at = pg_catalog.now();
   return new;
 end;
 $$;
