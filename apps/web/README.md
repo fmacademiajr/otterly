@@ -4,11 +4,11 @@ Static single-page site plus a Cloudflare Pages Function that captures emails to
 
 ## Files
 
-- `index.html` — the page (mobile-first, ~190 lines including styles and script)
-- `functions/waitlist.ts` — Cloudflare Pages Function at `/waitlist`. Forwards emails to Resend Audiences API.
-- `images/` — persona portraits used in the Who-it-is-for section
-- `_redirects` — Cloudflare Pages redirect rules (empty by default)
-- `package.json` — local dev script
+- `index.html`: the page (mobile-first, ~190 lines including styles and script)
+- `functions/waitlist.ts`: Cloudflare Pages Function at `/waitlist`. Forwards emails to Resend Audiences API.
+- `images/`: persona portraits used in the Who-it-is-for section
+- `_redirects`: Cloudflare Pages redirect rules (empty by default)
+- `package.json`: local dev script
 
 ## Before first deploy
 
