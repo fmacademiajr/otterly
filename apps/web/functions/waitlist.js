@@ -1,31 +1,26 @@
 // Cloudflare Pages Function. Reachable at /waitlist on getotterly.com.
 // Same-domain endpoint so no CORS needed from the marketing page.
 //
-// Secrets required (set in Cloudflare Pages dashboard → Settings → Environment variables):
+// Secrets required (set in Cloudflare Pages dashboard, Settings > Environment variables):
 //   RESEND_API_KEY        from resend.com/api-keys
 //   RESEND_AUDIENCE_ID    UUID of the "Otterly Waitlist" audience created
 //                         once in resend.com/audiences
 
-interface Env {
-  RESEND_API_KEY: string;
-  RESEND_AUDIENCE_ID: string;
-}
-
-const CORS_HEADERS: Record<string, string> = {
+const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
   "Access-Control-Max-Age": "86400",
 };
 
-function json(status: number, body: Record<string, unknown>): Response {
+function json(status, body) {
   return new Response(JSON.stringify(body), {
     status,
     headers: { "Content-Type": "application/json", ...CORS_HEADERS },
   });
 }
 
-function isValidEmail(value: unknown): value is string {
+function isValidEmail(value) {
   return (
     typeof value === "string" &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) &&
@@ -33,7 +28,7 @@ function isValidEmail(value: unknown): value is string {
   );
 }
 
-export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
+export const onRequest = async ({ request, env }) => {
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: CORS_HEADERS });
   }
@@ -47,7 +42,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
     });
   }
 
-  let payload: { email?: unknown };
+  let payload;
   try {
     payload = await request.json();
   } catch {
@@ -85,7 +80,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
   let resendError = "Could not save right now. Try again in a minute.";
   try {
     const parsed = JSON.parse(text);
-    if (parsed?.message && typeof parsed.message === "string") {
+    if (parsed && typeof parsed.message === "string") {
       resendError = parsed.message;
     }
   } catch {
