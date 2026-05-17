@@ -1,4 +1,7 @@
 import { supabase } from './supabase';
+import { validateDisplayName } from './profile-validators';
+
+export { validateDisplayName };
 
 export type Profile = {
   id: string;
@@ -6,18 +9,6 @@ export type Profile = {
   created_at: string;
   updated_at: string;
 };
-
-// Trim and validate a display name. Mirrors the SQL check constraint.
-export function validateDisplayName(raw: string): { ok: true; value: string } | { ok: false; error: string } {
-  const trimmed = raw.trim();
-  if (trimmed.length === 0) {
-    return { ok: false, error: 'Please tell me what to call you.' };
-  }
-  if (trimmed.length > 50) {
-    return { ok: false, error: 'Keep it under 50 characters.' };
-  }
-  return { ok: true, value: trimmed };
-}
 
 // Upsert the current user's profile row. RLS ensures the user can only write their own.
 export async function saveDisplayName(userId: string, displayName: string): Promise<Profile> {
