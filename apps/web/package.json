@@ -1,0 +1,10 @@
+{
+  "name": "@otterly/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Otterly waitlist landing page. Plain HTML/CSS/JS, deploys to Cloudflare Pages.",
+  "scripts": {
+    "dev": "bunx serve .",
+    "preview": "bunx serve ."
+  }
+}

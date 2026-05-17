@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects. Single-page static site so no rewrites needed.
+# Force https on the apex if you point a custom domain that has http traffic.
+# http://otterly.app/* https://otterly.app/:splat 301
