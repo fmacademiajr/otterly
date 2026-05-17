@@ -1,0 +1,21 @@
+{
+  "name": "otterly",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Otterly — Philippines-first ADHD mobile app. Body-doubling and task-shrinking. Monorepo root.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "echo 'Use bun --cwd apps/mobile start to run the Expo app'",
+    "typecheck": "bun run --filter '*' typecheck",
+    "lint": "bun run --filter '*' lint"
+  },
+  "engines": {
+    "bun": ">=1.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
