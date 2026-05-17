@@ -1,89 +1,69 @@
 # Otterly waitlist landing page
 
-Static single-page site. Plain HTML, CSS, vanilla JS. Deploys to Cloudflare Pages by dragging the folder into the dashboard. Wires to a Supabase Edge Function that adds emails to a Resend Audience.
+Static single-page site plus a Cloudflare Pages Function that captures emails to a Resend Audience. Deploys to Cloudflare Pages.
 
 ## Files
-- `index.html`: the page (mobile-first, ~190 lines including styles and script)
-- `_redirects`: Cloudflare Pages redirect rules (empty by default)
-- `package.json`: local dev script (`bun run dev` serves on localhost)
+
+- `index.html` — the page (mobile-first, ~190 lines including styles and script)
+- `functions/waitlist.ts` — Cloudflare Pages Function at `/waitlist`. Forwards emails to Resend Audiences API.
+- `images/` — persona portraits used in the Who-it-is-for section
+- `_redirects` — Cloudflare Pages redirect rules (empty by default)
+- `package.json` — local dev script
 
 ## Before first deploy
 
 ### 1. Create the Resend Audience
-1. Sign up at https://resend.com if not already.
-2. Verify your sending domain (otterly.app or whichever you own). Without verification Resend will not let you send confirmation emails later.
-3. Go to Audiences in the dashboard. Create one named exactly `Otterly Waitlist`.
-4. Copy the audience UUID from the URL or the audience detail page.
-5. Generate an API key at https://resend.com/api-keys. Scope: Full access OR limited to the audience.
-6. Save both values to your password manager. Do NOT paste them into chat or commit them.
 
-### 2. Set Supabase secrets
+1. Sign up at https://resend.com if not already
+2. Sidebar → Audiences → Create audience → name it exactly `Otterly Waitlist`
+3. Copy the audience UUID from the URL or audience detail page
+4. Sidebar → API Keys → Create API Key. Permission: Full access (or scoped to Audiences if Resend offers granular permissions)
+5. Save both values to your password manager. Do NOT paste them anywhere insecure
+6. (Optional, only needed when you want to SEND emails to the audience): verify your sending domain in Resend by adding the DNS records to Cloudflare. Not needed to ADD contacts.
 
-The Otterly app Supabase project must exist (separate from gbrain). See `supabase/README.md` if not yet provisioned. Once it exists and you are linked:
+### 2. Set Cloudflare Pages secrets
 
-```bash
-bunx supabase secrets set RESEND_API_KEY="<your-api-key>"
-bunx supabase secrets set RESEND_AUDIENCE_ID="<audience-uuid>"
-```
+1. Cloudflare dashboard → Workers & Pages → your `otterly-waitlist` project
+2. Settings → Environment variables → Production
+3. Add variable `RESEND_API_KEY`, paste the value, click "Encrypt" so it is treated as a secret
+4. Add variable `RESEND_AUDIENCE_ID`, paste the audience UUID, encrypt as well
+5. Save
 
-The CLI reads the value silently if you omit the `=`. Even cleaner:
+The function reads `env.RESEND_API_KEY` and `env.RESEND_AUDIENCE_ID` at runtime. Cloudflare injects them per request.
 
-```bash
-bunx supabase secrets set RESEND_API_KEY
-# (paste value, press Enter)
-```
+### 3. Deploy
 
-### 3. Deploy the Edge Function
+Drag the `apps/web/` folder onto the Cloudflare Pages upload zone, OR (if you connected Git) push to `main`. Cloudflare detects the `functions/` directory automatically and compiles `waitlist.ts` into an edge function.
 
-```bash
-bunx supabase functions deploy waitlist
-```
-
-Verify with:
+After deploy, test:
 
 ```bash
-curl -X POST "https://<your-otterly-app-ref>.supabase.co/functions/v1/waitlist" \
+curl -X POST https://getotterly.com/waitlist \
   -H "Content-Type: application/json" \
   -d '{"email":"test@example.com"}'
 ```
 
-You should get `{"success":true}`. Open the Resend Audiences dashboard. The test email should appear in the list.
+Expect `{"success":true}`. Open Resend Audiences dashboard, the test email is in the list.
 
-### 4. Set the endpoint in index.html
+## Local preview
 
-Open `index.html` and change:
-
-```js
-const ENDPOINT = (window.OTTERLY_WAITLIST_ENDPOINT) || "https://YOUR-OTTERLY-APP-REF.supabase.co/functions/v1/waitlist";
+```bash
+cd apps/web
+bunx serve .
 ```
 
-Replace `YOUR-OTTERLY-APP-REF` with your real Supabase project ref. Save.
+The page renders but the form will fail when submitting against a local server (no functions runtime locally). For end-to-end testing, deploy to a preview Pages URL.
 
-## Deploy to Cloudflare Pages
+## Custom domain
 
-### Option A: drag-and-drop (fastest)
-1. Cloudflare dashboard → Workers and Pages → Create application → Pages → Upload assets.
-2. Project name: `otterly-waitlist`.
-3. Drag the `apps/web/` folder into the upload area. Skip the `package.json` if Cloudflare flags it; the page is fully static.
-4. Click Deploy. You get a URL like `otterly-waitlist.pages.dev`.
+Already pointed: `getotterly.com` → otterly-waitlist Pages project. DNS records live at Cloudflare. HTTPS automatic.
 
-### Option B: from GitHub (recommended for ongoing edits)
-1. Cloudflare dashboard → Workers and Pages → Create application → Pages → Connect to Git.
-2. Pick the `fmacademiajr/otterly` repo.
-3. Build settings:
-   - Production branch: `main`
-   - Build command: (leave empty)
-   - Build output directory: `apps/web`
-4. Save and deploy. Every push to `main` re-deploys.
-
-## Point a custom domain
-
-In Cloudflare Pages → your project → Custom domains → Set up a custom domain.
-
-If the domain is registered at Cloudflare, the DNS records auto-add. If elsewhere, you need to point the apex (`otterly.app`) or subdomain (`www.otterly.app`) to the Cloudflare Pages CNAME they show you. Wait up to 24 hours for global propagation, usually live in minutes.
-
-After the custom domain is live, optionally uncomment the http→https redirect in `_redirects`.
+To add `www.getotterly.com`: Pages project → Custom domains → Set up a custom domain → enter `www.getotterly.com` → Cloudflare adds CNAME automatically. Pages will redirect www to apex.
 
 ## House style note
 
 Copy on this page passed `fernando-adhd-ph-filter`. No streak language, no shame, no fire emoji. If you edit the page, run any new user-facing string through the filter before commit.
+
+## Alternative backend (deprecated for this page)
+
+`supabase/functions/waitlist/index.ts` is a Supabase Edge Function variant of the same logic. It is kept in the repo because the same pattern is useful inside the Otterly app (in-app feedback capture, etc) but the waitlist marketing page uses the Cloudflare Pages Function above to avoid a Supabase project dependency for a static-marketing endpoint.
