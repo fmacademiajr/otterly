@@ -3,186 +3,120 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#FAFAFA">
+  <meta name="theme-color" content="#fbf9f8">
   <meta name="description" content="Body-doubling for ADHD brains, on your phone. Philippines-first. Launching 2026.">
   <meta property="og:title" content="Otterly. Body-doubling for ADHD brains">
   <meta property="og:description" content="The app that sits with you while you start hard tasks. Philippines-first. Launching 2026.">
   <meta property="og:type" content="website">
   <title>Otterly. Body-doubling for ADHD brains</title>
-  <style>
-    /* Tokens mirror packages/design-system/src/tokens. Keep in sync. */
-    :root {
-      --bg: #FFFFFF;
-      --surface: #FAFAFA;
-      --surface-muted: #F4F4F5;
-      --border: #E4E4E7;
-      --text: #18181B;
-      --text-muted: #52525B;
-      --text-subtle: #71717A;
-      --text-on-primary: #FFFFFF;
-      --primary: #5E8B82;
-      --primary-active: #3F605B;
-      --danger: #A04848;
-      --radius: 8px;
-      --space-sm: 8px;
-      --space-md: 12px;
-      --space-base: 16px;
-      --space-lg: 24px;
-      --space-xl: 32px;
-      --space-2xl: 48px;
-      --space-3xl: 64px;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 16px;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    main {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
-    }
-    section { margin-bottom: var(--space-3xl); }
-    section:last-of-type { margin-bottom: var(--space-2xl); }
-    h1 {
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.2;
-      margin: 0 0 var(--space-base);
-      letter-spacing: -0.01em;
-    }
-    h2 {
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-subtle);
-      margin: 0 0 var(--space-base);
-    }
-    h3 {
-      font-size: 18px;
-      font-weight: 600;
-      margin: 0 0 var(--space-sm);
-      color: var(--text);
-    }
-    p { margin: 0 0 var(--space-base); color: var(--text); }
-    .subhead {
-      font-size: 18px;
-      color: var(--text-muted);
-      margin: 0 0 var(--space-xl);
-    }
-    .lede { color: var(--text); font-size: 16px; }
-    .muted { color: var(--text-muted); }
-    .feature {
-      padding: var(--space-base);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: var(--space-md);
-    }
-    .feature p { margin: 0; color: var(--text-muted); }
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-      margin-bottom: var(--space-md);
-    }
-    input[type="email"] {
-      font: inherit;
-      padding: 14px var(--space-base);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-      color: var(--text);
-      width: 100%;
-      -webkit-appearance: none;
-    }
-    input[type="email"]:focus {
-      outline: 2px solid var(--primary);
-      outline-offset: 1px;
-      border-color: transparent;
-    }
-    button {
-      font: inherit;
-      font-weight: 600;
-      padding: 14px var(--space-base);
-      background: var(--primary);
-      color: var(--text-on-primary);
-      border: none;
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: background 120ms ease;
-    }
-    button:hover { background: var(--primary-active); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .status {
-      font-size: 14px;
-      min-height: 20px;
-      margin: 0;
-    }
-    .status.ok { color: var(--primary-active); }
-    .status.err { color: var(--danger); }
-    footer {
-      padding-top: var(--space-xl);
-      border-top: 1px solid var(--border);
-      font-size: 14px;
-      color: var(--text-subtle);
-    }
-    .sr-only { position: absolute; left: -9999px; }
-    @media (min-width: 480px) {
-      h1 { font-size: 36px; }
-      form { flex-direction: row; }
-      form > input[type="email"] { flex: 1; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#37645c",
+            "primary-container": "#507d74",
+            "primary-fixed-dim": "#a1d0c6",
+            background: "#fbf9f8",
+            surface: "#fbf9f8",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f6f3f2",
+            "surface-container": "#f0eded",
+            "on-surface": "#1b1c1c",
+            "on-surface-variant": "#404846",
+            "on-primary": "#ffffff",
+            outline: "#707976",
+            "outline-variant": "#c0c8c5",
+            error: "#ba1a1a",
+            success: "#3F605B",
+          },
+          fontFamily: { sans: ["Inter", "system-ui", "-apple-system", "sans-serif"] },
+          fontSize: {
+            "hero-mobile": ["28px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "hero": ["44px", { lineHeight: "1.1", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "section-header": ["12px", { lineHeight: "1.2", letterSpacing: "0.08em", fontWeight: "700" }],
+          },
+        },
+      },
+    };
+  </script>
 </head>
-<body>
-  <main>
-    <section class="hero">
-      <h1>Body-doubling for ADHD brains, on your phone.</h1>
-      <p class="subhead">The app that sits with you while you start hard tasks. Philippines-first. Launching 2026.</p>
-      <form id="waitlist">
-        <label for="email" class="sr-only">Email</label>
-        <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com">
-        <button type="submit" id="submit">Join the waitlist</button>
+<body class="bg-background text-on-surface antialiased font-sans min-h-screen flex flex-col">
+  <header class="bg-background/90 backdrop-blur-sm border-b border-outline-variant/30 sticky top-0 z-50">
+    <div class="flex justify-between items-center w-full px-5 md:px-6 h-16 max-w-3xl mx-auto">
+      <span class="text-base font-bold tracking-tight text-primary">Otterly</span>
+      <a href="#waitlist" class="text-sm font-medium text-on-primary bg-primary hover:bg-primary-container transition-colors px-4 py-2 rounded-full hidden md:inline-block">Join waitlist</a>
+    </div>
+  </header>
+
+  <main class="flex-grow w-full max-w-3xl mx-auto px-5 md:px-6 pt-10 md:pt-16 pb-10 flex flex-col gap-y-16 md:gap-y-20">
+    <section class="flex flex-col gap-6 pt-2 md:pt-6">
+      <h1 class="text-hero-mobile md:text-hero text-on-surface max-w-2xl">Body-doubling for ADHD brains, on your phone.</h1>
+      <p class="text-lg text-on-surface-variant max-w-xl leading-relaxed">The app that sits with you while you start hard tasks. Philippines-first. Launching 2026.</p>
+      <form id="waitlist" class="flex flex-col sm:flex-row gap-3 max-w-md mt-2">
+        <label for="email" class="sr-only">Email address</label>
+        <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" class="flex-grow border border-outline-variant bg-white rounded-lg px-4 py-3 text-base text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+        <button id="submit" type="submit" class="bg-primary text-on-primary text-sm font-semibold px-6 py-3 rounded-lg hover:bg-primary-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background whitespace-nowrap">Join the waitlist</button>
       </form>
-      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p id="status" role="status" aria-live="polite" class="text-sm min-h-[20px]"></p>
     </section>
 
-    <section>
-      <h2>What body-doubling is</h2>
-      <p class="lede">Body-doubling is the ADHD trick of having someone in the room while you work. Their presence makes hard tasks easier to start. Otterly puts that companion in your pocket. No camera, no judgment.</p>
+    <section class="flex flex-col gap-3 max-w-2xl">
+      <h2 class="text-section-header text-outline uppercase">What body-doubling is</h2>
+      <p class="text-base text-on-surface leading-relaxed">Body-doubling is the ADHD trick of having someone in the room while you work. Their presence makes hard tasks easier to start. Otterly puts that companion in your pocket. No camera, no judgment.</p>
     </section>
 
-    <section>
-      <h2>Two things, one app</h2>
-      <div class="feature">
-        <h3>Task Shrinker</h3>
-        <p>Type "do the laundry" or "finish the deck." Otterly breaks it into 3 to 12 tiny steps you can start in 30 seconds. One-tap timer on each step.</p>
+    <section class="flex flex-col gap-5 max-w-3xl">
+      <h2 class="text-section-header text-outline uppercase">Two things, one app</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 shadow-sm flex flex-col gap-3">
+          <h3 class="text-base font-bold text-on-surface">Task Shrinker</h3>
+          <p class="text-base text-on-surface-variant leading-relaxed">Type "do the laundry" or "finish the deck." Otterly breaks it into 3 to 12 tiny steps you can start in 30 seconds. One-tap timer on each step.</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 shadow-sm flex flex-col gap-3">
+          <h3 class="text-base font-bold text-on-surface">Body Double Room</h3>
+          <p class="text-base text-on-surface-variant leading-relaxed">One tap into a quiet room. An AI companion says hello, asks your goal, then sits with you. Ask for a check-in or stay silent.</p>
+        </div>
       </div>
-      <div class="feature">
-        <h3>Body Double Room</h3>
-        <p>One tap into a quiet room. An AI companion says hello, asks your goal, then sits with you. Ask for a check-in or stay silent.</p>
+    </section>
+
+    <section class="flex flex-col gap-5 max-w-3xl">
+      <h2 class="text-section-header text-outline uppercase">Who it is for</h2>
+      <p class="text-base text-on-surface leading-relaxed max-w-2xl">For Filipino professionals figuring it out through TikTok and Reddit. For developers and parents diagnosed late. For anyone who has stared at a small task and could not start.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+        <figure class="flex flex-col gap-2">
+          <img src="images/persona-mika.jpg" alt="A Filipino marketing coordinator working at a sunlit desk" class="w-full aspect-[4/5] object-cover rounded-lg" loading="lazy" onerror="this.style.display='none'">
+          <figcaption class="text-sm text-on-surface-variant">Filipino professionals self-identifying through TikTok.</figcaption>
+        </figure>
+        <figure class="flex flex-col gap-2">
+          <img src="images/persona-jordan.jpg" alt="A software developer working from a quiet home office" class="w-full aspect-[4/5] object-cover rounded-lg" loading="lazy" onerror="this.style.display='none'">
+          <figcaption class="text-sm text-on-surface-variant">Developers diagnosed in adulthood.</figcaption>
+        </figure>
+        <figure class="flex flex-col gap-2">
+          <img src="images/persona-sarah.jpg" alt="A parent working at a kitchen table with a child nearby" class="w-full aspect-[4/5] object-cover rounded-lg" loading="lazy" onerror="this.style.display='none'">
+          <figcaption class="text-sm text-on-surface-variant">Parents diagnosed late, often after a child was.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section>
-      <h2>Who it is for</h2>
-      <p class="muted">For Filipino professionals figuring it out through TikTok and Reddit. For developers and parents diagnosed late. For anyone who has stared at a small task and could not start.</p>
+    <section class="flex flex-col gap-3 max-w-2xl">
+      <h2 class="text-section-header text-outline uppercase">What is different</h2>
+      <p class="text-base text-on-surface leading-relaxed">Most body-double apps need a scheduled session with a stranger, video on, US dollar pricing. Otterly is on-demand, silent by default, and priced in pesos. No streaks to break. No shame nudges. One founder making the app he wished existed at 2 AM with a deadline.</p>
     </section>
-
-    <section>
-      <h2>What is different</h2>
-      <p class="muted">Most body-double apps need a scheduled session with a stranger, video on, US dollar pricing. Otterly is on-demand, silent by default, and priced in pesos. No streaks to break. No shame nudges. One founder making the app he wished existed at 2 AM with a deadline.</p>
-    </section>
-
-    <footer>Built by Fernando Academia Jr., 16 years in Digital Marketing and MarTech. Manila, Philippines.</footer>
   </main>
+
+  <footer class="bg-background border-t border-outline-variant/50 mt-auto">
+    <div class="w-full px-5 md:px-6 py-10 max-w-3xl mx-auto flex flex-col md:flex-row justify-between items-start gap-6">
+      <div class="flex flex-col gap-2">
+        <span class="text-sm font-bold text-on-surface">Otterly</span>
+        <p class="text-sm text-on-surface-variant max-w-md">Built by Fernando Academia Jr., 16 years in Digital Marketing and MarTech. Manila, Philippines.</p>
+        <p class="text-xs text-on-surface-variant mt-3">&copy; 2026 Otterly.</p>
+      </div>
+    </div>
+  </footer>
+
   <script>
     const ENDPOINT = (window.OTTERLY_WAITLIST_ENDPOINT) || "https://YOUR-OTTERLY-APP-REF.supabase.co/functions/v1/waitlist";
     const form = document.getElementById("waitlist");
@@ -192,14 +126,15 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       status.textContent = "";
-      status.className = "status";
+      status.className = "text-sm min-h-[20px]";
       const email = input.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         status.textContent = "That email looks off. Check it and try again.";
-        status.className = "status err";
+        status.className = "text-sm min-h-[20px] text-error";
         return;
       }
       btn.disabled = true;
+      btn.classList.add("opacity-50", "cursor-not-allowed");
       const original = btn.textContent;
       btn.textContent = "Saving...";
       try {
@@ -211,17 +146,18 @@
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
           status.textContent = data.error || "Could not save right now. Try again in a minute.";
-          status.className = "status err";
+          status.className = "text-sm min-h-[20px] text-error";
         } else {
           status.textContent = "You are on the list.";
-          status.className = "status ok";
+          status.className = "text-sm min-h-[20px] text-success";
           input.value = "";
         }
       } catch (err) {
         status.textContent = "Network is being uncooperative. Try again in a minute.";
-        status.className = "status err";
+        status.className = "text-sm min-h-[20px] text-error";
       } finally {
         btn.disabled = false;
+        btn.classList.remove("opacity-50", "cursor-not-allowed");
         btn.textContent = original;
       }
     });
