@@ -12,6 +12,10 @@
   "dependencies": {
     "@otterly/design-system": "workspace:*",
     "@otterly/types": "workspace:*",
+    "@supabase/supabase-js": "^2.50.0",
+    "@react-native-async-storage/async-storage": "2.1.2",
+    "react-native-url-polyfill": "^2.0.0",
+    "expo-secure-store": "~14.0.1",
     "@expo/vector-icons": "^15.0.3",
     "@react-navigation/native": "^7.1.8",
     "expo": "~54.0.33",
@@ -32,6 +36,7 @@
     "react-native-web": "~0.21.0"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "@types/react": "~19.1.0",
     "react-test-renderer": "19.1.0",
     "typescript": "~5.9.2"
