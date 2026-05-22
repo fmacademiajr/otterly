@@ -51,7 +51,7 @@ Expected: completes without errors. No new lockfile changes — if `bun.lock` en
 
 - [ ] **Step 5: Run the existing test suite as a baseline**
 
-Run: `bun --cwd apps/mobile test`
+Run: `cd apps/mobile && bun test && cd -` (the project uses Bun's built-in test runner directly — there is no `test` script in `apps/mobile/package.json`)
 Expected: 11 pass, 0 fail (the `validateDisplayName` suite shipped in `9a0bca6`). If any test fails here, stop — something regressed and you need to fix the baseline before continuing.
 
 ---
@@ -610,7 +610,7 @@ Expected: `nothing to commit, working tree clean` (all fixes from Task 11 and th
 
 - [ ] **Step 3: Run the test suite one more time**
 
-Run: `bun --cwd apps/mobile test`
+Run: `cd apps/mobile && bun test && cd -` (the project uses Bun's built-in test runner directly — there is no `test` script in `apps/mobile/package.json`)
 Expected: 11/11 still passing (plus any regression tests added in Task 11). If anything is failing, stop — fix before pushing.
 
 - [ ] **Step 4: Run typecheck one more time**
