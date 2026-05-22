@@ -51,6 +51,9 @@ Thumbs.db
 supabase/.branches/
 supabase/.temp/
 
+# Cloudflare Wrangler local state
+.wrangler/
+
 # Test coverage
 coverage/
 .nyc_output/

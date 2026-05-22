@@ -1,49 +1,67 @@
 # Otterly waitlist landing page
 
-Static single-page site plus a Cloudflare Pages Function that captures emails to a Resend Audience. Deploys to Cloudflare Pages.
+Static single-page site (Cloudflare Pages) plus a Cloudflare Worker that captures emails to a Resend Audience.
 
 ## Files
 
-- `index.html`: the page (mobile-first, ~190 lines including styles and script)
-- `functions/waitlist.ts`: Cloudflare Pages Function at `/waitlist`. Forwards emails to Resend Audiences API.
+- `index.html`: the page (mobile-first). Form posts to the Worker URL.
 - `images/`: persona portraits used in the Who-it-is-for section
-- `_redirects`: Cloudflare Pages redirect rules (empty by default)
+- `_redirects`: Cloudflare Pages redirect rules
 - `package.json`: local dev script
 
-## Before first deploy
+The Worker lives at `../waitlist-worker/` (separate apps folder, not part of the Pages deploy).
 
-### 1. Create the Resend Audience
+## Architecture
 
-1. Sign up at https://resend.com if not already
-2. Sidebar → Audiences → Create audience → name it exactly `Otterly Waitlist`
-3. Copy the audience UUID from the URL or audience detail page
-4. Sidebar → API Keys → Create API Key. Permission: Full access (or scoped to Audiences if Resend offers granular permissions)
-5. Save both values to your password manager. Do NOT paste them anywhere insecure
-6. (Optional, only needed when you want to SEND emails to the audience): verify your sending domain in Resend by adding the DNS records to Cloudflare. Not needed to ADD contacts.
+- Static page deploys to Cloudflare Pages project `otterly-waitlist`, custom domain `getotterly.com`.
+- Form submits to standalone Cloudflare Worker `otterly-waitlist-api` at `https://otterly-waitlist-api.fernando-856.workers.dev`.
+- Worker forwards to Resend Audiences API.
 
-### 2. Set Cloudflare Pages secrets
+Pages Functions were the original design but the Functions runtime did not register on this account after multiple deploy attempts. Switched to a standalone Worker. See `../waitlist-worker/waitlist.js`.
 
-1. Cloudflare dashboard → Workers & Pages → your `otterly-waitlist` project
-2. Settings → Environment variables → Production
-3. Add variable `RESEND_API_KEY`, paste the value, click "Encrypt" so it is treated as a secret
-4. Add variable `RESEND_AUDIENCE_ID`, paste the audience UUID, encrypt as well
-5. Save
+## Setting the Worker secrets
 
-The function reads `env.RESEND_API_KEY` and `env.RESEND_AUDIENCE_ID` at runtime. Cloudflare injects them per request.
-
-### 3. Deploy
-
-Drag the `apps/web/` folder onto the Cloudflare Pages upload zone, OR (if you connected Git) push to `main`. Cloudflare detects the `functions/` directory automatically and compiles `waitlist.ts` into an edge function.
-
-After deploy, test:
+Run these in your terminal from `apps/waitlist-worker/`:
 
 ```bash
-curl -X POST https://getotterly.com/waitlist \
+cd ~/code/otterly/apps/waitlist-worker
+npx wrangler@3 secret put RESEND_API_KEY --name otterly-waitlist-api
+# paste the Resend API key when prompted
+
+npx wrangler@3 secret put RESEND_AUDIENCE_ID --name otterly-waitlist-api
+# paste the Otterly Waitlist audience UUID when prompted
+```
+
+Or use the Cloudflare dashboard: Workers & Pages → otterly-waitlist-api → Settings → Variables and Secrets.
+
+## Deploying
+
+Static site:
+
+```bash
+cd ~/code/otterly/apps/web
+npx wrangler@3 pages deploy . --project-name otterly-waitlist --branch main --commit-dirty=true
+```
+
+Worker:
+
+```bash
+cd ~/code/otterly/apps/waitlist-worker
+npx wrangler@3 deploy /Users/fernandoacademiajr/code/otterly/apps/waitlist-worker/waitlist.js \
+  --name otterly-waitlist-api --compatibility-date 2026-05-17
+```
+
+## Smoke test
+
+```bash
+curl -X POST https://otterly-waitlist-api.fernando-856.workers.dev \
   -H "Content-Type: application/json" \
   -d '{"email":"test@example.com"}'
 ```
 
-Expect `{"success":true}`. Open Resend Audiences dashboard, the test email is in the list.
+Expect `{"success":true}`. Check the Resend Audiences dashboard, the test email is in `Otterly Waitlist`.
+
+If secrets are not set yet, expect `{"error":"Waitlist is not configured yet. Try again later."}` with HTTP 500.
 
 ## Local preview
 
@@ -52,18 +70,16 @@ cd apps/web
 bunx serve .
 ```
 
-The page renders but the form will fail when submitting against a local server (no functions runtime locally). For end-to-end testing, deploy to a preview Pages URL.
+The page renders but the form fails locally (Worker is hosted, not local).
 
 ## Custom domain
 
-Already pointed: `getotterly.com` → otterly-waitlist Pages project. DNS records live at Cloudflare. HTTPS automatic.
-
-To add `www.getotterly.com`: Pages project → Custom domains → Set up a custom domain → enter `www.getotterly.com` → Cloudflare adds CNAME automatically. Pages will redirect www to apex.
+`getotterly.com` is bound to the `otterly-waitlist` Pages project. DNS at Cloudflare. HTTPS automatic.
 
 ## House style note
 
 Copy on this page passed `fernando-adhd-ph-filter`. No streak language, no shame, no fire emoji. If you edit the page, run any new user-facing string through the filter before commit.
 
-## Alternative backend (deprecated for this page)
+## Alternative backend (kept as reference)
 
-`supabase/functions/waitlist/index.ts` is a Supabase Edge Function variant of the same logic. It is kept in the repo because the same pattern is useful inside the Otterly app (in-app feedback capture, etc) but the waitlist marketing page uses the Cloudflare Pages Function above to avoid a Supabase project dependency for a static-marketing endpoint.
+`supabase/functions/waitlist/index.ts` is a Supabase Edge Function variant of the same logic. Kept in the repo because the pattern is useful inside the Otterly app (in-app feedback capture, etc), but the waitlist marketing page uses the Cloudflare Worker above.
