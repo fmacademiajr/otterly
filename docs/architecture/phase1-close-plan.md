@@ -232,7 +232,7 @@ Expected: types include `display_name: string | null`, `id: string`, `created_at
 
 - [ ] **Step 4: Typecheck the mobile workspace**
 
-Run: `bunx --cwd apps/mobile tsc --noEmit`
+Run: `bun --cwd apps/mobile typecheck` (alias for `tsc --noEmit` per `apps/mobile/package.json`)
 Expected: 0 errors.
 
 If errors surface in `apps/mobile/src/lib/profile.ts` (the file that imports from `@otterly/types`): the generated types may have a slightly different shape than what `profile.ts` expected. Two options — adjust `profile.ts` to match the generated types (preferred, types are the source of truth) OR re-check the migration. Do NOT hand-edit `packages/types/src/database.ts`; it is regenerated.
@@ -342,7 +342,7 @@ This is the CLAUDE.md gate: "Customer-facing copy must run through fernando-adhd
 
 - [ ] **Step 4: Typecheck the mobile workspace again**
 
-Run: `bunx --cwd apps/mobile tsc --noEmit`
+Run: `bun --cwd apps/mobile typecheck` (alias for `tsc --noEmit` per `apps/mobile/package.json`)
 Expected: 0 errors.
 
 If errors mention a missing `crisisSurface` or `crisisText` export: Step 1 should have caught this. Recheck the design-system tokens file.
@@ -615,7 +615,7 @@ Expected: 11/11 still passing (plus any regression tests added in Task 11). If a
 
 - [ ] **Step 4: Run typecheck one more time**
 
-Run: `bunx --cwd apps/mobile tsc --noEmit`
+Run: `bun --cwd apps/mobile typecheck` (alias for `tsc --noEmit` per `apps/mobile/package.json`)
 Expected: 0 errors.
 
 - [ ] **Step 5: Invoke `/ship` in Claude Code (preferred) OR push directly**
