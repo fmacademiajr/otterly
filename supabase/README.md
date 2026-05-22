@@ -41,4 +41,4 @@ bunx supabase gen types typescript --linked > packages/types/src/database.ts
 
 ## Current migrations
 
-- `00000000000000_init.sql` — creates `profiles` table with RLS scoped to `auth.uid()`. Run `/cso security audit` on this before applying.
+- `20260517000000_create_profiles.sql` — creates `profiles` table with RLS scoped to `auth.uid()`. Run `/cso security audit` on this before applying. (Originally named `00000000000000_init.sql`; renamed during Phase 1 close because the Supabase CLI auto-skips any migration file with `init` in its name as a template.)

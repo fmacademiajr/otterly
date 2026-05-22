@@ -120,7 +120,7 @@ You will use all three in Tasks 3 and 5.
 ### Task 3: Link and apply the init migration
 
 **Files:**
-- Read-only: `supabase/migrations/00000000000000_init.sql`
+- Read-only: `supabase/migrations/20260517000000_create_profiles.sql` (renamed from `00000000000000_init.sql` during execution because Supabase CLI auto-skips any migration with `init` in the filename)
 - Read-only: `supabase/README.md` (the IPv4-first workaround note)
 
 - [ ] **Step 1: Export the IPv4-first DNS workaround**
@@ -146,7 +146,7 @@ If it hangs more than 30 seconds: kill with `Ctrl+C`, re-check that `NODE_OPTION
 Run: `bunx supabase db push`
 Expected output includes something like:
 ```
-Applying migration 00000000000000_init.sql...
+Applying migration 20260517000000_create_profiles.sql...
 Finished supabase db push.
 ```
 
