@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "phronetos-vault": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/fernandoacademiajr/Documents/Obsidian/Phronetos"
+      ]
+    }
+  }
+}

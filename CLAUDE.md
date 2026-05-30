@@ -2,6 +2,8 @@
 This is the Otterly Philippines-first ADHD mobile app per docs/tinystep-prd.md.
 Product was previously called TinyStep, now finalized as Otterly.
 
+Initiative hub: ~/Documents/Obsidian/Phronetos/30_initiatives/otterly/00-hub.md
+
 - Read docs/tinystep-prd.md for PRD
 - Read docs/tinystep-decisions-log.md for D1-D22 decisions
 - Project brain is gbrain (Supabase), NOT fernando-brain
