@@ -4,8 +4,8 @@ import { router } from 'expo-router';
 import { Button, colors, typography, spacing } from '@otterly/design-system';
 import { ensureAnonymousSession } from '../../src/lib/session';
 
-// Onboarding step 0. Placeholder copy — real strings go through
-// fernando-copy + fernando-adhd-ph-filter in a later pass.
+// Onboarding step 0. Copy passed fernando-copy + fernando-adhd-ph-filter
+// 2026-05-31.
 //
 // "Get started" creates the anon session up front, then hands off to the
 // first-shrink activation screen (PRD 5.1). Naming comes after the aha.
@@ -30,7 +30,7 @@ export default function Welcome() {
       <View style={styles.header}>
         <Text style={styles.title}>Welcome to Otterly</Text>
         <Text style={styles.subtitle}>
-          A body-double for the moment you cannot start.
+          A body-double for the moment you can't start.
         </Text>
       </View>
       <Button

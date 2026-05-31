@@ -141,6 +141,17 @@
 
 ---
 
+## Build-phase decisions (added May 31, 2026)
+
+### D23. Home shows one active task, no task list in v1
+**Decision:** Home surfaces only the single most recent task (`getLatestTask`). No backlog or history list of past/unfinished tasks in v1. The data model already stores every task as its own row, so this is a presentation choice, not a storage limit.
+**Rationale:** "One thing at a time" is the core ADHD promise. A visible backlog of unfinished tasks is exactly the overwhelm the product fights, so a list view would work against the wedge. The PRD assumes multiple shrinks per day (5/day free tier), which the data model supports; the sense of cross-day accomplishment is carried by the streak system (`daily_activity`), not by a task archive. Surfacing only the active task keeps Home calm.
+**Deviation noted:** Shrinking a new task while an old one is unfinished makes the old one drop off Home silently. Accepted for v1. Revisit a lightweight "recent tasks" view post-wedge if users ask for it.
+**Affects:** `app/(tabs)/index.tsx` (Home), `getLatestTask` in `src/lib/tasks.ts`.
+**Status:** Decided by Claude during the build per handoff autonomous mode; flag for Fernando to override if he wants a history view sooner.
+
+---
+
 ## Cross-cutting open action items
 
 These came up across the conversation but were not formal questions. Logging here so they do not get lost.
@@ -212,7 +223,7 @@ These came up across the conversation but were not formal questions. Logging her
 | `tinystep-prd.md` | Authoritative for Sections 1-3, 6-13. Section 5.4 superseded by D21 below. | |
 | `tinystep-playbook-v2.md` | Authoritative for execution sequence | Replaces v1 playbook |
 | `tinystep-stack.md` | Largely superseded by D19, D21 (Codespace + minimal stack) | Sections on gstack/gbrain/superpowers methodology still apply |
-| `tinystep-decisions-log.md` | Authoritative for all D1-D22 + O1-O11 | This file |
+| `tinystep-decisions-log.md` | Authoritative for all D1-D23 + O1-O11 | This file |
 
 All earlier interim files are superseded.
 

@@ -319,7 +319,7 @@ function LoadedState({ task, steps, reshrinkingId, onToggleDone, onReshrink, onN
 
       {doneCount === steps.length && steps.length > 0 && (
         <View style={styles.allDoneBanner}>
-          <Text style={styles.allDoneText}>All done. Nice work.</Text>
+          <Text style={styles.allDoneText}>All done. That counts.</Text>
           <Button label="Start something new" variant="primary" onPress={onNewTask} />
         </View>
       )}

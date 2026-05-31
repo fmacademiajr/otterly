@@ -21,8 +21,7 @@ import { createTaskWithSteps } from '../../src/lib/tasks';
 // and no timers / re-shrink here; that lives on the full Shrink tab. The created
 // task persists, so it greets them on Home after onboarding.
 //
-// Placeholder copy — real strings go through fernando-copy +
-// fernando-adhd-ph-filter in a later pass (same convention as welcome.tsx).
+// Copy passed fernando-copy + fernando-adhd-ph-filter 2026-05-31.
 
 type ScreenState =
   | { phase: 'input' }
@@ -116,7 +115,7 @@ export default function FirstShrink() {
 
         {screen.phase === 'proof' && (
           <View style={styles.proofGroup}>
-            <Text style={styles.heading}>See? Startable.</Text>
+            <Text style={styles.heading}>See? Small enough to start.</Text>
             <Text style={styles.subheading}>
               That's the whole thing, one small step at a time.
             </Text>
