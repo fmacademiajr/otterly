@@ -1,10 +1,30 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { useState } from 'react';
+import { View, Text, StyleSheet, Alert } from 'react-native';
 import { router } from 'expo-router';
 import { Button, colors, typography, spacing } from '@otterly/design-system';
+import { ensureAnonymousSession } from '../../src/lib/session';
 
 // Onboarding step 0. Placeholder copy — real strings go through
 // fernando-copy + fernando-adhd-ph-filter in a later pass.
+//
+// "Get started" creates the anon session up front, then hands off to the
+// first-shrink activation screen (PRD 5.1). Naming comes after the aha.
 export default function Welcome() {
+  const [submitting, setSubmitting] = useState(false);
+
+  async function handleStart() {
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      await ensureAnonymousSession();
+      router.replace('/onboarding/firstshrink');
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : 'Something went wrong.';
+      Alert.alert('Cannot start right now', msg);
+      setSubmitting(false);
+    }
+  }
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -14,9 +34,10 @@ export default function Welcome() {
         </Text>
       </View>
       <Button
-        label="Get started"
+        label={submitting ? 'Starting...' : 'Get started'}
         size="lg"
-        onPress={() => router.push('/onboarding/name')}
+        disabled={submitting}
+        onPress={handleStart}
       />
     </View>
   );

@@ -11,7 +11,10 @@ import { StreakCard } from '../../src/features/streak/StreakCard';
 import type { Step, Task } from '../../src/features/shrink/types';
 
 // Home tab. Auth gate plus a live "today" view:
-//   - No session OR no profile → push to /onboarding/welcome
+//   - No session → /onboarding/welcome (start fresh)
+//   - Session but no profile → /onboarding/name (mid-onboarding drop-off: the
+//     user already shrank a task and has a session, they just need to finish
+//     naming. Sending them to /welcome would re-trigger first-shrink.)
 //   - Otherwise → greeting + the current task and its step progress
 export default function HomeTab() {
   const router = useRouter();
@@ -67,8 +70,12 @@ export default function HomeTab() {
     );
   }
 
-  if (!session || !profile) {
+  if (!session) {
     return <Redirect href="/onboarding/welcome" />;
+  }
+
+  if (!profile) {
+    return <Redirect href="/onboarding/name" />;
   }
 
   const doneCount = steps.filter((s) => s.isDone).length;
