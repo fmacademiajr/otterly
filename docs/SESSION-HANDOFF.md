@@ -65,34 +65,46 @@ All four auth states verified via browse against the live backend: no-session→
 happy path (8 real Gemini steps, persisted); session-no-profile→name (no loop);
 returning-user reload→stable home. Screenshots: `~/Desktop/otterly-09/10-*.png`.
 
-Copy is placeholder pending fernando-adhd-ph-filter (welcome.tsx convention). PRD
-deviation still open: name kept required. Truly skippable name needs a migration
-(`profiles.display_name` is NOT NULL + validate check) — nullable display_name or an
-`onboarding_complete` flag.
+## DONE 2026-05-31 (second session): Settings, copy pass, D23
+
+- Settings tab (commit b089329): third tab Home/Shrink/Settings. Working sign-out
+  (`signOut` in `src/lib/session.ts` → `router.replace('/onboarding/welcome')`).
+  Verified via browse. Sign-out also lets QA re-onboard without clearing
+  localStorage. Daily-reminder row is an honest "Coming soon" (see gated ask 1).
+- Copy pass (commit e3888c1): activation copy run through fernando-copy +
+  fernando-adhd-ph-filter. Most strings were already clean. Fixes: "cannot"→"can't"
+  (welcome), "See? Startable."→"See? Small enough to start." (firstshrink),
+  "Nice work."→"That counts." (shrink). Stale "placeholder copy" comments updated.
+- D23 (decisions log): Home shows one active task, no list in v1. Checked D1-D22 +
+  PRD first; not previously decided. Flagged for Fernando to override.
 
 ## NEXT STEP — resume here: pick from the backlog below
 
-Suggested next: Settings screen (notification time pref + sign out) — self-contained,
-no walls, and sign-out lets you re-test onboarding without clearing localStorage.
+Backlog is thin now. Suggested next: gentle finished states polish, or start the
+deferred-reminders work IF Fernando approves the migration (gated ask 1).
 
-## Other self-contained backlog (no walls)
+## Gated asks (need Fernando's OK — do NOT do unprompted)
 
-- Settings screen: notification time preference (PRD onboarding step 3), sign out.
-- Task history / multiple tasks: today only `getLatestTask` shows one task; past
-  tasks vanish from view. Decide if single-active-task is intentional (ADHD focus)
-  or add a list.
-- Gentle finished states, local notification scheduling groundwork.
-- Copy debt: run `fernando-adhd-ph-filter` over the activation copy. Real strings
-  now span welcome.tsx, firstshrink.tsx ("What's one thing you've been avoiding?",
-  "See? Startable.", "Breaking it down..."), and shrink.tsx. All still placeholder.
+1. Daily reminders. Two walls: a native notifications module (web-broken in the dev
+   loop) AND a `profiles.reminder_time` column (prod migration needs approval). The
+   Settings row says "Coming soon" until both clear. To proceed: approve the
+   migration, then build the picker reading/writing profiles + a native build path.
+2. Test-data cleanup SQL is written: `~/Desktop/otterly-test-data-cleanup.sql`.
+   Run it in the Supabase SQL editor (step 1 = inspect, step 2b = nuke anon test
+   users, cascades clean). Destructive prod op, so left for Fernando.
+
+## Self-contained backlog (no walls)
+
+- Gentle finished states: Home + Shrink already have done states; light polish only.
+- Skippable name (PRD deviation): still open. `profiles.display_name` is NOT NULL +
+  validate check, so optional name needs a migration (gated).
 
 ## Test data note (live prod DB, project tbggdwmrbdflemrnjvfq)
 
-Browser QA across sessions has left throwaway anon users + tasks. Owner-only RLS /
-anon-denied, so these can only be cleaned via the Supabase SQL editor or service
-role, NOT from the client. Accumulates one set per onboarding test run.
-- Earlier session: anon "Tester" + "do my laundry" task + an activity row.
-- 2026-05-31 onboarding test: 2 anon auth users, 2 "Fernando" profiles, 1 task
-  "clean out my overflowing email inbox" + its 8 task_steps.
-All harmless. Clean up later, or add a sign-out flow (Settings backlog) so future
-onboarding tests reuse one user instead of compounding new rows.
+Browser QA across sessions has left several throwaway anon users + tasks ("Tester"
+and "Fernando" profiles; tasks like "do my laundry", "clean out my overflowing email
+inbox", "sort the pile of mail on my desk", "take out the recycling", with their
+steps + activity rows). Owner-only RLS / anon-denied, so cleanup is dashboard-only.
+All harmless. Cleanup SQL is ready at `~/Desktop/otterly-test-data-cleanup.sql`
+(gated ask 2). Now that sign-out exists, future QA can reuse one user instead of
+compounding rows.
