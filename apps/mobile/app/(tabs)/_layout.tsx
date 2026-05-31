@@ -48,10 +48,10 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="shrink"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
+          title: 'Shrink',
+          tabBarIcon: ({ color }) => <TabBarIcon name="scissors" color={color} />,
         }}
       />
     </Tabs>
