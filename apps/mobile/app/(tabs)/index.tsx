@@ -1,48 +1,55 @@
-import { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
-import { Redirect } from 'expo-router';
-import { colors, typography, spacing } from '@otterly/design-system';
+import { useCallback, useState } from 'react';
+import { View, Text, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
+import { Redirect, useRouter, useFocusEffect } from 'expo-router';
+import { Button, colors, typography, spacing, radius } from '@otterly/design-system';
 import { useSession } from '../../src/lib/session';
 import { getProfile, type Profile } from '../../src/lib/profile';
+import { getLatestTask, setTaskCompleted } from '../../src/lib/tasks';
+import type { Step, Task } from '../../src/features/shrink/types';
 
-// Home tab. Phase 1 auth gate lives here:
+// Home tab. Auth gate plus a live "today" view:
 //   - No session OR no profile → push to /onboarding/welcome
-//   - Session + profile → show "Hi, <display_name>"
-//
-// Future Phase 1 polish: lift this gate into a (tabs)/_layout.tsx so
-// every tab inherits the gate instead of each tab re-doing the work.
+//   - Otherwise → greeting + the current task and its step progress
 export default function HomeTab() {
+  const router = useRouter();
   const { session, loading: sessionLoading } = useSession();
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [profileLoading, setProfileLoading] = useState(true);
+  const [task, setTask] = useState<Task | null>(null);
+  const [steps, setSteps] = useState<Step[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    let mounted = true;
-    if (sessionLoading) return;
-    if (!session) {
-      setProfileLoading(false);
-      return;
-    }
-    setProfileLoading(true);
-    getProfile(session.user.id)
-      .then((p) => {
-        if (!mounted) return;
-        setProfile(p);
-      })
-      .catch(() => {
-        if (!mounted) return;
-        setProfile(null);
-      })
-      .finally(() => {
-        if (!mounted) return;
-        setProfileLoading(false);
-      });
-    return () => {
-      mounted = false;
-    };
-  }, [session, sessionLoading]);
+  // Reload every time Home gains focus, so progress made on the Shrink tab shows.
+  useFocusEffect(
+    useCallback(() => {
+      let mounted = true;
+      if (sessionLoading) return;
+      if (!session) {
+        setLoading(false);
+        return;
+      }
+      setLoading(true);
+      Promise.all([getProfile(session.user.id), getLatestTask()])
+        .then(([p, latest]) => {
+          if (!mounted) return;
+          setProfile(p);
+          setTask(latest?.task ?? null);
+          setSteps(latest?.steps ?? []);
+        })
+        .catch(() => {
+          if (!mounted) return;
+          setProfile(null);
+        })
+        .finally(() => {
+          if (!mounted) return;
+          setLoading(false);
+        });
+      return () => {
+        mounted = false;
+      };
+    }, [session, sessionLoading]),
+  );
 
-  if (sessionLoading || profileLoading) {
+  if (sessionLoading || loading) {
     return (
       <View style={styles.center}>
         <ActivityIndicator color={colors.primary} />
@@ -54,13 +61,64 @@ export default function HomeTab() {
     return <Redirect href="/onboarding/welcome" />;
   }
 
+  const doneCount = steps.filter((s) => s.isDone).length;
+  const total = steps.length;
+  const allDone = total > 0 && doneCount === total;
+  const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+  // Persist completion once, in the background, when everything is done.
+  if (task && allDone && !task.completedAt) {
+    setTaskCompleted(task.id, true).catch(() => {});
+  }
+
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.greeting}>Hi, {profile.display_name}</Text>
-      <Text style={styles.subtitle}>
-        Phase 1 home. Task Shrinker arrives in Phase 2.
-      </Text>
-    </View>
+
+      {!task && (
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Nothing on your plate yet</Text>
+          <Text style={styles.cardBody}>
+            Pick one thing you have been avoiding. We will break it into small steps you
+            can actually start.
+          </Text>
+          <View style={styles.cardAction}>
+            <Button label="Shrink a task" onPress={() => router.push('/shrink')} />
+          </View>
+        </View>
+      )}
+
+      {task && !allDone && (
+        <View style={styles.card}>
+          <Text style={styles.cardLabel}>Your current task</Text>
+          <Text style={styles.cardTitle}>{task.title}</Text>
+          <View style={styles.progressRow}>
+            <View style={styles.progressTrack}>
+              <View style={[styles.progressFill, { width: `${pct}%` }]} />
+            </View>
+            <Text style={styles.progressText}>
+              {doneCount} of {total} steps
+            </Text>
+          </View>
+          <View style={styles.cardAction}>
+            <Button label="Keep going" onPress={() => router.push('/shrink')} />
+          </View>
+        </View>
+      )}
+
+      {task && allDone && (
+        <View style={styles.card}>
+          <Text style={styles.cardLabel}>Done</Text>
+          <Text style={styles.cardTitle}>You finished it</Text>
+          <Text style={styles.cardBody}>
+            {task.title}. Every step complete. That counts.
+          </Text>
+          <View style={styles.cardAction}>
+            <Button label="Shrink another" onPress={() => router.push('/shrink')} />
+          </View>
+        </View>
+      )}
+    </ScrollView>
   );
 }
 
@@ -74,17 +132,65 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
+  },
+  content: {
     paddingHorizontal: spacing.lg,
     paddingTop: spacing['3xl'],
+    paddingBottom: spacing['2xl'],
   },
   greeting: {
     fontSize: typography.fontSize['3xl'],
     fontWeight: typography.fontWeight.bold,
     color: colors.text,
-    marginBottom: spacing.md,
+    marginBottom: spacing.lg,
   },
-  subtitle: {
+  card: {
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.lg,
+    padding: spacing.lg,
+  },
+  cardLabel: {
+    fontSize: typography.fontSize.sm,
+    fontWeight: typography.fontWeight.semibold,
+    color: colors.textSubtle,
+    marginBottom: spacing.xs,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  cardTitle: {
+    fontSize: typography.fontSize.xl,
+    fontWeight: typography.fontWeight.semibold,
+    color: colors.text,
+    marginBottom: spacing.sm,
+  },
+  cardBody: {
     fontSize: typography.fontSize.base,
+    lineHeight: typography.fontSize.base * typography.lineHeight.normal,
     color: colors.textMuted,
+  },
+  progressRow: {
+    marginTop: spacing.sm,
+    marginBottom: spacing.xs,
+  },
+  progressTrack: {
+    height: 8,
+    borderRadius: radius.pill,
+    backgroundColor: colors.surfaceMuted,
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: 8,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primary,
+  },
+  progressText: {
+    marginTop: spacing.sm,
+    fontSize: typography.fontSize.sm,
+    color: colors.textMuted,
+  },
+  cardAction: {
+    marginTop: spacing.lg,
   },
 });

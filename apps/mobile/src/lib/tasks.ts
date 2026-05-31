@@ -110,6 +110,19 @@ export async function getLatestTask(): Promise<{ task: Task; steps: Step[] } | n
 }
 
 /**
+ * Marks a task complete (or not) by stamping completed_at.
+ * Called when every step is done, so Home can show a finished state.
+ */
+export async function setTaskCompleted(taskId: string, completed: boolean): Promise<void> {
+  const { error } = await supabase
+    .from('tasks')
+    .update({ completed_at: completed ? new Date().toISOString() : null })
+    .eq('id', taskId);
+
+  if (error) throw error;
+}
+
+/**
  * Marks a persisted step as done or not done.
  * Only call this for steps without isLocal=true.
  */
