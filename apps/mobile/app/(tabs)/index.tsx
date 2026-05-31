@@ -5,6 +5,9 @@ import { Button, colors, typography, spacing, radius } from '@otterly/design-sys
 import { useSession } from '../../src/lib/session';
 import { getProfile, type Profile } from '../../src/lib/profile';
 import { getLatestTask, setTaskCompleted } from '../../src/lib/tasks';
+import { getActiveDates, localDateString } from '../../src/lib/activity';
+import { computeStreak, type StreakStats } from '../../src/features/streak/streak';
+import { StreakCard } from '../../src/features/streak/StreakCard';
 import type { Step, Task } from '../../src/features/shrink/types';
 
 // Home tab. Auth gate plus a live "today" view:
@@ -16,6 +19,7 @@ export default function HomeTab() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [task, setTask] = useState<Task | null>(null);
   const [steps, setSteps] = useState<Step[]>([]);
+  const [streak, setStreak] = useState<StreakStats | null>(null);
   const [loading, setLoading] = useState(true);
 
   // Reload every time Home gains focus, so progress made on the Shrink tab shows.
@@ -28,12 +32,18 @@ export default function HomeTab() {
         return;
       }
       setLoading(true);
-      Promise.all([getProfile(session.user.id), getLatestTask()])
-        .then(([p, latest]) => {
+      Promise.all([
+        getProfile(session.user.id),
+        getLatestTask(),
+        // Non-fatal: degrades to no streak card until the daily_activity table exists.
+        getActiveDates().catch(() => [] as string[]),
+      ])
+        .then(([p, latest, dates]) => {
           if (!mounted) return;
           setProfile(p);
           setTask(latest?.task ?? null);
           setSteps(latest?.steps ?? []);
+          setStreak(dates.length > 0 ? computeStreak(dates, localDateString()) : null);
         })
         .catch(() => {
           if (!mounted) return;
@@ -74,6 +84,8 @@ export default function HomeTab() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.greeting}>Hi, {profile.display_name}</Text>
+
+      {streak && <StreakCard stats={streak} />}
 
       {!task && (
         <View style={styles.card}>

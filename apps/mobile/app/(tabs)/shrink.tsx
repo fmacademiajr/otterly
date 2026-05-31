@@ -14,6 +14,7 @@ import { Button } from '@otterly/design-system';
 import { useSession } from '../../src/lib/session';
 import { shrinkTask } from '../../src/lib/shrink';
 import { createTaskWithSteps, getLatestTask, setStepDone } from '../../src/lib/tasks';
+import { recordActivityToday } from '../../src/lib/activity';
 import { DifficultySelector } from '../../src/features/shrink/DifficultySelector';
 import { StepRow } from '../../src/features/shrink/StepRow';
 import type { Difficulty, Step, Task } from '../../src/features/shrink/types';
@@ -97,6 +98,10 @@ export default function ShrinkTab() {
           steps: prev.steps.map((s) => (s.id === stepId ? { ...s, isDone: next } : s)),
         };
       });
+
+      // Completing any step (even a local sub-step) counts as activity today.
+      // Append-only and idempotent; failures are non-fatal (table may not exist yet).
+      if (next) recordActivityToday().catch(() => {});
 
       // Find the step to check if it's local-only
       const step = screen.steps.find((s) => s.id === stepId);
