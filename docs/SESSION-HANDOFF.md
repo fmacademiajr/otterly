@@ -49,30 +49,31 @@ All commits pushed to `origin/main`, HEAD = `3fc2e9e`:
   permission rule yet — the auto-classifier blocked adding one on a bare "push").
   He approves per batch. Commit freely; ask before pushing.
 
-## NEXT STEP — resume here: onboarding activation reflow
+## DONE 2026-05-31: onboarding activation reflow (commit 0a1e01e)
 
-PRD 5.1: onboarding should shrink a task in real time, name optional, 60 seconds.
-Current flow: welcome → name (creates anon session + profile) → home.
+Shrink-first onboarding is built and verified. New flow:
+welcome → "Get started" (`ensureAnonymousSession`) → `app/onboarding/firstshrink.tsx`
+(type a real avoided task → Gemini steps as proof → Continue) → name → home.
 
-Planned shrink-first redesign (design was done, not yet built):
-1. `welcome.tsx` "Get started" → `ensureAnonymousSession()` → navigate to a new
-   first-shrink screen.
-2. NEW `app/onboarding/firstshrink.tsx`: "What's one thing you've been avoiding?"
-   → `shrinkTask` + `createTaskWithSteps` → show the steps as proof → "Continue".
-   Keep it minimal (maybe hide difficulty, default medium; no timers/re-shrink in
-   onboarding).
-3. `name.tsx`: keep, saves `display_name` → home. Session already exists;
-   `ensureAnonymousSession` is idempotent.
-4. Home gate fix in `app/(tabs)/index.tsx`: redirect session-but-no-profile →
-   `/onboarding/name` (NOT `/welcome`) so a mid-onboarding drop-off finishes naming
-   instead of re-shrinking. No session → `/welcome`.
+- `firstshrink.tsx`: fixed medium difficulty, no timers/re-shrink, task persists.
+- `welcome.tsx`: async Get started with submit guard + error Alert; `router.replace`
+  (not push) so back-swipe can't double-fire `createTaskWithSteps`.
+- Home gate split in `app/(tabs)/index.tsx`: no session → `/welcome`; session but no
+  profile → `/onboarding/name` (NOT welcome). Mid-onboarding drop-off loop fixed.
 
-Deferred: truly skippable/optional name. `profiles.display_name` is NOT NULL with a
-validate check, so "skip name" needs a migration (nullable display_name or an
-`onboarding_complete` flag). Keep name required for now and note the PRD deviation.
+All four auth states verified via browse against the live backend: no-session→welcome;
+happy path (8 real Gemini steps, persisted); session-no-profile→name (no loop);
+returning-user reload→stable home. Screenshots: `~/Desktop/otterly-09/10-*.png`.
 
-RISK to watch: auth-gate redirect loops. After building, test BOTH a fresh
-onboarding run AND a reload mid-onboarding, via the browse tool.
+Copy is placeholder pending fernando-adhd-ph-filter (welcome.tsx convention). PRD
+deviation still open: name kept required. Truly skippable name needs a migration
+(`profiles.display_name` is NOT NULL + validate check) — nullable display_name or an
+`onboarding_complete` flag.
+
+## NEXT STEP — resume here: pick from the backlog below
+
+Suggested next: Settings screen (notification time pref + sign out) — self-contained,
+no walls, and sign-out lets you re-test onboarding without clearing localStorage.
 
 ## Other self-contained backlog (no walls)
 
@@ -81,8 +82,17 @@ onboarding run AND a reload mid-onboarding, via the browse tool.
   tasks vanish from view. Decide if single-active-task is intentional (ADHD focus)
   or add a list.
 - Gentle finished states, local notification scheduling groundwork.
+- Copy debt: run `fernando-adhd-ph-filter` over the activation copy. Real strings
+  now span welcome.tsx, firstshrink.tsx ("What's one thing you've been avoiding?",
+  "See? Startable.", "Breaking it down..."), and shrink.tsx. All still placeholder.
 
-## Test data note
+## Test data note (live prod DB, project tbggdwmrbdflemrnjvfq)
 
-Browser QA created an anon "Tester" user + a "do my laundry" task + today's
-activity row in the live DB. Harmless, ignore or clean up later.
+Browser QA across sessions has left throwaway anon users + tasks. Owner-only RLS /
+anon-denied, so these can only be cleaned via the Supabase SQL editor or service
+role, NOT from the client. Accumulates one set per onboarding test run.
+- Earlier session: anon "Tester" + "do my laundry" task + an activity row.
+- 2026-05-31 onboarding test: 2 anon auth users, 2 "Fernando" profiles, 1 task
+  "clean out my overflowing email inbox" + its 8 task_steps.
+All harmless. Clean up later, or add a sign-out flow (Settings backlog) so future
+onboarding tests reuse one user instead of compounding new rows.
