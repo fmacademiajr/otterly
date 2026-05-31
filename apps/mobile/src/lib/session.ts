@@ -34,6 +34,13 @@ export function useSession(): {
   return { session, loading };
 }
 
+// Sign the current user out. onAuthStateChange fires with a null session, so
+// useSession() updates and the Home auth gate redirects to /onboarding/welcome.
+export async function signOut(): Promise<void> {
+  const { error } = await supabase.auth.signOut();
+  if (error) throw error;
+}
+
 // Sign in anonymously if no session exists. Returns the new (or existing) session.
 // Used at app boot so even before the user types their name we have an auth row
 // to attach the profile to.
