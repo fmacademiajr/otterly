@@ -119,9 +119,14 @@ cleaned. Next migrations, e.g. skippable name, still need per-batch OK.)
 
 ## Test data note (live prod DB, project tbggdwmrbdflemrnjvfq)
 
-CLEANED 2026-06-01 to all-zeros, then REPOPULATED by reminders testing the same day.
-Current residue: 1 anon "Fernando" profile (reminder_time null after an Off tap) + a
-"water the plants" task + its 8 steps. Harmless. To get back to empty, re-run the
-cleanup SQL at `~/Desktop/otterly-test-data-cleanup.sql` (the nuke deletes all anon
-users and cascades). Sign-out now lets QA reuse
-one user instead of compounding rows.
+CLEAN as of 2026-06-01 (verified all-zeros: anon_users, profiles, tasks, steps,
+activity all 0). Cleaned twice this day: once via SQL editor, then again after
+reminders testing repopulated it.
+
+Cleanup no longer needs the dashboard. Claude can run it from the repo via the
+Supabase CLI (uses the cached linked-project connection):
+  bunx supabase db query --linked "delete from auth.users where is_anonymous = true;"
+Always inspect first (`select ... from auth.users`), it cascades to profiles/tasks/
+steps/activity. Still a destructive prod op, so do it only on explicit instruction.
+The dashboard SQL is also still at `~/Desktop/otterly-test-data-cleanup.sql`.
+Sign-out lets QA reuse one user instead of compounding rows.
