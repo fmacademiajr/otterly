@@ -200,6 +200,12 @@ Deno.serve(async (req: Request) => {
   if (!geminiRes.ok) {
     const errText = await geminiRes.text().catch(() => "");
     console.error("Gemini error status:", geminiRes.status, errText.slice(0, 200));
+    // 429 = Gemini quota exhausted; give the user a clearer, calmer message.
+    if (geminiRes.status === 429) {
+      return json(429, {
+        error: "The shrinker is busy right now. Give it a minute and try again.",
+      });
+    }
     return json(502, { error: "Shrinker returned an error. Try again." });
   }
 
