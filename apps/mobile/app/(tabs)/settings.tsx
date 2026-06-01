@@ -1,21 +1,23 @@
 import { useCallback, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Alert } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, Alert } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { Button, colors, typography, spacing, radius } from '@otterly/design-system';
 import { useSession, signOut } from '../../src/lib/session';
-import { getProfile, type Profile } from '../../src/lib/profile';
+import { getProfile, saveReminderTime, type Profile } from '../../src/lib/profile';
+import { REMINDER_PRESETS, applyDailyReminder, normalizeTime } from '../../src/lib/reminders';
 
-// Settings tab. Self-contained, no walls. Working sign-out (routes back to
-// onboarding) plus an honest placeholder for reminders.
+// Settings tab. Working sign-out (routes back to onboarding) and a daily-reminder
+// picker backed by profiles.reminder_time.
 //
-// Reminders are deferred on purpose: scheduling needs a native notifications
-// module (web-broken in the dev loop) AND a profiles.reminder_time column
-// (migration pending Fernando's OK). Shipping a local-only picker that fires
-// nothing would be a misleading surface, so this row just says "coming soon".
+// Reminders use preset anchor moments instead of a free time picker: identical on
+// web and native (no datetime module), and a predictable time fits ADHD use better
+// than a fiddly dial. Scheduling is native-only — on web the preference still saves
+// but nothing fires (local notifications don't work in react-native-web).
 export default function SettingsTab() {
   const { session } = useSession();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [signingOut, setSigningOut] = useState(false);
+  const [savingKey, setSavingKey] = useState<string | null>(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -28,6 +30,35 @@ export default function SettingsTab() {
         mounted = false;
       };
     }, [session]),
+  );
+
+  const activeTime = normalizeTime(profile?.reminder_time ?? null);
+
+  const handleSelectPreset = useCallback(
+    async (time: string | null, key: string) => {
+      if (!session || savingKey) return;
+      setSavingKey(key);
+      try {
+        // Schedule (or cancel) first. Only persist if it actually took, so a
+        // permission denial never leaves a saved time that fires nothing.
+        const result = await applyDailyReminder(time);
+        if (!result.ok) {
+          Alert.alert(
+            'Notifications are off',
+            'Turn on notifications for Otterly in your system settings to get reminders.',
+          );
+          return;
+        }
+        const updated = await saveReminderTime(session.user.id, time);
+        setProfile(updated);
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : 'Something went wrong.';
+        Alert.alert('Could not save reminder', msg);
+      } finally {
+        setSavingKey(null);
+      }
+    },
+    [session, savingKey],
   );
 
   const handleSignOut = useCallback(async () => {
@@ -59,10 +90,30 @@ export default function SettingsTab() {
 
       <View style={styles.card}>
         <Text style={styles.cardLabel}>Daily reminder</Text>
-        <Text style={styles.cardValue}>Coming soon</Text>
         <Text style={styles.cardBody}>
-          A gentle nudge at a time you pick, to come back and start one small thing.
+          A gentle nudge to come back and start one small thing. Pick a time, or
+          turn it off.
         </Text>
+        <View style={styles.chipRow}>
+          {REMINDER_PRESETS.map((preset) => {
+            const active = preset.time === activeTime;
+            const saving = savingKey === preset.key;
+            return (
+              <Pressable
+                key={preset.key}
+                onPress={() => handleSelectPreset(preset.time, preset.key)}
+                disabled={savingKey !== null}
+                accessibilityRole="button"
+                accessibilityState={{ selected: active }}
+                style={[styles.chip, active && styles.chipActive]}
+              >
+                <Text style={[styles.chipText, active && styles.chipTextActive]}>
+                  {saving ? '...' : preset.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
       </View>
 
       <View style={styles.signOutRow}>
@@ -118,6 +169,32 @@ const styles = StyleSheet.create({
     lineHeight: typography.fontSize.base * typography.lineHeight.normal,
     color: colors.textMuted,
     marginTop: spacing.xs,
+  },
+  chipRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+    marginTop: spacing.md,
+  },
+  chip: {
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.base,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surfaceMuted,
+  },
+  chipActive: {
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
+  },
+  chipText: {
+    fontSize: typography.fontSize.sm,
+    fontWeight: typography.fontWeight.semibold,
+    color: colors.text,
+  },
+  chipTextActive: {
+    color: colors.textOnPrimary,
   },
   signOutRow: {
     marginTop: spacing.md,

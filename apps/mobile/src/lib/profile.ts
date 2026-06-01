@@ -6,6 +6,8 @@ export { validateDisplayName };
 export type Profile = {
   id: string;
   display_name: string;
+  // Local time-of-day for the daily reminder ("HH:MM:SS"), or null when off.
+  reminder_time: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -22,6 +24,23 @@ export async function saveDisplayName(userId: string, displayName: string): Prom
       { id: userId, display_name: validation.value },
       { onConflict: 'id' },
     )
+    .select()
+    .single();
+  if (error) throw error;
+  return data as Profile;
+}
+
+// Set (or clear, with null) the daily reminder time. Uses update, not upsert:
+// the profile always exists by the time the user reaches Settings, and an upsert
+// could try to insert a row with no display_name (NOT NULL) and fail.
+export async function saveReminderTime(
+  userId: string,
+  reminderTime: string | null,
+): Promise<Profile> {
+  const { data, error } = await supabase
+    .from('profiles')
+    .update({ reminder_time: reminderTime })
+    .eq('id', userId)
     .select()
     .single();
   if (error) throw error;
