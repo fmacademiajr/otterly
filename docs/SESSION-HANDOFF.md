@@ -119,7 +119,9 @@ cleaned. Next migrations, e.g. skippable name, still need per-batch OK.)
 
 ## Test data note (live prod DB, project tbggdwmrbdflemrnjvfq)
 
-CLEANED 2026-06-01: all anon QA users deleted via SQL editor, verify returned all
-zeros. The DB starts empty for the next session. If QA repopulates it, the cleanup
-SQL is at `~/Desktop/otterly-test-data-cleanup.sql`, and sign-out now lets QA reuse
+CLEANED 2026-06-01 to all-zeros, then REPOPULATED by reminders testing the same day.
+Current residue: 1 anon "Fernando" profile (reminder_time null after an Off tap) + a
+"water the plants" task + its 8 steps. Harmless. To get back to empty, re-run the
+cleanup SQL at `~/Desktop/otterly-test-data-cleanup.sql` (the nuke deletes all anon
+users and cascades). Sign-out now lets QA reuse
 one user instead of compounding rows.
