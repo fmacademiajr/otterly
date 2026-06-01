@@ -23,7 +23,7 @@ type ScreenState =
   | { phase: 'empty' }
   | { phase: 'submitting' }
   | { phase: 'error'; message: string }
-  | { phase: 'loaded'; task: Task; steps: Step[] };
+  | { phase: 'loaded'; task: Task; steps: Step[]; intro?: string };
 
 /** Client-only id for local sub-steps; no DB row exists for these. */
 function localId(parentId: string, index: number): string {
@@ -71,9 +71,9 @@ export default function ShrinkTab() {
 
     setScreen({ phase: 'submitting' });
     try {
-      const steps = await shrinkTask(trimmed, difficulty);
+      const { steps, intro } = await shrinkTask(trimmed, difficulty);
       const { task, steps: savedSteps } = await createTaskWithSteps(trimmed, difficulty, steps);
-      setScreen({ phase: 'loaded', task, steps: savedSteps });
+      setScreen({ phase: 'loaded', task, steps: savedSteps, intro });
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Something went wrong.';
       setScreen({ phase: 'error', message: msg });
@@ -127,7 +127,7 @@ export default function ShrinkTab() {
 
       setReshrinkingId(parentStep.id);
       try {
-        const subTexts = await shrinkTask(parentStep.text, 'easy');
+        const { steps: subTexts } = await shrinkTask(parentStep.text, 'hard', { substep: true });
 
         const subSteps: Step[] = subTexts.map((text, i) => ({
           id: localId(parentStep.id, i),
@@ -208,6 +208,7 @@ export default function ShrinkTab() {
           <LoadedState
             task={screen.task}
             steps={screen.steps}
+            intro={screen.intro}
             reshrinkingId={reshrinkingId}
             onToggleDone={handleToggleDone}
             onReshrink={handleReshrink}
@@ -280,13 +281,14 @@ function ErrorState({ message, onRetry }: ErrorStateProps) {
 type LoadedStateProps = {
   task: Task;
   steps: Step[];
+  intro?: string;
   reshrinkingId: string | null;
   onToggleDone: (id: string, next: boolean) => void;
   onReshrink: (step: Step) => void;
   onNewTask: () => void;
 };
 
-function LoadedState({ task, steps, reshrinkingId, onToggleDone, onReshrink, onNewTask }: LoadedStateProps) {
+function LoadedState({ task, steps, intro, reshrinkingId, onToggleDone, onReshrink, onNewTask }: LoadedStateProps) {
   const doneCount = steps.filter((s) => s.isDone).length;
 
   return (
@@ -300,6 +302,10 @@ function LoadedState({ task, steps, reshrinkingId, onToggleDone, onReshrink, onN
         </View>
         <Button label="New task" variant="ghost" size="sm" onPress={onNewTask} />
       </View>
+
+      {intro != null && intro.trim().length > 0 && (
+        <Text style={styles.intro}>{intro.trim()}</Text>
+      )}
 
       <Text style={styles.progress}>
         {doneCount} of {steps.length} done
@@ -430,6 +436,11 @@ const styles = StyleSheet.create({
     fontSize: typography.fontSize.sm,
     color: colors.textSubtle,
     fontWeight: typography.fontWeight.medium,
+  },
+  intro: {
+    fontSize: typography.fontSize.base,
+    color: colors.textMuted,
+    lineHeight: typography.fontSize.base * 1.6,
   },
   progress: {
     fontSize: typography.fontSize.sm,

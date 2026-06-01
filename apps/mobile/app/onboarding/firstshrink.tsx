@@ -42,7 +42,7 @@ export default function FirstShrink() {
       // Defensive: welcome.tsx already created the session, but make sure one
       // exists so the RLS-default user_id on the insert resolves.
       await ensureAnonymousSession();
-      const steps = await shrinkTask(trimmed, 'medium');
+      const { steps } = await shrinkTask(trimmed, 'medium');
       await createTaskWithSteps(trimmed, 'medium', steps);
       setScreen({ phase: 'proof', steps });
     } catch (err) {
