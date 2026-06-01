@@ -78,21 +78,38 @@ returning-user reload→stable home. Screenshots: `~/Desktop/otterly-09/10-*.png
 - D23 (decisions log): Home shows one active task, no list in v1. Checked D1-D22 +
   PRD first; not previously decided. Flagged for Fernando to override.
 
+## DONE 2026-06-01: daily reminders (commit d9b67c6, migration applied)
+
+Settings daily-reminder picker is live. Preset anchor moments (Off / Morning 09:00 /
+Midday 12:00 / Evening 18:00 / Night 21:00), not a free picker — cross-platform, no
+datetime module, predictable time fits ADHD use.
+
+- Migration 20260601000000 APPLIED to prod (`db push`, history reconciled
+  Local==Remote): `profiles.reminder_time time` nullable, NULL = off. Existing RLS
+  covers it.
+- `src/lib/reminders.ts`: expo-notifications, web-guarded. cancel-then-schedule a
+  DAILY trigger, permission request, Android channel, normalizeTime for chip match.
+- `src/lib/profile.ts`: `saveReminderTime` via update().eq() (not upsert).
+- `settings.tsx`: chips schedule BEFORE persisting, so a permission denial never
+  saves a time that fires nothing.
+
+Verified on web (browse): bundle loads with expo-notifications; tap Evening →
+persists to profiles.reminder_time → survives hard reload (re-fetched from DB) →
+Evening chip teal; tap Off → persists null → Off active. Screenshots
+`~/Desktop/otterly-12/13-*.png`.
+NOT verified (needs a device / EAS dev build, web can't): the notification actually
+firing, and the native permission prompt. Built correct-by-construction.
+
 ## NEXT STEP — resume here: pick from the backlog below
 
-Backlog is thin now. Suggested next: gentle finished states polish, or start the
-deferred-reminders work IF Fernando approves the migration (gated ask 1).
+Backlog is thin. The remaining reminders work is device-only: do an EAS/dev build,
+grant notifications, confirm one fires at the set time. Otherwise: gentle finished
+states polish, or skippable name (needs a migration, see below).
 
 ## Gated asks (need Fernando's OK — do NOT do unprompted)
 
-1. Daily reminders. Two walls: a native notifications module (web-broken in the dev
-   loop) AND a `profiles.reminder_time` column (prod migration needs approval). The
-   Settings row says "Coming soon" until both clear. To proceed: approve the
-   migration, then build the picker reading/writing profiles + a native build path.
-2. DONE 2026-06-01: test-data cleanup. Fernando ran the nuke in the SQL editor.
-   Deleted all 10 anon QA users; cascade cleared profiles/tasks/steps/activity.
-   Verify query returned all zeros. Prod DB is clean. (SQL kept at
-   `~/Desktop/otterly-test-data-cleanup.sql` for reuse if QA repopulates.)
+(none open — both prior asks are done: reminders migration applied, test-data
+cleaned. Next migrations, e.g. skippable name, still need per-batch OK.)
 
 ## Self-contained backlog (no walls)
 
