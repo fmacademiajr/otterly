@@ -89,9 +89,10 @@ deferred-reminders work IF Fernando approves the migration (gated ask 1).
    loop) AND a `profiles.reminder_time` column (prod migration needs approval). The
    Settings row says "Coming soon" until both clear. To proceed: approve the
    migration, then build the picker reading/writing profiles + a native build path.
-2. Test-data cleanup SQL is written: `~/Desktop/otterly-test-data-cleanup.sql`.
-   Run it in the Supabase SQL editor (step 1 = inspect, step 2b = nuke anon test
-   users, cascades clean). Destructive prod op, so left for Fernando.
+2. DONE 2026-06-01: test-data cleanup. Fernando ran the nuke in the SQL editor.
+   Deleted all 10 anon QA users; cascade cleared profiles/tasks/steps/activity.
+   Verify query returned all zeros. Prod DB is clean. (SQL kept at
+   `~/Desktop/otterly-test-data-cleanup.sql` for reuse if QA repopulates.)
 
 ## Self-contained backlog (no walls)
 
@@ -101,10 +102,7 @@ deferred-reminders work IF Fernando approves the migration (gated ask 1).
 
 ## Test data note (live prod DB, project tbggdwmrbdflemrnjvfq)
 
-Browser QA across sessions has left several throwaway anon users + tasks ("Tester"
-and "Fernando" profiles; tasks like "do my laundry", "clean out my overflowing email
-inbox", "sort the pile of mail on my desk", "take out the recycling", with their
-steps + activity rows). Owner-only RLS / anon-denied, so cleanup is dashboard-only.
-All harmless. Cleanup SQL is ready at `~/Desktop/otterly-test-data-cleanup.sql`
-(gated ask 2). Now that sign-out exists, future QA can reuse one user instead of
-compounding rows.
+CLEANED 2026-06-01: all anon QA users deleted via SQL editor, verify returned all
+zeros. The DB starts empty for the next session. If QA repopulates it, the cleanup
+SQL is at `~/Desktop/otterly-test-data-cleanup.sql`, and sign-out now lets QA reuse
+one user instead of compounding rows.
