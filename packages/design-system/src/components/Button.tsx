@@ -40,6 +40,7 @@ function getTextStyle(variant: ButtonVariant, size: ButtonSize): TextStyle {
   const { fontSize } = sizeStyles[size];
   const base: TextStyle = {
     fontSize,
+    fontFamily: typography.fontFamily.bodySemibold,
     fontWeight: typography.fontWeight.semibold,
   };
   if (variant === 'primary') return { ...base, color: colors.textOnPrimary };

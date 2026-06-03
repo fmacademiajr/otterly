@@ -374,7 +374,7 @@ const styles = StyleSheet.create({
   },
   heading: {
     fontSize: typography.fontSize['3xl'],
-    fontWeight: typography.fontWeight.bold,
+    fontFamily: typography.fontFamily.display,
     color: colors.text,
   },
   subheading: {
@@ -395,6 +395,7 @@ const styles = StyleSheet.create({
   },
   sectionLabel: {
     fontSize: typography.fontSize.sm,
+    fontFamily: typography.fontFamily.bodySemibold,
     fontWeight: typography.fontWeight.semibold,
     color: colors.textMuted,
   },
@@ -405,7 +406,7 @@ const styles = StyleSheet.create({
   // Error state
   errorHeading: {
     fontSize: typography.fontSize.xl,
-    fontWeight: typography.fontWeight.semibold,
+    fontFamily: typography.fontFamily.display,
     color: colors.text,
     marginBottom: spacing.sm,
   },
@@ -432,11 +433,12 @@ const styles = StyleSheet.create({
   },
   taskTitle: {
     fontSize: typography.fontSize['2xl'],
-    fontWeight: typography.fontWeight.bold,
+    fontFamily: typography.fontFamily.display,
     color: colors.text,
   },
   difficultyBadge: {
     fontSize: typography.fontSize.sm,
+    fontFamily: typography.fontFamily.bodyMedium,
     color: colors.textSubtle,
     fontWeight: typography.fontWeight.medium,
   },
@@ -447,6 +449,8 @@ const styles = StyleSheet.create({
   },
   progress: {
     fontSize: typography.fontSize.sm,
+    fontFamily: typography.fontFamily.num,
+    fontVariant: ['tabular-nums'],
     color: colors.textMuted,
   },
   stepList: {

@@ -56,13 +56,13 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: typography.fontSize['3xl'],
-    fontWeight: typography.fontWeight.bold,
+    fontFamily: typography.fontFamily.display,
     color: colors.text,
     marginBottom: spacing.md,
   },
   subtitle: {
     fontSize: typography.fontSize.lg,
-    fontWeight: typography.fontWeight.regular,
+    fontFamily: typography.fontFamily.body,
     color: colors.textMuted,
     lineHeight: typography.fontSize.lg * typography.lineHeight.relaxed,
   },

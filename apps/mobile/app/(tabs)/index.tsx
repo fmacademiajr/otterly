@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
   },
   greeting: {
     fontSize: typography.fontSize['3xl'],
-    fontWeight: typography.fontWeight.bold,
+    fontFamily: typography.fontFamily.display,
     color: colors.text,
     marginBottom: spacing.lg,
   },
@@ -170,6 +170,7 @@ const styles = StyleSheet.create({
   },
   cardLabel: {
     fontSize: typography.fontSize.sm,
+    fontFamily: typography.fontFamily.bodySemibold,
     fontWeight: typography.fontWeight.semibold,
     color: colors.textSubtle,
     marginBottom: spacing.xs,
@@ -178,12 +179,13 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: typography.fontSize.xl,
-    fontWeight: typography.fontWeight.semibold,
+    fontFamily: typography.fontFamily.display,
     color: colors.text,
     marginBottom: spacing.sm,
   },
   cardBody: {
     fontSize: typography.fontSize.base,
+    fontFamily: typography.fontFamily.body,
     lineHeight: typography.fontSize.base * typography.lineHeight.normal,
     color: colors.textMuted,
   },
@@ -205,6 +207,8 @@ const styles = StyleSheet.create({
   progressText: {
     marginTop: spacing.sm,
     fontSize: typography.fontSize.sm,
+    fontFamily: typography.fontFamily.num,
+    fontVariant: ['tabular-nums'],
     color: colors.textMuted,
   },
   cardAction: {

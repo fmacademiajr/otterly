@@ -61,6 +61,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: typography.fontSize.sm,
+    fontFamily: typography.fontFamily.bodySemibold,
     fontWeight: typography.fontWeight.semibold,
   },
   labelSelected: {

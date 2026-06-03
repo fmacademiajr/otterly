@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
   },
   heading: {
     fontSize: typography.fontSize['3xl'],
-    fontWeight: typography.fontWeight.bold,
+    fontFamily: typography.fontFamily.display,
     color: colors.text,
   },
   subheading: {
@@ -210,7 +210,8 @@ const styles = StyleSheet.create({
   },
   stepNumber: {
     fontSize: typography.fontSize.base,
-    fontWeight: typography.fontWeight.bold,
+    fontFamily: typography.fontFamily.numSemibold,
+    fontVariant: ['tabular-nums'],
     color: colors.primary,
     minWidth: 20,
   },
@@ -224,7 +225,7 @@ const styles = StyleSheet.create({
   // Error state
   errorHeading: {
     fontSize: typography.fontSize.xl,
-    fontWeight: typography.fontWeight.semibold,
+    fontFamily: typography.fontFamily.display,
     color: colors.text,
     marginBottom: spacing.sm,
   },

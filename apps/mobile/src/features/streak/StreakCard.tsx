@@ -46,11 +46,14 @@ const styles = StyleSheet.create({
   },
   streak: {
     fontSize: typography.fontSize.lg,
+    fontFamily: typography.fontFamily.bodySemibold,
     fontWeight: typography.fontWeight.semibold,
     color: colors.text,
   },
   week: {
     fontSize: typography.fontSize.sm,
+    fontFamily: typography.fontFamily.num,
+    fontVariant: ['tabular-nums'],
     color: colors.textMuted,
   },
   dots: {

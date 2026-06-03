@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: typography.fontSize.xl,
-    fontWeight: typography.fontWeight.semibold,
+    fontFamily: typography.fontFamily.display,
     color: colors.text,
     marginBottom: spacing.base,
     marginTop: spacing['2xl'],

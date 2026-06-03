@@ -141,7 +141,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: typography.fontSize['3xl'],
-    fontWeight: typography.fontWeight.bold,
+    fontFamily: typography.fontFamily.display,
     color: colors.text,
   },
   card: {
@@ -154,6 +154,7 @@ const styles = StyleSheet.create({
   },
   cardLabel: {
     fontSize: typography.fontSize.sm,
+    fontFamily: typography.fontFamily.bodySemibold,
     fontWeight: typography.fontWeight.semibold,
     color: colors.textSubtle,
     textTransform: 'uppercase',
@@ -161,6 +162,7 @@ const styles = StyleSheet.create({
   },
   cardValue: {
     fontSize: typography.fontSize.lg,
+    fontFamily: typography.fontFamily.bodySemibold,
     fontWeight: typography.fontWeight.semibold,
     color: colors.text,
   },
@@ -190,6 +192,7 @@ const styles = StyleSheet.create({
   },
   chipText: {
     fontSize: typography.fontSize.sm,
+    fontFamily: typography.fontFamily.bodySemibold,
     fontWeight: typography.fontWeight.semibold,
     color: colors.text,
   },

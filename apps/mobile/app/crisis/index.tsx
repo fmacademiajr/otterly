@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
   },
   heading: {
     color: colors.crisisText,
-    fontFamily: typography.fontFamily.sans,
+    fontFamily: typography.fontFamily.bodySemibold,
     fontSize: typography.fontSize['2xl'],
     fontWeight: typography.fontWeight.semibold,
     lineHeight: typography.fontSize['2xl'] * typography.lineHeight.normal,

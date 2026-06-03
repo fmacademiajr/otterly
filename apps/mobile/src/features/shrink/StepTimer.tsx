@@ -132,11 +132,15 @@ const styles = StyleSheet.create({
   },
   durationText: {
     fontSize: typography.fontSize.xs,
+    fontFamily: typography.fontFamily.numMedium,
+    fontVariant: ['tabular-nums'],
     fontWeight: typography.fontWeight.medium,
     color: colors.textMuted,
   },
   countdown: {
     fontSize: typography.fontSize.sm,
+    fontFamily: typography.fontFamily.numSemibold,
+    fontVariant: ['tabular-nums'],
     fontWeight: typography.fontWeight.semibold,
     color: colors.primary,
     minWidth: 44,
@@ -152,6 +156,7 @@ const styles = StyleSheet.create({
   },
   controlText: {
     fontSize: typography.fontSize.xs,
+    fontFamily: typography.fontFamily.bodyMedium,
     fontWeight: typography.fontWeight.medium,
     color: colors.textMuted,
   },
