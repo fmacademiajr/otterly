@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
 import { Redirect, useRouter, useFocusEffect } from 'expo-router';
 import { Button, colors, typography, spacing, radius } from '@otterly/design-system';
+import { CompletionCard } from '../../src/components/CompletionCard';
 import { useSession } from '../../src/lib/session';
 import { getProfile, type Profile } from '../../src/lib/profile';
 import { getLatestTask, setTaskCompleted } from '../../src/lib/tasks';
@@ -126,16 +127,13 @@ export default function HomeTab() {
       )}
 
       {task && allDone && (
-        <View style={styles.card}>
-          <Text style={styles.cardLabel}>Done</Text>
-          <Text style={styles.cardTitle}>You finished it</Text>
-          <Text style={styles.cardBody}>
-            {task.title}. Every step complete. That counts.
-          </Text>
-          <View style={styles.cardAction}>
-            <Button label="Shrink another" onPress={() => router.push('/shrink')} />
-          </View>
-        </View>
+        <CompletionCard
+          eyebrow="Done"
+          title="You did it"
+          body={`${task.title}. The one that was hard to start. Finished.`}
+          buttonLabel="Shrink another"
+          onPress={() => router.push('/shrink')}
+        />
       )}
     </ScrollView>
   );

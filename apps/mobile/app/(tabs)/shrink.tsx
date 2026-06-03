@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { colors, typography, spacing, radius } from '@otterly/design-system';
 import { Button } from '@otterly/design-system';
+import { CompletionCard } from '../../src/components/CompletionCard';
 import { useSession } from '../../src/lib/session';
 import { shrinkTask } from '../../src/lib/shrink';
 import { createTaskWithSteps, getLatestTask, setStepDone } from '../../src/lib/tasks';
@@ -324,10 +325,12 @@ function LoadedState({ task, steps, intro, reshrinkingId, onToggleDone, onReshri
       </View>
 
       {doneCount === steps.length && steps.length > 0 && (
-        <View style={styles.allDoneBanner}>
-          <Text style={styles.allDoneText}>All done. That counts.</Text>
-          <Button label="Start something new" variant="primary" onPress={onNewTask} />
-        </View>
+        <CompletionCard
+          title="Every step done."
+          body="Starting was the hard part."
+          buttonLabel="Start something new"
+          onPress={onNewTask}
+        />
       )}
     </View>
   );
@@ -448,20 +451,5 @@ const styles = StyleSheet.create({
   },
   stepList: {
     gap: spacing.md,
-  },
-  allDoneBanner: {
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    padding: spacing.lg,
-    alignItems: 'center',
-    gap: spacing.base,
-    borderWidth: 1,
-    borderColor: colors.border,
-    marginTop: spacing.md,
-  },
-  allDoneText: {
-    fontSize: typography.fontSize.lg,
-    fontWeight: typography.fontWeight.semibold,
-    color: colors.success,
   },
 });

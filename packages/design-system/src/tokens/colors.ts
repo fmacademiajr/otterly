@@ -24,6 +24,8 @@ export const colors = {
   primary: '#5E8B82',
   primaryHover: '#4E7670',
   primaryActive: '#3F605B',
+  // Soft teal tint for anchor moments (task completion). Low-stim per PRD 5.1.
+  primarySurface: '#EDF4F1',
 
   // Accent (TBD — placeholder warm amber for anchor moments)
   accent: '#D4A24F',
