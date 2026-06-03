@@ -1,5 +1,5 @@
 import { View, Text, Pressable, StyleSheet } from 'react-native';
-import { colors, spacing, radius, typography } from '@otterly/design-system';
+import { spacing, radius, typography, useThemedStyles, type ThemeColors } from '@otterly/design-system';
 import { Button } from '@otterly/design-system';
 import { StepTimer } from './StepTimer';
 import type { Step } from './types';
@@ -12,6 +12,7 @@ type Props = {
 };
 
 export function StepRow({ step, onToggleDone, onReshrink, reshrinking = false }: Props) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.container}>
       <View style={styles.topRow}>
@@ -51,7 +52,7 @@ export function StepRow({ step, onToggleDone, onReshrink, reshrinking = false }:
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   container: {
     backgroundColor: colors.surface,
     borderRadius: radius.lg,

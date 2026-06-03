@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Alert } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { Button, colors, typography, spacing, radius } from '@otterly/design-system';
+import { Button, typography, spacing, radius, useTheme, useThemedStyles, type ThemeColors } from '@otterly/design-system';
 import { useSession, signOut } from '../../src/lib/session';
 import { getProfile, saveReminderTime, type Profile } from '../../src/lib/profile';
 import { REMINDER_PRESETS, applyDailyReminder, normalizeTime } from '../../src/lib/reminders';
@@ -14,7 +14,9 @@ import { REMINDER_PRESETS, applyDailyReminder, normalizeTime } from '../../src/l
 // than a fiddly dial. Scheduling is native-only — on web the preference still saves
 // but nothing fires (local notifications don't work in react-native-web).
 export default function SettingsTab() {
+  const styles = useThemedStyles(makeStyles);
   const { session } = useSession();
+  const { scheme, setScheme } = useTheme();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [signingOut, setSigningOut] = useState(false);
   const [savingKey, setSavingKey] = useState<string | null>(null);
@@ -116,6 +118,29 @@ export default function SettingsTab() {
         </View>
       </View>
 
+      <View style={styles.card}>
+        <Text style={styles.cardLabel}>Appearance</Text>
+        <Text style={styles.cardBody}>Choose how Otterly looks.</Text>
+        <View style={styles.chipRow}>
+          {(['light', 'dark'] as const).map((s) => {
+            const active = scheme === s;
+            return (
+              <Pressable
+                key={s}
+                onPress={() => setScheme(s)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: active }}
+                style={[styles.chip, active && styles.chipActive]}
+              >
+                <Text style={[styles.chipText, active && styles.chipTextActive]}>
+                  {s === 'light' ? 'Light' : 'Dark'}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+
       <View style={styles.signOutRow}>
         <Button
           label={signingOut ? 'Signing out...' : 'Sign out'}
@@ -128,7 +153,7 @@ export default function SettingsTab() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,

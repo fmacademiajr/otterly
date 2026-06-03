@@ -14,11 +14,17 @@ import {
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Text } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  ThemeProvider as OtterlyThemeProvider,
+  useTheme as useOtterlyTheme,
+  type ColorScheme,
+} from '@otterly/design-system';
 import 'react-native-reanimated';
 
-import { useColorScheme } from '@/components/useColorScheme';
+const THEME_KEY = 'otterly.theme';
 
 // General Sans is the body font (DESIGN.md). Set it as the default for every
 // <Text> so unstyled body copy matches the system without per-component edits.
@@ -61,24 +67,64 @@ export default function RootLayout() {
     if (error) throw error;
   }, [error]);
 
+  // Load the persisted theme choice before first paint so we don't flash light.
+  const [themeReady, setThemeReady] = useState(false);
+  const [initialScheme, setInitialScheme] = useState<ColorScheme>('light');
   useEffect(() => {
-    if (loaded) {
+    AsyncStorage.getItem(THEME_KEY)
+      .then((v) => {
+        if (v === 'light' || v === 'dark') setInitialScheme(v);
+      })
+      .finally(() => setThemeReady(true));
+  }, []);
+
+  useEffect(() => {
+    if (loaded && themeReady) {
       SplashScreen.hideAsync();
     }
-  }, [loaded]);
+  }, [loaded, themeReady]);
 
-  if (!loaded) {
+  if (!loaded || !themeReady) {
     return null;
   }
 
-  return <RootLayoutNav />;
+  return <RootLayoutNav initialScheme={initialScheme} />;
 }
 
-function RootLayoutNav() {
-  const colorScheme = useColorScheme();
+function RootLayoutNav({ initialScheme }: { initialScheme: ColorScheme }) {
+  return (
+    <OtterlyThemeProvider
+      initialScheme={initialScheme}
+      onSchemeChange={(s) => {
+        AsyncStorage.setItem(THEME_KEY, s).catch(() => {});
+      }}
+    >
+      <ThemedNav />
+    </OtterlyThemeProvider>
+  );
+}
+
+// Drive React Navigation's theme (header, tab bar, screen backgrounds) from the
+// Otterly palette so the nav chrome follows the same light/dark toggle as content.
+function ThemedNav() {
+  const { scheme, colors } = useOtterlyTheme();
+  const navTheme = useMemo(() => {
+    const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
+    return {
+      ...base,
+      colors: {
+        ...base.colors,
+        primary: colors.primary,
+        background: colors.background,
+        card: colors.background,
+        text: colors.text,
+        border: colors.border,
+      },
+    };
+  }, [scheme, colors]);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={navTheme}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="modal" options={{ presentation: 'modal' }} />

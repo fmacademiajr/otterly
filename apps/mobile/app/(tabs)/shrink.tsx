@@ -9,7 +9,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { colors, typography, spacing, radius } from '@otterly/design-system';
+import { typography, spacing, radius, useThemedStyles, useTheme, type ThemeColors } from '@otterly/design-system';
 import { Button } from '@otterly/design-system';
 import { CompletionCard } from '../../src/components/CompletionCard';
 import { useSession } from '../../src/lib/session';
@@ -38,6 +38,8 @@ const DIFFICULTY_LABELS: Record<Difficulty, string> = {
 };
 
 export default function ShrinkTab() {
+  const styles = useThemedStyles(makeStyles);
+  const { colors } = useTheme();
   const { session, loading: sessionLoading } = useSession();
   const [taskInput, setTaskInput] = useState('');
   const [difficulty, setDifficulty] = useState<Difficulty>('medium');
@@ -232,6 +234,8 @@ type EmptyStateProps = {
 };
 
 function EmptyState({ value, onChangeText, difficulty, onDifficultyChange, onSubmit }: EmptyStateProps) {
+  const styles = useThemedStyles(makeStyles);
+  const { colors } = useTheme();
   return (
     <View style={styles.emptyContainer}>
       <Text style={styles.heading}>One thing at a time.</Text>
@@ -270,6 +274,7 @@ type ErrorStateProps = {
 };
 
 function ErrorState({ message, onRetry }: ErrorStateProps) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.center}>
       <Text style={styles.errorHeading}>That didn't work.</Text>
@@ -290,6 +295,7 @@ type LoadedStateProps = {
 };
 
 function LoadedState({ task, steps, intro, reshrinkingId, onToggleDone, onReshrink, onNewTask }: LoadedStateProps) {
+  const styles = useThemedStyles(makeStyles);
   const doneCount = steps.filter((s) => s.isDone).length;
 
   return (
@@ -338,7 +344,7 @@ function LoadedState({ task, steps, intro, reshrinkingId, onToggleDone, onReshri
 
 // --- Styles ---
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   flex: {
     flex: 1,
     backgroundColor: colors.background,

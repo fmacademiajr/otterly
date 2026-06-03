@@ -1,5 +1,6 @@
 import { Pressable, Text, type PressableProps, type ViewStyle, type TextStyle } from 'react-native';
-import { colors, typography, spacing, radius } from '../tokens';
+import { typography, spacing, radius, type ThemeColors } from '../tokens';
+import { useTheme } from '../theme';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -17,7 +18,12 @@ const sizeStyles: Record<ButtonSize, { padV: number; padH: number; fontSize: num
   lg: { padV: spacing.base, padH: spacing.lg, fontSize: typography.fontSize.lg },
 };
 
-function getContainerStyle(variant: ButtonVariant, size: ButtonSize, disabled: boolean): ViewStyle {
+function getContainerStyle(
+  colors: ThemeColors,
+  variant: ButtonVariant,
+  size: ButtonSize,
+  disabled: boolean,
+): ViewStyle {
   const { padV, padH } = sizeStyles[size];
   const base: ViewStyle = {
     paddingVertical: padV,
@@ -36,7 +42,7 @@ function getContainerStyle(variant: ButtonVariant, size: ButtonSize, disabled: b
   return { ...base, backgroundColor: 'transparent' };
 }
 
-function getTextStyle(variant: ButtonVariant, size: ButtonSize): TextStyle {
+function getTextStyle(colors: ThemeColors, variant: ButtonVariant, size: ButtonSize): TextStyle {
   const { fontSize } = sizeStyles[size];
   const base: TextStyle = {
     fontSize,
@@ -48,15 +54,16 @@ function getTextStyle(variant: ButtonVariant, size: ButtonSize): TextStyle {
 }
 
 export function Button({ label, variant = 'primary', size = 'md', disabled = false, ...rest }: ButtonProps) {
+  const { colors } = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       disabled={disabled}
-      style={getContainerStyle(variant, size, disabled)}
+      style={getContainerStyle(colors, variant, size, disabled)}
       {...rest}
     >
-      <Text style={getTextStyle(variant, size)}>{label}</Text>
+      <Text style={getTextStyle(colors, variant, size)}>{label}</Text>
     </Pressable>
   );
 }

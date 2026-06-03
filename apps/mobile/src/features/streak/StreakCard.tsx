@@ -1,10 +1,11 @@
 import { View, Text, StyleSheet } from 'react-native';
-import { colors, typography, spacing, radius } from '@otterly/design-system';
+import { typography, spacing, radius, useThemedStyles, type ThemeColors } from '@otterly/design-system';
 import type { StreakStats } from './streak';
 
 // A calm streak surface. The honest "X of 7 days" sits next to a gentle streak
 // count. No fire, no shame, no "you lost it" language.
 export function StreakCard({ stats }: { stats: StreakStats }) {
+  const styles = useThemedStyles(makeStyles);
   const { currentStreak, daysThisWeek, weekDots } = stats;
   const streakLabel =
     currentStreak > 0
@@ -29,7 +30,7 @@ export function StreakCard({ stats }: { stats: StreakStats }) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
     borderWidth: 1,

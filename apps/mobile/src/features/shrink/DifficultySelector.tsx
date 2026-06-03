@@ -1,5 +1,5 @@
 import { View, Pressable, Text, StyleSheet } from 'react-native';
-import { colors, spacing, radius, typography } from '@otterly/design-system';
+import { spacing, radius, typography, useThemedStyles, type ThemeColors } from '@otterly/design-system';
 import type { Difficulty } from './types';
 
 const OPTIONS: { value: Difficulty; label: string }[] = [
@@ -14,6 +14,7 @@ type Props = {
 };
 
 export function DifficultySelector({ value, onChange }: Props) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.row} accessibilityRole="radiogroup" accessibilityLabel="Task difficulty">
       {OPTIONS.map((opt) => {
@@ -38,7 +39,7 @@ export function DifficultySelector({ value, onChange }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   row: {
     flexDirection: 'row',
     gap: spacing.sm,

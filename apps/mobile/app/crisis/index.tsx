@@ -1,5 +1,5 @@
 import { View, Text, StyleSheet } from 'react-native';
-import { colors, spacing, typography } from '@otterly/design-system';
+import { spacing, typography, useThemedStyles, type ThemeColors } from '@otterly/design-system';
 
 // Crisis flow placeholder per D5. The route exists so navigation paths
 // are ready; real content (PH 1553, US 988, Samaritans 116 123) lands
@@ -13,6 +13,7 @@ import { colors, spacing, typography } from '@otterly/design-system';
 // is unreachable. The moment a user can reach this in actual distress,
 // the copy harms them.
 export default function CrisisScreen() {
+  const styles = useThemedStyles(makeStyles);
   return (
     <View style={styles.container}>
       <Text style={styles.heading}>Crisis routing under review</Text>
@@ -20,7 +21,7 @@ export default function CrisisScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.crisisSurface,

@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
 import { Redirect, useRouter, useFocusEffect } from 'expo-router';
-import { Button, colors, typography, spacing, radius } from '@otterly/design-system';
+import { Button, typography, spacing, radius, useThemedStyles, useTheme, type ThemeColors } from '@otterly/design-system';
 import { CompletionCard } from '../../src/components/CompletionCard';
 import { useSession } from '../../src/lib/session';
 import { getProfile, type Profile } from '../../src/lib/profile';
@@ -18,6 +18,8 @@ import type { Step, Task } from '../../src/features/shrink/types';
 //     naming. Sending them to /welcome would re-trigger first-shrink.)
 //   - Otherwise → greeting + the current task and its step progress
 export default function HomeTab() {
+  const styles = useThemedStyles(makeStyles);
+  const { colors } = useTheme();
   const router = useRouter();
   const { session, loading: sessionLoading } = useSession();
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -139,7 +141,7 @@ export default function HomeTab() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   center: {
     flex: 1,
     alignItems: 'center',

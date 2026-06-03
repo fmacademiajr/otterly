@@ -1,7 +1,7 @@
 import React from 'react';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Tabs } from 'expo-router';
-import { colors } from '@otterly/design-system';
+import { useTheme } from '@otterly/design-system';
 
 import { useClientOnlyValue } from '@/components/useClientOnlyValue';
 
@@ -14,6 +14,7 @@ function TabBarIcon(props: {
 }
 
 export default function TabLayout() {
+  const { colors } = useTheme();
   return (
     <Tabs
       screenOptions={{

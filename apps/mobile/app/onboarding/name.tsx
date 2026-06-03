@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { View, Text, TextInput, StyleSheet, Alert } from 'react-native';
 import { router } from 'expo-router';
-import { Button, colors, typography, spacing, radius } from '@otterly/design-system';
+import { Button, typography, spacing, radius, useThemedStyles, useTheme, type ThemeColors } from '@otterly/design-system';
 import { ensureAnonymousSession } from '../../src/lib/session';
 import { saveDisplayName, validateDisplayName } from '../../src/lib/profile';
 
 // Onboarding step 1: capture display name and write a profile row.
 // Block I throwaway test feature, now Phase 1 production.
 export default function NameInput() {
+  const styles = useThemedStyles(makeStyles);
+  const { colors } = useTheme();
   const [name, setName] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -60,7 +62,7 @@ export default function NameInput() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,

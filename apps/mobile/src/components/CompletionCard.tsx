@@ -1,6 +1,13 @@
 import { View, Text, StyleSheet } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
-import { Button, colors, typography, spacing, radius } from '@otterly/design-system';
+import {
+  Button,
+  typography,
+  spacing,
+  radius,
+  useThemedStyles,
+  type ThemeColors,
+} from '@otterly/design-system';
 
 export type CompletionCardProps = {
   title: string;
@@ -14,6 +21,7 @@ export type CompletionCardProps = {
 // Home and Shrink "done" moments feel like the same product. Uses a reanimated
 // entering animation (not a layout animation) so the fade plays reliably on web.
 export function CompletionCard({ title, buttonLabel, onPress, eyebrow, body }: CompletionCardProps) {
+  const styles = useThemedStyles(makeStyles);
   return (
     <Animated.View entering={FadeInDown.duration(450)} style={styles.card}>
       <View style={styles.checkCircle}>
@@ -31,7 +39,7 @@ export function CompletionCard({ title, buttonLabel, onPress, eyebrow, body }: C
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   card: {
     backgroundColor: colors.primarySurface,
     borderRadius: radius.lg,

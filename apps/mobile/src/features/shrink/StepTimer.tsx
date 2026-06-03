@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
-import { colors, spacing, radius, typography } from '@otterly/design-system';
+import { spacing, radius, typography, useThemedStyles, type ThemeColors } from '@otterly/design-system';
 
 const DURATIONS = [5, 10, 25] as const;
 
@@ -13,6 +13,7 @@ function formatTime(secs: number): string {
 }
 
 export function StepTimer() {
+  const styles = useThemedStyles(makeStyles);
   const [selected, setSelected] = useState<number | null>(null);
   const [remaining, setRemaining] = useState(0);
   const [phase, setPhase] = useState<Phase>('idle');
@@ -115,7 +116,7 @@ export function StepTimer() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',

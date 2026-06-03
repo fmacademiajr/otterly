@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { View, Text, StyleSheet, Alert } from 'react-native';
 import { router } from 'expo-router';
-import { Button, colors, typography, spacing } from '@otterly/design-system';
+import { Button, typography, spacing, useThemedStyles, type ThemeColors } from '@otterly/design-system';
 import { ensureAnonymousSession } from '../../src/lib/session';
 
 // Onboarding step 0. Copy passed fernando-copy + fernando-adhd-ph-filter
@@ -10,6 +10,7 @@ import { ensureAnonymousSession } from '../../src/lib/session';
 // "Get started" creates the anon session up front, then hands off to the
 // first-shrink activation screen (PRD 5.1). Naming comes after the aha.
 export default function Welcome() {
+  const styles = useThemedStyles(makeStyles);
   const [submitting, setSubmitting] = useState(false);
 
   async function handleStart() {
@@ -43,7 +44,7 @@ export default function Welcome() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,

@@ -86,16 +86,21 @@ Every design decision serves that. Not high-stim, not cute, not clinical.
 - **Border radius:** sm 4, md 8 (buttons), lg 12 (cards), pill 9999 (chips, checkbox circle, avatar).
 
 ## Motion
-- **Approach:** Intentional but calm. Gentle entrance fades, no bounce, no playful choreography.
+- **Approach:** Intentional but calm. Gentle entrance fades, no bounce, no playful choreography. Theme switches are instant (no cross-fade), which is fine for a manual toggle.
 - **Reanimated:** Prefer entering animations (FadeIn / FadeInDown) over layout animations for web reliability. The completion card uses FadeInDown(450ms).
 - **Easing / duration:** enter ease-out, exit ease-in; micro 50-100ms, short 150-250ms, medium 250-400ms.
 
 ## Implementation notes
-- Tokens live in `packages/design-system/src/tokens/`. Replace the placeholder header comment once these values are adopted as real.
-- Add `primaryHover`, `primaryActive` already exist; `primarySurface` added 2026-06-03. Add the dark-mode set when dark theme is wired.
-- Component home: shared presentational components in `apps/mobile/src/components/` (e.g. `CompletionCard`); design-system package stays dependency-light (no reanimated).
+- Tokens live in `packages/design-system/src/tokens/colors.ts` as `colorsLight` + `colorsDark` (both implemented). `colors` aliases the light set.
+- Theming is wired: `ThemeProvider` / `useTheme` / `useThemedStyles` in the design-system package. Styled components use `const styles = useThemedStyles(makeStyles)` where `makeStyles = (colors: ThemeColors) => StyleSheet.create({...})`; inline colors come from `useTheme().colors`.
+- Theme trigger is a manual Light/Dark toggle in Settings, persisted via AsyncStorage (`otterly.theme`). System-following (useColorScheme) is NOT wired yet — deliberate, matches the ADHD "no surprise switches" principle and keeps it verifiable in the web loop.
+- React Navigation chrome (header, tab bar) is themed from the same palette in `app/_layout.tsx` (`ThemedNav`).
+- Single-React: a Metro resolver in `apps/mobile/metro.config.js` pins `react`/`react-native` to the app copy so the design-system package's hooks share one dispatcher.
+- Component home: shared presentational components in `apps/mobile/src/components/` (e.g. `CompletionCard`); design-system package stays dependency-light (no reanimated, no AsyncStorage — persistence is passed in).
 
 ## Decisions Log
 | Date | Decision | Rationale |
 |------|----------|-----------|
 | 2026-06-03 | Initial design system created via /design-consultation | Replaces placeholder tokens. Direction: calm/refined-organic, teal hero, sand accent, Fraunces + General Sans, otter/calm-water motif. Grounded in the 3 personas, the "calm, starting feels possible" memorable thing, and a scan of Finch/Tiimo/Inflow/Focusmate. |
+| 2026-06-03 | Fonts + light tokens wired into the app | Fraunces/General Sans/DM Sans loaded; General Sans is the global Text default. Web-verified. |
+| 2026-06-03 | Dark mode implemented (supersedes the earlier deferral) | Manual Light/Dark toggle in Settings, persisted. Themed via useTheme/useThemedStyles across all screens + nav chrome. Web-verified both directions. System-following still deferred. |

@@ -10,7 +10,7 @@ import {
   Platform,
 } from 'react-native';
 import { router } from 'expo-router';
-import { Button, colors, typography, spacing, radius } from '@otterly/design-system';
+import { Button, typography, spacing, radius, useThemedStyles, useTheme, type ThemeColors } from '@otterly/design-system';
 import { ensureAnonymousSession } from '../../src/lib/session';
 import { shrinkTask } from '../../src/lib/shrink';
 import { createTaskWithSteps } from '../../src/lib/tasks';
@@ -30,6 +30,8 @@ type ScreenState =
   | { phase: 'proof'; steps: string[] };
 
 export default function FirstShrink() {
+  const styles = useThemedStyles(makeStyles);
+  const { colors } = useTheme();
   const [taskInput, setTaskInput] = useState('');
   const [screen, setScreen] = useState<ScreenState>({ phase: 'input' });
 
@@ -135,7 +137,7 @@ export default function FirstShrink() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   flex: {
     flex: 1,
     backgroundColor: colors.background,
