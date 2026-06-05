@@ -83,7 +83,7 @@ export default function SettingsTab() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.title}>Settings</Text>
 
-      {profile && (
+      {profile?.display_name && (
         <View style={styles.card}>
           <Text style={styles.cardLabel}>Signed in as</Text>
           <Text style={styles.cardValue}>{profile.display_name}</Text>

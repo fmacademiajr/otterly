@@ -93,7 +93,9 @@ export default function HomeTab() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      <Text style={styles.greeting}>Hi, {profile.display_name}</Text>
+      <Text style={styles.greeting}>
+        {profile.display_name ? `Hi, ${profile.display_name}` : 'Hi there'}
+      </Text>
 
       {streak && <StreakCard stats={streak} />}
 

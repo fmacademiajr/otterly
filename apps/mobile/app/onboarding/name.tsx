@@ -3,7 +3,7 @@ import { View, Text, TextInput, StyleSheet, Alert } from 'react-native';
 import { router } from 'expo-router';
 import { Button, typography, spacing, radius, useThemedStyles, useTheme, type ThemeColors } from '@otterly/design-system';
 import { ensureAnonymousSession } from '../../src/lib/session';
-import { saveDisplayName, validateDisplayName } from '../../src/lib/profile';
+import { saveDisplayName, skipDisplayName, validateDisplayName } from '../../src/lib/profile';
 
 // Onboarding step 1: capture display name and write a profile row.
 // Block I throwaway test feature, now Phase 1 production.
@@ -22,6 +22,23 @@ export default function NameInput() {
     try {
       const session = await ensureAnonymousSession();
       await saveDisplayName(session.user.id, validation.value);
+      router.replace('/');
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : 'Something went wrong.';
+      Alert.alert('Cannot save right now', msg);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  // Skipping still writes the profile row (with a null name) so the Home gate
+  // doesn't bounce the user back here.
+  async function handleSkip() {
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      const session = await ensureAnonymousSession();
+      await skipDisplayName(session.user.id);
       router.replace('/');
     } catch (e) {
       const msg = e instanceof Error ? e.message : 'Something went wrong.';
@@ -52,12 +69,21 @@ export default function NameInput() {
           <Text style={styles.error}>{validation.error}</Text>
         )}
       </View>
-      <Button
-        label={submitting ? 'Saving...' : 'Continue'}
-        size="lg"
-        disabled={!canSubmit}
-        onPress={handleSubmit}
-      />
+      <View style={styles.actions}>
+        <Button
+          label={submitting ? 'Saving...' : 'Continue'}
+          size="lg"
+          disabled={!canSubmit}
+          onPress={handleSubmit}
+        />
+        <Button
+          label="Skip for now"
+          variant="ghost"
+          size="md"
+          disabled={submitting}
+          onPress={handleSkip}
+        />
+      </View>
     </View>
   );
 }
@@ -91,5 +117,8 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     color: colors.danger,
     fontSize: typography.fontSize.sm,
     marginTop: spacing.sm,
+  },
+  actions: {
+    gap: spacing.sm,
   },
 });
