@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, ScrollView, Pressable, Alert } from 'react-nati
 import { router, useFocusEffect } from 'expo-router';
 import { Button, typography, spacing, radius, useTheme, useThemedStyles, type ThemeColors } from '@otterly/design-system';
 import { useSession, signOut } from '../../src/lib/session';
+import { supabase } from '../../src/lib/supabase';
 import { getProfile, saveReminderTime, type Profile } from '../../src/lib/profile';
 import { REMINDER_PRESETS, applyDailyReminder, normalizeTime } from '../../src/lib/reminders';
 
@@ -62,6 +63,28 @@ export default function SettingsTab() {
     },
     [session, savingKey],
   );
+
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+
+  // Apple 5.1.1(v): in-app account deletion. Inline two-step confirm because
+  // RN-web's Alert.alert cannot show multi-button dialogs, and a visible,
+  // calm confirm with an easy cancel is the better pattern here anyway.
+  const handleDeleteAccount = useCallback(async () => {
+    if (deleting) return;
+    setDeleting(true);
+    try {
+      const { error } = await supabase.functions.invoke('delete-account', { body: {} });
+      if (error) throw new Error('Could not delete the account. Try again.');
+      await signOut().catch(() => {});
+      router.replace('/onboarding/welcome');
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : 'Something went wrong.';
+      Alert.alert('Could not delete the account', msg);
+      setDeleting(false);
+      setConfirmingDelete(false);
+    }
+  }, [deleting]);
 
   const handleSignOut = useCallback(async () => {
     if (signingOut) return;
@@ -149,6 +172,47 @@ export default function SettingsTab() {
           onPress={handleSignOut}
         />
       </View>
+
+      <View style={styles.dangerCard}>
+        <Text style={styles.cardLabel}>Delete account</Text>
+        {!confirmingDelete ? (
+          <>
+            <Text style={styles.cardBody}>
+              Erases your account and everything in it.
+            </Text>
+            <View style={styles.chipRow}>
+              <Button
+                label="Delete my account"
+                variant="ghost"
+                size="sm"
+                onPress={() => setConfirmingDelete(true)}
+              />
+            </View>
+          </>
+        ) : (
+          <>
+            <Text style={styles.cardBody}>
+              This erases your account, tasks, and history. There is no undo.
+            </Text>
+            <View style={styles.chipRow}>
+              <Button
+                label="Cancel"
+                variant="secondary"
+                size="sm"
+                disabled={deleting}
+                onPress={() => setConfirmingDelete(false)}
+              />
+              <Button
+                label={deleting ? 'Deleting...' : 'Delete'}
+                variant="ghost"
+                size="sm"
+                disabled={deleting}
+                onPress={handleDeleteAccount}
+              />
+            </View>
+          </>
+        )}
+      </View>
     </ScrollView>
   );
 }
@@ -223,6 +287,14 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   chipTextActive: {
     color: colors.textOnPrimary,
+  },
+  dangerCard: {
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.danger,
+    borderRadius: radius.lg,
+    padding: spacing.lg,
+    gap: spacing.xs,
   },
   signOutRow: {
     marginTop: spacing.md,
