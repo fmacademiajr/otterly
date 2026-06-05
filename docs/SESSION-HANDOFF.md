@@ -77,6 +77,12 @@ The design system is locked in DESIGN.md (root) and fully implemented:
 
 ## In flight / next
 
+- Store readiness block DONE 2026-06-06: identity (bundle ID com.getotterly.app,
+  PERMANENT), in-app account deletion, email-OTP account flows (delivery walled
+  on custom SMTP), Fraunces "O." icon set, listing draft in
+  docs/store/app-store-listing.md. NOT done: per-user LLM rate limiting —
+  deliberately deferred to pre-launch (needed before public, not before beta).
+
 - Waitlist page rebrand (getotterly.com): capture WORKS (Resend secrets are
   set — the old "secrets pending" note is stale). Reskin to DESIGN.md pending.
   Repo: apps/web/index.html (page), apps/waitlist-worker/ (worker, untouched).
