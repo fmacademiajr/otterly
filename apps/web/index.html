@@ -3,40 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#fbf9f8">
+  <meta name="theme-color" content="#EDF4F1">
   <meta name="description" content="Body-doubling for ADHD brains, on your phone. Philippines-first. Launching 2026.">
   <meta property="og:title" content="Otterly. Body-doubling for ADHD brains">
   <meta property="og:description" content="The app that sits with you while you start hard tasks. Philippines-first. Launching 2026.">
   <meta property="og:type" content="website">
   <title>Otterly. Body-doubling for ADHD brains</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
+    // Palette + type per DESIGN.md (repo root). Calm teal, warm sand accent,
+    // Fraunces display over General Sans body. No purple.
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            primary: "#37645c",
-            "primary-container": "#507d74",
-            "primary-fixed-dim": "#a1d0c6",
-            background: "#fbf9f8",
-            surface: "#fbf9f8",
-            "surface-container-lowest": "#ffffff",
-            "surface-container-low": "#f6f3f2",
-            "surface-container": "#f0eded",
-            "on-surface": "#1b1c1c",
-            "on-surface-variant": "#404846",
+            primary: "#5E8B82",
+            "primary-container": "#4E7670",
+            "primary-surface": "#EDF4F1",
+            accent: "#D4A24F",
+            background: "#ffffff",
+            surface: "#FAFAFA",
+            "surface-container-lowest": "#FAFAFA",
+            "surface-container-low": "#F4F4F5",
+            "surface-container": "#F4F4F5",
+            "on-surface": "#18181B",
+            "on-surface-variant": "#52525B",
             "on-primary": "#ffffff",
-            outline: "#707976",
-            "outline-variant": "#c0c8c5",
-            error: "#ba1a1a",
-            success: "#3F605B",
+            outline: "#71717A",
+            "outline-variant": "#E4E4E7",
+            error: "#A04848",
+            success: "#3F7D58",
           },
-          fontFamily: { sans: ["Inter", "system-ui", "-apple-system", "sans-serif"] },
+          fontFamily: {
+            sans: ["General Sans", "system-ui", "-apple-system", "sans-serif"],
+            display: ["Fraunces", "Georgia", "serif"],
+          },
           fontSize: {
-            "hero-mobile": ["28px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "700" }],
-            "hero": ["44px", { lineHeight: "1.1", letterSpacing: "-0.015em", fontWeight: "700" }],
-            "section-header": ["12px", { lineHeight: "1.2", letterSpacing: "0.08em", fontWeight: "700" }],
+            "hero-mobile": ["30px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "500" }],
+            "hero": ["46px", { lineHeight: "1.12", letterSpacing: "-0.015em", fontWeight: "500" }],
+            "section-header": ["12px", { lineHeight: "1.2", letterSpacing: "0.08em", fontWeight: "600" }],
           },
         },
       },
@@ -46,18 +55,18 @@
 <body class="bg-background text-on-surface antialiased font-sans min-h-screen flex flex-col">
   <header class="bg-background/90 backdrop-blur-sm border-b border-outline-variant/30 sticky top-0 z-50">
     <div class="flex justify-between items-center w-full px-5 md:px-6 h-16 max-w-3xl mx-auto">
-      <span class="text-base font-bold tracking-tight text-primary">Otterly</span>
+      <span class="text-xl font-display font-medium tracking-tight text-primary">Otterly<span class="text-accent">.</span></span>
       <a href="#waitlist" class="text-sm font-medium text-on-primary bg-primary hover:bg-primary-container transition-colors px-4 py-2 rounded-full hidden md:inline-block">Join waitlist</a>
     </div>
   </header>
 
   <main class="flex-grow w-full max-w-3xl mx-auto px-5 md:px-6 pt-10 md:pt-16 pb-10 flex flex-col gap-y-16 md:gap-y-20">
-    <section class="flex flex-col gap-6 pt-2 md:pt-6">
-      <h1 class="text-hero-mobile md:text-hero text-on-surface max-w-2xl">Body-doubling for ADHD brains, on your phone.</h1>
+    <section class="flex flex-col gap-6 bg-primary-surface rounded-2xl px-6 py-10 md:px-10 md:py-14 -mx-1">
+      <h1 class="font-display text-hero-mobile md:text-hero text-on-surface max-w-2xl">Body-doubling for ADHD brains, on your phone.</h1>
       <p class="text-lg text-on-surface-variant max-w-xl leading-relaxed">The app that sits with you while you start hard tasks. Philippines-first. Launching 2026.</p>
       <form id="waitlist" class="flex flex-col sm:flex-row gap-3 max-w-md mt-2">
         <label for="email" class="sr-only">Email address</label>
-        <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" class="flex-grow border border-outline-variant bg-white rounded-lg px-4 py-3 text-base text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+        <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" class="flex-grow border border-outline-variant bg-background rounded-lg px-4 py-3 text-base text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
         <button id="submit" type="submit" class="bg-primary text-on-primary text-sm font-semibold px-6 py-3 rounded-lg hover:bg-primary-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background whitespace-nowrap">Join the waitlist</button>
       </form>
       <p id="status" role="status" aria-live="polite" class="text-sm min-h-[20px]"></p>
@@ -72,11 +81,11 @@
       <h2 class="text-section-header text-outline uppercase">Two things, one app</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 shadow-sm flex flex-col gap-3">
-          <h3 class="text-base font-bold text-on-surface">Task Shrinker</h3>
+          <h3 class="font-display text-lg font-medium text-on-surface">Task Shrinker</h3>
           <p class="text-base text-on-surface-variant leading-relaxed">Type "do the laundry" or "finish the deck." Otterly breaks it into 3 to 12 tiny steps you can start in 30 seconds. One-tap timer on each step.</p>
         </div>
         <div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 shadow-sm flex flex-col gap-3">
-          <h3 class="text-base font-bold text-on-surface">Body Double Room</h3>
+          <h3 class="font-display text-lg font-medium text-on-surface">Body Double Room</h3>
           <p class="text-base text-on-surface-variant leading-relaxed">One tap into a quiet room. An AI companion says hello, asks your goal, then sits with you. Ask for a check-in or stay silent.</p>
         </div>
       </div>
