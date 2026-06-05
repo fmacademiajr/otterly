@@ -34,12 +34,21 @@ export default function Welcome() {
           A body-double for the moment you can't start.
         </Text>
       </View>
-      <Button
-        label={submitting ? 'Starting...' : 'Get started'}
-        size="lg"
-        disabled={submitting}
-        onPress={handleStart}
-      />
+      <View style={styles.actions}>
+        <Button
+          label={submitting ? 'Starting...' : 'Get started'}
+          size="lg"
+          disabled={submitting}
+          onPress={handleStart}
+        />
+        <Button
+          label="Been here before? Sign in"
+          variant="ghost"
+          size="md"
+          disabled={submitting}
+          onPress={() => router.push('/signin')}
+        />
+      </View>
     </View>
   );
 }
@@ -51,6 +60,9 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing['2xl'],
     justifyContent: 'space-between',
+  },
+  actions: {
+    gap: spacing.sm,
   },
   header: {
     marginTop: spacing['3xl'],

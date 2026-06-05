@@ -1,9 +1,10 @@
 import { useCallback, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable, Alert } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, Alert, TextInput } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { Button, typography, spacing, radius, useTheme, useThemedStyles, type ThemeColors } from '@otterly/design-system';
 import { useSession, signOut } from '../../src/lib/session';
 import { supabase } from '../../src/lib/supabase';
+import { requestSaveEmail, confirmSaveEmail, validateEmail } from '../../src/lib/account';
 import { getProfile, saveReminderTime, type Profile } from '../../src/lib/profile';
 import { REMINDER_PRESETS, applyDailyReminder, normalizeTime } from '../../src/lib/reminders';
 
@@ -17,7 +18,8 @@ import { REMINDER_PRESETS, applyDailyReminder, normalizeTime } from '../../src/l
 export default function SettingsTab() {
   const styles = useThemedStyles(makeStyles);
   const { session } = useSession();
-  const { scheme, setScheme } = useTheme();
+  const { scheme, setScheme, colors: themeColors } = useTheme();
+  const inputPlaceholder = themeColors.textSubtle;
   const [profile, setProfile] = useState<Profile | null>(null);
   const [signingOut, setSigningOut] = useState(false);
   const [savingKey, setSavingKey] = useState<string | null>(null);
@@ -86,6 +88,49 @@ export default function SettingsTab() {
     }
   }, [deleting]);
 
+  // "Save your account": anonymous user attaches an email (code-confirmed) so
+  // their data survives a lost phone. Saved email comes from the live session.
+  const userEmail = session?.user?.email || null;
+  const [accountStep, setAccountStep] = useState<'idle' | 'email' | 'code'>('idle');
+  const [accountEmail, setAccountEmail] = useState('');
+  const [accountCode, setAccountCode] = useState('');
+  const [accountBusy, setAccountBusy] = useState(false);
+  const [justSavedEmail, setJustSavedEmail] = useState<string | null>(null);
+
+  const handleSendSaveCode = useCallback(async () => {
+    const v = validateEmail(accountEmail);
+    if (!v.ok) {
+      Alert.alert('Check the email', v.error);
+      return;
+    }
+    setAccountBusy(true);
+    try {
+      await requestSaveEmail(v.value);
+      setAccountEmail(v.value);
+      setAccountStep('code');
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : 'Something went wrong.';
+      Alert.alert('Could not send the code', msg);
+    } finally {
+      setAccountBusy(false);
+    }
+  }, [accountEmail]);
+
+  const handleConfirmSaveCode = useCallback(async () => {
+    if (accountCode.trim().length < 6) return;
+    setAccountBusy(true);
+    try {
+      await confirmSaveEmail(accountEmail, accountCode);
+      setJustSavedEmail(accountEmail);
+      setAccountStep('idle');
+      setAccountCode('');
+    } catch {
+      Alert.alert('That code did not match', 'Check it, or send a fresh one.');
+    } finally {
+      setAccountBusy(false);
+    }
+  }, [accountEmail, accountCode]);
+
   const handleSignOut = useCallback(async () => {
     if (signingOut) return;
     setSigningOut(true);
@@ -105,6 +150,70 @@ export default function SettingsTab() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.title}>Settings</Text>
+
+      <View style={styles.card}>
+        <Text style={styles.cardLabel}>Your account</Text>
+        {userEmail || justSavedEmail ? (
+          <Text style={styles.cardBody}>Saved as {userEmail || justSavedEmail}.</Text>
+        ) : accountStep === 'idle' ? (
+          <>
+            <Text style={styles.cardBody}>
+              Add your email so your tasks survive a lost phone.
+            </Text>
+            <View style={styles.chipRow}>
+              <Button label="Add email" variant="secondary" size="sm" onPress={() => setAccountStep('email')} />
+            </View>
+          </>
+        ) : accountStep === 'email' ? (
+          <>
+            <TextInput
+              value={accountEmail}
+              onChangeText={setAccountEmail}
+              autoCapitalize="none"
+              autoCorrect={false}
+              keyboardType="email-address"
+              inputMode="email"
+              placeholder="you@example.com"
+              placeholderTextColor={inputPlaceholder}
+              style={styles.accountInput}
+            />
+            <View style={styles.chipRow}>
+              <Button
+                label={accountBusy ? 'Sending...' : 'Send code'}
+                variant="secondary"
+                size="sm"
+                disabled={accountBusy || accountEmail.trim().length < 3}
+                onPress={handleSendSaveCode}
+              />
+              <Button label="Cancel" variant="ghost" size="sm" disabled={accountBusy} onPress={() => setAccountStep('idle')} />
+            </View>
+          </>
+        ) : (
+          <>
+            <Text style={styles.cardBody}>We sent a code to {accountEmail}.</Text>
+            <TextInput
+              value={accountCode}
+              onChangeText={setAccountCode}
+              keyboardType="number-pad"
+              inputMode="numeric"
+              maxLength={6}
+              placeholder="6-digit code"
+              placeholderTextColor={inputPlaceholder}
+              style={styles.accountInput}
+            />
+            <View style={styles.chipRow}>
+              <Button
+                label={accountBusy ? 'Saving...' : 'Save'}
+                variant="secondary"
+                size="sm"
+                disabled={accountBusy || accountCode.trim().length < 6}
+                onPress={handleConfirmSaveCode}
+              />
+              <Button label="Cancel" variant="ghost" size="sm" disabled={accountBusy} onPress={() => setAccountStep('idle')} />
+            </View>
+          </>
+        )}
+      </View>
 
       {profile?.display_name && (
         <View style={styles.card}>
@@ -287,6 +396,17 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   chipTextActive: {
     color: colors.textOnPrimary,
+  },
+  accountInput: {
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.md,
+    paddingHorizontal: spacing.base,
+    paddingVertical: spacing.md,
+    fontSize: typography.fontSize.base,
+    color: colors.text,
+    backgroundColor: colors.surfaceMuted,
+    marginTop: spacing.sm,
   },
   dangerCard: {
     backgroundColor: colors.surface,

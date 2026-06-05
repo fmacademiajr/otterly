@@ -61,6 +61,14 @@ The design system is locked in DESIGN.md (root) and fully implemented:
 
 ## Walls (Fernando sets up, do NOT block)
 
+- Custom SMTP for auth emails (REQUIRED before the OTP flows deliver, and
+  before launch). Supabase built-in SMTP is team-member-only + ~2/hour, so the
+  save-account / sign-in codes never arrive. Fix: verify getotterly.com as a
+  sending domain in Resend (DNS records in Cloudflare), then Supabase dashboard
+  -> Project Settings -> Auth -> SMTP: host smtp.resend.com, port 465, user
+  "resend", password = Resend API key, sender no-reply@getotterly.com. The
+  email templates already carry {{ .Token }} (done 2026-06-05).
+
 - LiveKit (~$50/mo) → Phase 3 body-doubling, the differentiator. Build when it exists.
 - Device path: Xcode install (~15GB) or Apple Developer ($99/yr). Unblocks
   reminders fire-test, voice input, real-device QA. Parked 2026-06-03.
