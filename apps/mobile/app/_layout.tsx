@@ -126,6 +126,7 @@ function ThemedNav() {
     <ThemeProvider value={navTheme}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="room" options={{ title: 'Sit with me' }} />
       </Stack>
     </ThemeProvider>
   );

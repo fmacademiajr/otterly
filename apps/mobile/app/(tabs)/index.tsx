@@ -7,6 +7,7 @@ import { useSession } from '../../src/lib/session';
 import { getProfile, type Profile } from '../../src/lib/profile';
 import { getLatestTask, setTaskCompleted } from '../../src/lib/tasks';
 import { getActiveDates, localDateString } from '../../src/lib/activity';
+import { closeStaleSessions } from '../../src/lib/bodyDouble';
 import { computeStreak, type StreakStats } from '../../src/features/streak/streak';
 import { StreakCard } from '../../src/features/streak/StreakCard';
 import type { Step, Task } from '../../src/features/shrink/types';
@@ -38,6 +39,8 @@ export default function HomeTab() {
         return;
       }
       setLoading(true);
+      // Lazy abandonment closure for Sit-With-Me sessions (fire and forget).
+      closeStaleSessions().catch(() => {});
       Promise.all([
         getProfile(session.user.id),
         getLatestTask(),
@@ -125,7 +128,11 @@ export default function HomeTab() {
             </Text>
           </View>
           <View style={styles.cardAction}>
-            <Button label="Keep going" onPress={() => router.push('/shrink')} />
+            <Button
+              label="Sit with me on this"
+              onPress={() => router.push(`/room?taskId=${task.id}&from=home_card`)}
+            />
+            <Button label="Keep going" variant="ghost" onPress={() => router.push('/shrink')} />
           </View>
         </View>
       )}
@@ -217,5 +224,6 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   cardAction: {
     marginTop: spacing.lg,
+    gap: spacing.sm,
   },
 });

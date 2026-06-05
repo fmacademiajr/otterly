@@ -113,6 +113,30 @@ export async function getLatestTask(): Promise<{ task: Task; steps: Step[] } | n
  * Marks a task complete (or not) by stamping completed_at.
  * Called when every step is done, so Home can show a finished state.
  */
+
+export async function getTaskById(taskId: string): Promise<{ task: Task; steps: Step[] } | null> {
+  const { data: taskData, error: taskError } = await supabase
+    .from('tasks')
+    .select('*')
+    .eq('id', taskId)
+    .maybeSingle();
+
+  if (taskError) throw taskError;
+  if (!taskData) return null;
+
+  const taskRow = taskData as TaskRow;
+
+  const { data: stepsData, error: stepsError } = await supabase
+    .from('task_steps')
+    .select('*')
+    .eq('task_id', taskRow.id)
+    .order('position', { ascending: true });
+
+  if (stepsError) throw stepsError;
+
+  return { task: mapTask(taskRow), steps: (stepsData as StepRow[]).map(mapStep) };
+}
+
 export async function setTaskCompleted(taskId: string, completed: boolean): Promise<void> {
   const { error } = await supabase
     .from('tasks')

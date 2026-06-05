@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
+import { router } from 'expo-router';
 import {
   View,
   Text,
@@ -317,6 +318,14 @@ function LoadedState({ task, steps, intro, reshrinkingId, onToggleDone, onReshri
       <Text style={styles.progress}>
         {doneCount} of {steps.length} done
       </Text>
+
+      {doneCount < steps.length && (
+        <Button
+          label="Sit with me on this"
+          variant="primary"
+          onPress={() => router.push(`/room?taskId=${task.id}&from=task_button`)}
+        />
+      )}
 
       <View style={styles.stepList}>
         {steps.map((step) => (
