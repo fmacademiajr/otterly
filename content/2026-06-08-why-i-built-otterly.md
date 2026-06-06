@@ -5,9 +5,13 @@ Drafted 2026-06-06, filter-passed. Status: awaiting Fernando's approval.
 
 ---
 
-I spent 16 years building marketing systems. CRM at Globe Telecom. Growth at MetaMask. I could architect a customer journey across nine tools and a data warehouse. And on a Tuesday at 2 AM, with a deadline eight hours away, I could not open the document.
+I have spent 16 years as a marketer. Not one kind of marketer. All of them, eventually. I have built CRM systems and retention programs. Run paid campaigns and untangled the attribution mess they leave behind. Written brand strategy, then taught the workshop that explained it. Managed social calendars, consulted on martech stacks, coached juniors into leads. I can hold an entire campaign in my head, audience to creative to budget to report.
+
+And on a Tuesday at 2 AM, with a deadline eight hours away, I could not open the document.
 
 Not "did not want to." Could not. Anyone who knows that freeze knows the difference. The task was not hard. I knew every step. Knowing was never the issue. Starting was.
+
+That is what the rut does. It does not check your résumé. Sixteen years of skills across strategy, ads, content, and consulting, and the freeze disarms all of it at once. Capability has never been the bottleneck. Starting is the bottleneck.
 
 What worked, the few times anything worked, was not a system. I tried the systems. Notion templates, Pomodoro timers, three different task managers with three different philosophies. What worked was another person in the room. Someone doing their own work nearby, asking nothing of me. Their presence did nothing and changed everything. Years later I learned this had a name: body-doubling.
 
@@ -35,4 +39,6 @@ Substack: publish as issue 1, title as written, include both closing links.
 
 r/ADHD adaptation: drop the title to "Body-doubling finally explained why nothing else worked for me. So I'm building around it." Remove the getotterly.com line and the launch paragraph entirely (sub rules: no self-promo). Keep the personal story, the PH access numbers, and the body-doubling explanation. Waitlist link stays in profile only. End on the 2 AM closing line.
 
-LinkedIn: first three paragraphs plus the PH access paragraph, then one line: "I'm building Otterly because of this. Waitlist at getotterly.com." Professional audience, the martech-credibility opening carries it.
+LinkedIn: first four paragraphs plus the PH access paragraph, then one line: "I'm building Otterly because of this. Waitlist at getotterly.com." Professional audience, the full-stack-marketer opening carries it.
+
+Revision note 2026-06-06: companies removed from the opening per Fernando. Credibility now carried by breadth (CRM, ads, strategy, teaching, consulting, social) rather than employer names, framing the rut as something that disarms the entire skill set.
