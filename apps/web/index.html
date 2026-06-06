@@ -14,6 +14,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Calm entrances per DESIGN.md motion rules: gentle fades, ease-out, no bounce. */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; animation: fadeUp 450ms ease-out forwards; }
+    .fade-up-1 { animation-delay: 60ms; }
+    .fade-up-2 { animation-delay: 140ms; }
+    .fade-up-3 { animation-delay: 220ms; }
+    .fade-up-4 { animation-delay: 300ms; }
+    /* The room's breathing pulse, echoed quietly. ~4s period, like the app. */
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    .breathe { animation: breathe 4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { animation: none; opacity: 1; }
+      .breathe { animation: none; }
+    }
+  </style>
   <script>
     // Palette + type per DESIGN.md (repo root). Calm teal, warm sand accent,
     // Fraunces display over General Sans body. No purple.
@@ -61,15 +83,29 @@
   </header>
 
   <main class="flex-grow w-full max-w-3xl mx-auto px-5 md:px-6 pt-10 md:pt-16 pb-10 flex flex-col gap-y-16 md:gap-y-20">
-    <section class="flex flex-col gap-6 bg-primary-surface rounded-2xl px-6 py-10 md:px-10 md:py-14 -mx-1">
-      <h1 class="font-display text-hero-mobile md:text-hero text-on-surface max-w-2xl">Body-doubling for ADHD brains, on your phone.</h1>
-      <p class="text-lg text-on-surface-variant max-w-xl leading-relaxed">The app that sits with you while you start hard tasks. Philippines-first. Launching 2026.</p>
-      <form id="waitlist" class="flex flex-col sm:flex-row gap-3 max-w-md mt-2">
-        <label for="email" class="sr-only">Email address</label>
-        <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" class="flex-grow border border-outline-variant bg-background rounded-lg px-4 py-3 text-base text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
-        <button id="submit" type="submit" class="bg-primary text-on-primary text-sm font-semibold px-6 py-3 rounded-lg hover:bg-primary-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background whitespace-nowrap">Join the waitlist</button>
-      </form>
-      <p id="status" role="status" aria-live="polite" class="text-sm min-h-[20px]"></p>
+    <section class="bg-primary-surface rounded-2xl px-6 py-10 md:px-10 md:py-14 -mx-1">
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-10 items-center">
+        <div class="flex flex-col gap-6">
+          <p class="fade-up text-sm font-medium text-primary tracking-wide">What's one thing you've been avoiding?</p>
+          <h1 class="fade-up fade-up-1 font-display text-hero-mobile md:text-hero text-on-surface max-w-2xl">Body-doubling for ADHD brains, on your phone.</h1>
+          <p class="fade-up fade-up-2 text-lg text-on-surface-variant max-w-xl leading-relaxed">Otterly sits with you while you start the hard task. Quiet company, no camera, no judgment. Philippines-first. Launching 2026.</p>
+          <form id="waitlist" class="fade-up fade-up-3 flex flex-col sm:flex-row gap-3 max-w-md mt-2">
+            <label for="email" class="sr-only">Email address</label>
+            <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" class="flex-grow border border-outline-variant bg-background rounded-lg px-4 py-3 text-base text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+            <button id="submit" type="submit" class="bg-primary text-on-primary text-sm font-semibold px-6 py-3 rounded-lg hover:bg-primary-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background whitespace-nowrap">Join the waitlist</button>
+          </form>
+          <p id="status" role="status" aria-live="polite" class="text-sm min-h-[20px]"></p>
+        </div>
+        <div class="fade-up fade-up-4 justify-self-center md:justify-self-end">
+          <video
+            src="videos/otterly-demo.mp4"
+            poster="videos/demo-poster.png"
+            class="w-[240px] md:w-[270px] aspect-[9/16] rounded-3xl border border-outline-variant/60 shadow-lg bg-background object-cover"
+            autoplay muted loop playsinline
+            aria-label="A 60 second demo of Otterly: the Sit-With-Me room, the task shrinker, and a completed step.">
+          </video>
+        </div>
+      </div>
     </section>
 
     <section class="flex flex-col gap-3 max-w-2xl">
@@ -81,14 +117,18 @@
       <h2 class="text-section-header text-outline uppercase">Two things, one app</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 shadow-sm flex flex-col gap-3">
-          <h3 class="font-display text-lg font-medium text-on-surface">Task Shrinker</h3>
-          <p class="text-base text-on-surface-variant leading-relaxed">Type "do the laundry" or "finish the deck." Otterly breaks it into 3 to 12 tiny steps you can start in 30 seconds. One-tap timer on each step.</p>
+          <div class="flex items-center gap-3">
+            <span class="breathe inline-block w-3.5 h-3.5 rounded-full bg-primary" aria-hidden="true"></span>
+            <h3 class="font-display text-lg font-medium text-on-surface">Sit-With-Me Room</h3>
+          </div>
+          <p class="text-base text-on-surface-variant leading-relaxed">One tap into a quiet room. A gentle hello, then quiet company while you work. One soft check-in, never more. Stuck on a step? Otterly shrinks it smaller.</p>
         </div>
         <div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 shadow-sm flex flex-col gap-3">
-          <h3 class="font-display text-lg font-medium text-on-surface">Body Double Room</h3>
-          <p class="text-base text-on-surface-variant leading-relaxed">One tap into a quiet room. An AI companion says hello, asks your goal, then sits with you. Ask for a check-in or stay silent.</p>
+          <h3 class="font-display text-lg font-medium text-on-surface">Task Shrinker</h3>
+          <p class="text-base text-on-surface-variant leading-relaxed">It asks one question: what's one thing you've been avoiding? Type it. Otterly shrinks it into a step small enough to start, then offers to sit with you on it.</p>
         </div>
       </div>
+      <p class="text-base text-on-surface-variant leading-relaxed max-w-2xl">When you stop, Otterly says what it always says: <span class="font-display text-on-surface">however far you got, you started. That counts.</span></p>
     </section>
 
     <section class="flex flex-col gap-5 max-w-3xl">
@@ -114,13 +154,19 @@
       <h2 class="text-section-header text-outline uppercase">What is different</h2>
       <p class="text-base text-on-surface leading-relaxed">Most body-double apps need a scheduled session with a stranger, video on, US dollar pricing. Otterly is on-demand, silent by default, and priced in pesos. No streaks to break. No shame nudges. One founder making the app he wished existed at 2 AM with a deadline.</p>
     </section>
+
+    <section class="flex flex-col items-start gap-4 bg-primary-surface rounded-2xl px-6 py-8 md:px-10 md:py-10 -mx-1">
+      <p class="font-display text-xl md:text-2xl text-on-surface max-w-xl">The next hard task does not have to be started alone.</p>
+      <a href="#waitlist" class="bg-primary text-on-primary text-sm font-semibold px-6 py-3 rounded-lg hover:bg-primary-container transition-colors inline-block">Join the waitlist</a>
+    </section>
   </main>
 
   <footer class="bg-background border-t border-outline-variant/50 mt-auto">
     <div class="w-full px-5 md:px-6 py-10 max-w-3xl mx-auto flex flex-col md:flex-row justify-between items-start gap-6">
       <div class="flex flex-col gap-2">
         <span class="text-sm font-bold text-on-surface">Otterly</span>
-        <p class="text-sm text-on-surface-variant max-w-md">Built by Fernando Academia Jr., 16 years in Digital Marketing and MarTech. Manila, Philippines.</p>
+        <p class="text-sm text-on-surface-variant max-w-md">Built by Fernando Academia Jr., 18 years in CRM and martech. Manila, Philippines.</p>
+        <p class="text-sm text-on-surface-variant max-w-md mt-2">Otterly is a wellness companion, not therapy. In crisis in the Philippines? Call the National Center for Mental Health at 1553.</p>
         <p class="text-xs text-on-surface-variant mt-3">&copy; 2026 Otterly.</p>
       </div>
     </div>
