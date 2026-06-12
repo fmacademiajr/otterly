@@ -12,10 +12,11 @@ import {
   DMSans_600SemiBold,
 } from '@expo-google-fonts/dm-sans';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { Stack, router } from 'expo-router';
+import * as Notifications from 'expo-notifications';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useMemo, useState } from 'react';
-import { Text } from 'react-native';
+import { Platform, Text } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   ThemeProvider as OtterlyThemeProvider,
@@ -32,6 +33,20 @@ const THEME_KEY = 'otterly.theme';
 const TextAny = Text as unknown as { defaultProps?: { style?: unknown } };
 TextAny.defaultProps = TextAny.defaultProps ?? {};
 TextAny.defaultProps.style = [{ fontFamily: 'GeneralSans-Regular' }];
+
+// Without a handler, reminders that fire while the app is foregrounded are
+// silently suppressed — the user gets nothing, with no pattern they can see.
+if (Platform.OS !== 'web') {
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({
+      shouldShowAlert: true,
+      shouldShowBanner: true,
+      shouldShowList: true,
+      shouldPlaySound: false,
+      shouldSetBadge: false,
+    }),
+  });
+}
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -107,6 +122,14 @@ function RootLayoutNav({ initialScheme }: { initialScheme: ColorScheme }) {
 // Otterly palette so the nav chrome follows the same light/dark toggle as content.
 function ThemedNav() {
   const { scheme, colors } = useOtterlyTheme();
+
+  // Route reminder taps to the URL in the notification payload.
+  const lastResponse = Notifications.useLastNotificationResponse();
+  useEffect(() => {
+    const url = lastResponse?.notification.request.content.data?.url;
+    if (typeof url === 'string') router.push(url as never);
+  }, [lastResponse]);
+
   const navTheme = useMemo(() => {
     const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
     return {

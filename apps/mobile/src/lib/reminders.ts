@@ -1,5 +1,7 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
+import { REMINDER_URL, reminderBody } from './reminder-copy';
+export { REMINDER_URL, reminderBody };
 
 // Daily reminder scheduling. Native only — local notifications do not fire on
 // web (react-native-web), so on web every call no-ops with scheduled:false and
@@ -56,7 +58,7 @@ async function ensureAndroidChannel(): Promise<void> {
  * the preference. Permission denial returns ok:false so the caller can avoid
  * persisting a time that would fire nothing.
  */
-export async function applyDailyReminder(reminderTime: string | null): Promise<ApplyResult> {
+export async function applyDailyReminder(reminderTime: string | null, daysThisWeek = 0): Promise<ApplyResult> {
   if (Platform.OS === 'web') {
     return { ok: true, scheduled: false };
   }
@@ -84,7 +86,8 @@ export async function applyDailyReminder(reminderTime: string | null): Promise<A
   await Notifications.scheduleNotificationAsync({
     content: {
       title: 'One small thing',
-      body: "Open Otterly and start the task you've been avoiding.",
+      body: reminderBody(daysThisWeek),
+      data: { url: REMINDER_URL },
     },
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DAILY,
@@ -95,4 +98,19 @@ export async function applyDailyReminder(reminderTime: string | null): Promise<A
   });
 
   return { ok: true, scheduled: true };
+}
+
+/**
+ * Re-schedule the existing reminder with fresh streak copy. Never prompts:
+ * if permission is not already granted this is a no-op, so it is safe to call
+ * from Home on every focus.
+ */
+export async function refreshDailyReminder(
+  reminderTime: string | null,
+  daysThisWeek: number,
+): Promise<void> {
+  if (Platform.OS === 'web' || !reminderTime) return;
+  const { granted } = await Notifications.getPermissionsAsync();
+  if (!granted) return;
+  await applyDailyReminder(reminderTime, daysThisWeek);
 }

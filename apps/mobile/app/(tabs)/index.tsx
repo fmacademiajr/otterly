@@ -8,6 +8,7 @@ import { getProfile, type Profile } from '../../src/lib/profile';
 import { getLatestTask, setTaskCompleted } from '../../src/lib/tasks';
 import { getActiveDates, localDateString } from '../../src/lib/activity';
 import { closeStaleSessions } from '../../src/lib/bodyDouble';
+import { refreshDailyReminder } from '../../src/lib/reminders';
 import { computeStreak, type StreakStats } from '../../src/features/streak/streak';
 import { StreakCard } from '../../src/features/streak/StreakCard';
 import type { Step, Task } from '../../src/features/shrink/types';
@@ -53,6 +54,9 @@ export default function HomeTab() {
           setTask(latest?.task ?? null);
           setSteps(latest?.steps ?? []);
           setStreak(dates.length > 0 ? computeStreak(dates, localDateString()) : null);
+          // Keep the daily reminder's copy in step with the real week.
+          const days = dates.length > 0 ? computeStreak(dates, localDateString()).daysThisWeek : 0;
+          refreshDailyReminder(p?.reminder_time ?? null, days).catch(() => {});
         })
         .catch(() => {
           if (!mounted) return;
