@@ -122,6 +122,11 @@ export default function HomeTab() {
           </Text>
           <View style={styles.cardAction}>
             <Button label="Shrink a task" onPress={() => router.push('/shrink')} />
+            <Button
+              label="Just sit with me"
+              variant="ghost"
+              onPress={() => router.push('/room?from=home_card')}
+            />
           </View>
         </View>
       )}

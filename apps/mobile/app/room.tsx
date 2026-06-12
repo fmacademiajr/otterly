@@ -20,7 +20,7 @@ import {
 } from '@otterly/design-system';
 import { useSession } from '../src/lib/session';
 import { getProfile } from '../src/lib/profile';
-import { getTaskById, setStepDone } from '../src/lib/tasks';
+import { getTaskById, getLatestTask, setStepDone } from '../src/lib/tasks';
 import { recordActivityToday } from '../src/lib/activity';
 import { shrinkTask } from '../src/lib/shrink';
 import {
@@ -37,9 +37,10 @@ import type { Step, Task } from '../src/features/shrink/types';
 
 // The Sit-With-Me Room (design doc 2026-06-05). Active presence, not chat:
 // one greeting, then quiet company. The breathing pulse is the presence
-// carrier (premise 2, amended). One foreground check-in; Stuck re-shrinks the
-// current step at lib level. Done here does NOT write daily_activity — only
-// step completions do, so the streak's meaning stays intact.
+// carrier (premise 2, amended). Standalone entry (no taskId) is supported —
+// loads the latest task or sits tasklessly. Recurring check-ins every interval.
+// Stuck re-shrinks the current step at lib level. Done here does NOT write
+// daily_activity — only step completions do, so the streak's meaning stays intact.
 
 const CHECKIN_MS = 10 * 60 * 1000;
 
@@ -63,7 +64,6 @@ export default function Room() {
   const [ackLine, setAckLine] = useState<string | null>(null);
   const [reshrinking, setReshrinking] = useState(false);
   const sessionIdRef = useRef<string | null>(null);
-  const checkinFiredRef = useRef(false);
 
   // Dev-only short check-in for web verification; never reachable in prod.
   const checkinMs =
@@ -78,31 +78,37 @@ export default function Room() {
     (async () => {
       try {
         const taskId = typeof params.taskId === 'string' ? params.taskId : null;
-        const loaded = taskId ? await getTaskById(taskId) : null;
+        // No taskId = standalone entry (Home "Just sit with me", reminder tap).
+        // Latest task if one is live, otherwise taskless company.
+        const loaded = taskId ? await getTaskById(taskId) : await getLatestTask().catch(() => null);
         if (!mounted) return;
-        if (!loaded) {
-          // Room requires a task in v1 (design decision). Bounce home.
-          router.replace('/');
-          return;
+        if (loaded) {
+          setTask(loaded.task);
+          setSteps(loaded.steps);
         }
-        setTask(loaded.task);
-        setSteps(loaded.steps);
 
-        const from: EnteredFrom = params.from === 'home_card' ? 'home_card' : 'task_button';
-        const s = await startSession(loaded.task.id, from);
+        const from: EnteredFrom =
+          params.from === 'home_card' ? 'home_card'
+          : params.from === 'reminder_link' ? 'reminder_link'
+          : 'task_button';
+        const s = await startSession(loaded?.task.id ?? null, from);
         if (!mounted) return;
         sessionIdRef.current = s.id;
         setPhase('sitting');
 
         // Greeting resolves to the canned line on timeout/failure; never blocks.
-        const profile = await getProfile(session.user.id).catch(() => null);
-        const firstStep = loaded.steps.find((st) => !st.isDone);
-        const line = await fetchGreeting(
-          loaded.task.title,
-          firstStep?.text ?? null,
-          profile?.display_name ?? null,
-        );
-        if (mounted) setGreeting(line);
+        if (loaded) {
+          const profile = await getProfile(session.user.id).catch(() => null);
+          const firstStep = loaded.steps.find((st) => !st.isDone);
+          const line = await fetchGreeting(
+            loaded.task.title,
+            firstStep?.text ?? null,
+            profile?.display_name ?? null,
+          );
+          if (mounted) setGreeting(line);
+        } else if (mounted) {
+          setGreeting(CANNED_GREETING);
+        }
       } catch {
         // Entry failed (startSession collision or network) — never strand the
         // user on a spinner. Home is always a safe landing.
@@ -115,12 +121,13 @@ export default function Room() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session, sessionLoading]);
 
-  // One foreground check-in. Timers are throttled in background tabs, which is
-  // fine: the check-in is a nudge, the metric is event-derived (design doc).
+  // A quiet check-in every interval, for as long as the user sits. Recurring
+  // presence is what body-doubling is; one ping is not a session. Timers are
+  // throttled in background tabs, which is fine: the check-in is a nudge, the
+  // metric is event-derived (design doc).
   useEffect(() => {
-    if (phase !== 'sitting' || checkinFiredRef.current) return;
+    if (phase !== 'sitting') return;
     const t = setTimeout(() => {
-      checkinFiredRef.current = true;
       setPhase((p) => (p === 'sitting' ? 'checkin' : p));
     }, checkinMs);
     return () => clearTimeout(t);
@@ -210,6 +217,9 @@ export default function Room() {
           buttonLabel="Back home"
           onPress={() => router.replace('/')}
         />
+        <View style={styles.endedSecondary}>
+          <Button label="Back to the steps" variant="ghost" onPress={() => router.replace('/shrink')} />
+        </View>
       </View>
     );
   }
@@ -319,6 +329,7 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     paddingHorizontal: spacing.lg,
     justifyContent: 'center',
   },
+  endedSecondary: { marginTop: spacing.sm },
   pulseWrap: {
     height: 120,
     alignItems: 'center',
