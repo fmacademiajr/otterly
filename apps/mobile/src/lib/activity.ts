@@ -1,16 +1,6 @@
 import { supabase } from './supabase';
-
-/**
- * Local calendar date as YYYY-MM-DD, in the device's timezone.
- * We bucket activity by LOCAL date so a step finished at 1am Manila counts as
- * that day, not the previous UTC day.
- */
-export function localDateString(d: Date = new Date()): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
+import { localDateString } from './task-staleness';
+export { localDateString };
 
 /**
  * Records today (local date) as an active day. Idempotent: the unique

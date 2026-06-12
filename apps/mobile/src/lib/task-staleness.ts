@@ -7,8 +7,12 @@
  * without the react-native parse error.
  */
 
-/** Local calendar date as YYYY-MM-DD, in the device's timezone. */
-function localDateString(d: Date = new Date()): string {
+/**
+ * Local calendar date as YYYY-MM-DD, in the device's timezone.
+ * We bucket activity by LOCAL date so a step finished at 1am Manila counts as
+ * that day, not the previous UTC day.
+ */
+export function localDateString(d: Date = new Date()): string {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const day = String(d.getDate()).padStart(2, '0');
