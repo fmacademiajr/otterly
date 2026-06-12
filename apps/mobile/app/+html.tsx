@@ -19,8 +19,8 @@ export default function Root({ children }: { children: React.ReactNode }) {
         */}
         <ScrollViewStyleReset />
 
-        {/* Using raw CSS styles as an escape-hatch to ensure the background color never flickers in dark-mode. */}
-        <style dangerouslySetInnerHTML={{ __html: responsiveBackground }} />
+        {/* Raw CSS escape-hatch so the shell paints the brand background before the app mounts. */}
+        <style dangerouslySetInnerHTML={{ __html: shellBackground }} />
         {/* Add any additional <head> elements that you want globally available on web... */}
       </head>
       <body>{children}</body>
@@ -31,7 +31,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
 // The app repaints over <body> once the manual theme loads (DESIGN.md: theme
 // is a manual toggle, never system-following), so the shell only needs the
 // light background to avoid a white-to-brand flicker.
-const responsiveBackground = `
+const shellBackground = `
 body {
   background-color: ${colorsLight.background};
 }`;
