@@ -1,5 +1,7 @@
 import { supabase } from './supabase';
 import type { Difficulty, Step, Task } from '../features/shrink/types';
+import { isStaleCompleted } from './task-staleness';
+export { isStaleCompleted } from './task-staleness';
 
 // --- DB row shapes (snake_case) ---
 
@@ -95,6 +97,9 @@ export async function getLatestTask(): Promise<{ task: Task; steps: Step[] } | n
   if (!taskData) return null;
 
   const taskRow = taskData as TaskRow;
+
+  // A task finished before today is done business — treat as no active task.
+  if (isStaleCompleted(taskRow.completed_at)) return null;
 
   const { data: stepsData, error: stepsError } = await supabase
     .from('task_steps')
