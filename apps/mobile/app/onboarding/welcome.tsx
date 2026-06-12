@@ -5,7 +5,7 @@ import { Button, typography, spacing, useThemedStyles, type ThemeColors } from '
 import { ensureAnonymousSession } from '../../src/lib/session';
 
 // Onboarding step 0. Copy passed fernando-copy + fernando-adhd-ph-filter
-// 2026-05-31.
+// 2026-05-31. Subtitle re-passed the filter 2026-06-12 (feature-name coherence).
 //
 // "Get started" creates the anon session up front, then hands off to the
 // first-shrink activation screen (PRD 5.1). Naming comes after the aha.
@@ -31,7 +31,7 @@ export default function Welcome() {
       <View style={styles.header}>
         <Text style={styles.title}>Welcome to Otterly</Text>
         <Text style={styles.subtitle}>
-          A body-double for the moment you can't start.
+          Company for the moment you can't start.
         </Text>
       </View>
       <View style={styles.actions}>

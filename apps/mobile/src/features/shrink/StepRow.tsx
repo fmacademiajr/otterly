@@ -41,7 +41,7 @@ export function StepRow({ step, onToggleDone, onReshrink, reshrinking = false }:
       <View style={styles.bottomRow}>
         <StepTimer />
         <Button
-          label={reshrinking ? 'Breaking down...' : 'Break it down'}
+          label={reshrinking ? 'Breaking it down...' : 'Break it down'}
           variant="ghost"
           size="sm"
           onPress={() => onReshrink(step)}

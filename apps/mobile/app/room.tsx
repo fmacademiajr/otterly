@@ -251,7 +251,7 @@ export default function Room() {
             >
               <View style={styles.stepCircle} />
               <Text style={styles.stepText}>
-                {reshrinking ? 'Breaking it smaller...' : currentStep.text}
+                {reshrinking ? 'Breaking it down...' : currentStep.text}
               </Text>
             </Pressable>
           ) : (

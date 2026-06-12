@@ -141,8 +141,8 @@ export default function HomeTab() {
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Nothing on your plate yet</Text>
           <Text style={styles.cardBody}>
-            Pick one thing you have been avoiding. We will break it into small steps you
-            can actually start.
+            Pick one thing you've been avoiding. We'll break it into small steps you can
+            actually start.
           </Text>
           <View style={styles.cardAction}>
             <Button label="Shrink a task" onPress={() => router.push('/shrink')} />
@@ -164,7 +164,7 @@ export default function HomeTab() {
               <View style={[styles.progressFill, { width: `${pct}%` }]} />
             </View>
             <Text style={styles.progressText}>
-              {doneCount} of {total} steps
+              {doneCount} of {total} done
             </Text>
           </View>
           <View style={styles.cardAction}>
@@ -182,7 +182,7 @@ export default function HomeTab() {
           eyebrow="Done"
           title="You did it"
           body={`${task.title}. The one that was hard to start. Finished.`}
-          buttonLabel="Shrink another"
+          buttonLabel="Shrink another task"
           onPress={() => router.push('/shrink')}
         />
       )}

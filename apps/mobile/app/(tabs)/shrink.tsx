@@ -314,7 +314,7 @@ function LoadedState({ task, steps, intro, reshrinkingId, reshrinkNotice, onTogg
           </Text>
           <Text style={styles.difficultyBadge}>{DIFFICULTY_LABELS[task.difficulty]}</Text>
         </View>
-        <Button label="New task" variant="ghost" size="sm" onPress={onNewTask} />
+        <Button label="Shrink another task" variant="ghost" size="sm" onPress={onNewTask} />
       </View>
 
       {intro != null && intro.trim().length > 0 && (
@@ -351,7 +351,7 @@ function LoadedState({ task, steps, intro, reshrinkingId, reshrinkNotice, onTogg
         <CompletionCard
           title="Every step done."
           body="Starting was the hard part."
-          buttonLabel="Start something new"
+          buttonLabel="Shrink another task"
           onPress={onNewTask}
         />
       )}
