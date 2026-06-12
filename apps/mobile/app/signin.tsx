@@ -22,6 +22,7 @@ export default function SignIn() {
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
+  const [notFound, setNotFound] = useState(false);
 
   async function handleSendCode() {
     const v = validateEmail(email);
@@ -29,16 +30,14 @@ export default function SignIn() {
       Alert.alert('Check the email', v.error);
       return;
     }
+    setNotFound(false);
     setBusy(true);
     try {
       await requestSignInCode(v.value);
       setEmail(v.value);
       setStep('code');
     } catch {
-      Alert.alert(
-        'No account with that email',
-        'Check the spelling, or go back and start fresh.',
-      );
+      setNotFound(true);
     } finally {
       setBusy(false);
     }
@@ -66,7 +65,7 @@ export default function SignIn() {
             <Text style={styles.sub}>We send a code to your email. No password.</Text>
             <TextInput
               value={email}
-              onChangeText={setEmail}
+              onChangeText={(t) => { setEmail(t); setNotFound(false); }}
               autoFocus
               autoCapitalize="none"
               autoCorrect={false}
@@ -78,6 +77,11 @@ export default function SignIn() {
               returnKeyType="send"
               onSubmitEditing={handleSendCode}
             />
+            {notFound && (
+              <Text style={styles.notFound}>
+                No account with that email. Check the spelling, or start fresh below.
+              </Text>
+            )}
           </>
         ) : (
           <>
@@ -100,12 +104,23 @@ export default function SignIn() {
       </View>
       <View style={styles.actions}>
         {step === 'email' ? (
-          <Button
-            label={busy ? 'Sending...' : 'Send code'}
-            size="lg"
-            disabled={busy || email.trim().length < 3}
-            onPress={handleSendCode}
-          />
+          <>
+            <Button
+              label={busy ? 'Sending...' : 'Send code'}
+              size="lg"
+              disabled={busy || email.trim().length < 3}
+              onPress={handleSendCode}
+            />
+            {notFound && (
+              <Button
+                label="Start fresh"
+                variant="ghost"
+                size="md"
+                disabled={busy}
+                onPress={() => router.replace('/onboarding/welcome')}
+              />
+            )}
+          </>
         ) : (
           <>
             <Button
@@ -161,6 +176,11 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     fontSize: typography.fontSize.lg,
     color: colors.text,
     backgroundColor: colors.surface,
+  },
+  notFound: {
+    fontSize: typography.fontSize.sm,
+    color: colors.textMuted,
+    marginTop: spacing.sm,
   },
   actions: {
     gap: spacing.sm,

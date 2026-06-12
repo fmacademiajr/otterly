@@ -186,6 +186,16 @@ export default function HomeTab() {
           onPress={() => router.push('/shrink')}
         />
       )}
+
+      {task && allDone && !session.user.email && (
+        <View style={styles.emailNudge}>
+          <Button
+            label="Add an email so this is saved"
+            variant="ghost"
+            onPress={() => router.push('/settings')}
+          />
+        </View>
+      )}
     </ScrollView>
   );
 }
@@ -267,4 +277,5 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     gap: spacing.sm,
   },
   resumeCard: { marginBottom: spacing.lg },
+  emailNudge: { marginTop: spacing.sm },
 });
