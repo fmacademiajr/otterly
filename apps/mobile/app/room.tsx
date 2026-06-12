@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, AppState, ActivityIndicator } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import Animated, {
   FadeIn,
   useAnimatedStyle,
@@ -198,6 +198,13 @@ export default function Room() {
     }
     setPhase('ended');
   }, []);
+
+  // The room sits outside the auth-gated tab group, and a stale reminder tap
+  // can deep-link here after sign-out or account deletion. Without this gate
+  // the entry effect never runs and the spinner spins forever.
+  if (!sessionLoading && !session) {
+    return <Redirect href="/onboarding/welcome" />;
+  }
 
   if (sessionLoading || phase === 'loading') {
     return (

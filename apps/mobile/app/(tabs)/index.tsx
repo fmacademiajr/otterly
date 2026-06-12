@@ -56,10 +56,10 @@ export default function HomeTab() {
           setProfile(p);
           setTask(latest?.task ?? null);
           setSteps(latest?.steps ?? []);
-          setStreak(dates.length > 0 ? computeStreak(dates, localDateString()) : null);
+          const stats = dates.length > 0 ? computeStreak(dates, localDateString()) : null;
+          setStreak(stats);
           // Keep the daily reminder's copy in step with the real week.
-          const days = dates.length > 0 ? computeStreak(dates, localDateString()).daysThisWeek : 0;
-          refreshDailyReminder(p?.reminder_time ?? null, days).catch(() => {});
+          refreshDailyReminder(p?.reminder_time ?? null, stats?.daysThisWeek ?? 0).catch(() => {});
           setOpenRoom(open ? { taskId: open.taskId } : null);
         })
         .catch(() => {
