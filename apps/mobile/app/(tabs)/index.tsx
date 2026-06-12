@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
 import { Redirect, useRouter, useFocusEffect } from 'expo-router';
 import { Button, typography, spacing, radius, useThemedStyles, useTheme, type ThemeColors } from '@otterly/design-system';
@@ -68,6 +68,18 @@ export default function HomeTab() {
     }, [session, sessionLoading]),
   );
 
+  // Persist completion once when every step is done. Lives in an effect so it
+  // fires per state change, not per render, and updates local state so the
+  // guard holds.
+  useEffect(() => {
+    if (!task || task.completedAt || steps.length === 0) return;
+    if (!steps.every((s) => s.isDone)) return;
+    const completedAt = new Date().toISOString();
+    setTaskCompleted(task.id, true)
+      .then(() => setTask((t) => (t && t.id === task.id ? { ...t, completedAt } : t)))
+      .catch(() => {});
+  }, [task, steps]);
+
   if (sessionLoading || loading) {
     return (
       <View style={styles.center}>
@@ -88,11 +100,6 @@ export default function HomeTab() {
   const total = steps.length;
   const allDone = total > 0 && doneCount === total;
   const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
-
-  // Persist completion once, in the background, when everything is done.
-  if (task && allDone && !task.completedAt) {
-    setTaskCompleted(task.id, true).catch(() => {});
-  }
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
