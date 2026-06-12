@@ -45,6 +45,7 @@ export default function ShrinkTab() {
   const [taskInput, setTaskInput] = useState('');
   const [difficulty, setDifficulty] = useState<Difficulty>('medium');
   const [reshrinkingId, setReshrinkingId] = useState<string | null>(null);
+  const [reshrinkNotice, setReshrinkNotice] = useState<string | null>(null);
   const [screen, setScreen] = useState<ScreenState>({ phase: 'empty' });
 
   // Hydrate from DB on mount, but only once we have a session.
@@ -73,6 +74,7 @@ export default function ShrinkTab() {
     const trimmed = taskInput.trim();
     if (!trimmed) return;
 
+    setReshrinkNotice(null);
     setScreen({ phase: 'submitting' });
     try {
       const { steps, intro } = await shrinkTask(trimmed, difficulty);
@@ -87,6 +89,7 @@ export default function ShrinkTab() {
   const handleNewTask = useCallback(() => {
     setTaskInput('');
     setDifficulty('medium');
+    setReshrinkNotice(null);
     setScreen({ phase: 'empty' });
   }, []);
 
@@ -130,6 +133,7 @@ export default function ShrinkTab() {
       if (screen.phase !== 'loaded') return;
 
       setReshrinkingId(parentStep.id);
+      setReshrinkNotice(null);
       try {
         const { steps: subTexts } = await shrinkTask(parentStep.text, 'hard', { substep: true });
 
@@ -156,9 +160,9 @@ export default function ShrinkTab() {
           const reindexed = nextSteps.map((s, i) => ({ ...s, position: i }));
           return { ...prev, steps: reindexed };
         });
-      } catch (err) {
-        // Non-fatal: keep original step, show nothing intrusive
-        console.warn('Re-shrink failed:', err);
+      } catch {
+        // Same line the Room uses for this failure; never a silent dead tap.
+        setReshrinkNotice("Couldn't shrink it further right now. Stay with the step as it is.");
       } finally {
         setReshrinkingId(null);
       }
@@ -214,6 +218,7 @@ export default function ShrinkTab() {
             steps={screen.steps}
             intro={screen.intro}
             reshrinkingId={reshrinkingId}
+            reshrinkNotice={reshrinkNotice}
             onToggleDone={handleToggleDone}
             onReshrink={handleReshrink}
             onNewTask={handleNewTask}
@@ -290,12 +295,13 @@ type LoadedStateProps = {
   steps: Step[];
   intro?: string;
   reshrinkingId: string | null;
+  reshrinkNotice: string | null;
   onToggleDone: (id: string, next: boolean) => void;
   onReshrink: (step: Step) => void;
   onNewTask: () => void;
 };
 
-function LoadedState({ task, steps, intro, reshrinkingId, onToggleDone, onReshrink, onNewTask }: LoadedStateProps) {
+function LoadedState({ task, steps, intro, reshrinkingId, reshrinkNotice, onToggleDone, onReshrink, onNewTask }: LoadedStateProps) {
   const styles = useThemedStyles(makeStyles);
   const doneCount = steps.filter((s) => s.isDone).length;
 
@@ -318,6 +324,8 @@ function LoadedState({ task, steps, intro, reshrinkingId, onToggleDone, onReshri
       <Text style={styles.progress}>
         {doneCount} of {steps.length} done
       </Text>
+
+      {reshrinkNotice != null && <Text style={styles.notice}>{reshrinkNotice}</Text>}
 
       {doneCount < steps.length && (
         <Button
@@ -467,6 +475,11 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     fontFamily: typography.fontFamily.num,
     fontVariant: ['tabular-nums'],
     color: colors.textMuted,
+  },
+  notice: {
+    fontSize: typography.fontSize.sm,
+    fontFamily: typography.fontFamily.body,
+    color: colors.textSubtle,
   },
   stepList: {
     gap: spacing.md,
