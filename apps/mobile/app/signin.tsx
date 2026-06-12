@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { View, Text, TextInput, StyleSheet, Alert } from 'react-native';
+import { View, Text, StyleSheet, Alert } from 'react-native';
 import { router, Stack } from 'expo-router';
 import {
   Button,
+  Input,
   typography,
   spacing,
-  radius,
-  useTheme,
   useThemedStyles,
   type ThemeColors,
 } from '@otterly/design-system';
@@ -17,7 +16,6 @@ import { requestSignInCode, confirmSignInCode, validateEmail } from '../src/lib/
 // empty account.
 export default function SignIn() {
   const styles = useThemedStyles(makeStyles);
-  const { colors } = useTheme();
   const [step, setStep] = useState<'email' | 'code'>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
@@ -63,7 +61,7 @@ export default function SignIn() {
         {step === 'email' ? (
           <>
             <Text style={styles.sub}>We send a code to your email. No password.</Text>
-            <TextInput
+            <Input
               value={email}
               onChangeText={(t) => { setEmail(t); setNotFound(false); }}
               autoFocus
@@ -72,8 +70,7 @@ export default function SignIn() {
               keyboardType="email-address"
               inputMode="email"
               placeholder="you@example.com"
-              placeholderTextColor={colors.textSubtle}
-              style={styles.input}
+              style={styles.inputOverride}
               returnKeyType="send"
               onSubmitEditing={handleSendCode}
             />
@@ -86,7 +83,7 @@ export default function SignIn() {
         ) : (
           <>
             <Text style={styles.sub}>Enter the code we sent to {email}.</Text>
-            <TextInput
+            <Input
               value={code}
               onChangeText={setCode}
               autoFocus
@@ -94,8 +91,7 @@ export default function SignIn() {
               inputMode="numeric"
               maxLength={6}
               placeholder="6-digit code"
-              placeholderTextColor={colors.textSubtle}
-              style={styles.input}
+              style={styles.inputOverride}
               returnKeyType="done"
               onSubmitEditing={handleVerify}
             />
@@ -167,15 +163,8 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     color: colors.textMuted,
     marginBottom: spacing.base,
   },
-  input: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.base,
-    paddingVertical: spacing.md,
+  inputOverride: {
     fontSize: typography.fontSize.lg,
-    color: colors.text,
-    backgroundColor: colors.surface,
   },
   notFound: {
     fontSize: typography.fontSize.sm,

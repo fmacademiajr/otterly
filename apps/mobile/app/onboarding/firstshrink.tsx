@@ -2,7 +2,6 @@ import { useState, useCallback } from 'react';
 import {
   View,
   Text,
-  TextInput,
   ScrollView,
   StyleSheet,
   ActivityIndicator,
@@ -10,7 +9,7 @@ import {
   Platform,
 } from 'react-native';
 import { router } from 'expo-router';
-import { Button, typography, spacing, radius, useThemedStyles, useTheme, type ThemeColors } from '@otterly/design-system';
+import { Button, Input, typography, spacing, radius, useThemedStyles, useTheme, type ThemeColors } from '@otterly/design-system';
 import { ensureAnonymousSession } from '../../src/lib/session';
 import { shrinkTask } from '../../src/lib/shrink';
 import { createTaskWithSteps } from '../../src/lib/tasks';
@@ -74,12 +73,11 @@ export default function FirstShrink() {
               Pick the task you keep skipping. We'll break it into steps small enough
               to start right now.
             </Text>
-            <TextInput
-              style={styles.textInput}
+            <Input
+              style={styles.taskInput}
               multiline
               numberOfLines={4}
               placeholder="e.g. reply to that email I've been dreading"
-              placeholderTextColor={colors.textSubtle}
               value={taskInput}
               onChangeText={setTaskInput}
               textAlignVertical="top"
@@ -181,15 +179,10 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     color: colors.textMuted,
     lineHeight: typography.fontSize.base * typography.lineHeight.comfy,
   },
-  textInput: {
+  taskInput: {
     minHeight: 100,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radius.lg,
-    padding: spacing.base,
-    fontSize: typography.fontSize.base,
-    color: colors.text,
+    paddingVertical: spacing.base,
     lineHeight: typography.fontSize.base * typography.lineHeight.normal,
   },
 

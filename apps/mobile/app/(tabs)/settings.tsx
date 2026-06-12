@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable, Alert, TextInput } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Alert } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { Button, typography, spacing, radius, useTheme, useThemedStyles, type ThemeColors } from '@otterly/design-system';
+import { Button, Chip, Card, Input, typography, spacing, useTheme, useThemedStyles, type ThemeColors } from '@otterly/design-system';
 import { useSession, signOut } from '../../src/lib/session';
 import { supabase } from '../../src/lib/supabase';
 import { requestSaveEmail, confirmSaveEmail, validateEmail } from '../../src/lib/account';
@@ -19,7 +19,6 @@ export default function SettingsTab() {
   const styles = useThemedStyles(makeStyles);
   const { session } = useSession();
   const { scheme, setScheme, colors: themeColors } = useTheme();
-  const inputPlaceholder = themeColors.textSubtle;
   const [profile, setProfile] = useState<Profile | null>(null);
   const [signingOut, setSigningOut] = useState(false);
   const [savingKey, setSavingKey] = useState<string | null>(null);
@@ -151,7 +150,7 @@ export default function SettingsTab() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.title}>Settings</Text>
 
-      <View style={styles.card}>
+      <Card style={styles.cardGap}>
         <Text style={styles.cardLabel}>Your account</Text>
         {userEmail || justSavedEmail ? (
           <Text style={styles.cardBody}>Saved as {userEmail || justSavedEmail}.</Text>
@@ -166,7 +165,7 @@ export default function SettingsTab() {
           </>
         ) : accountStep === 'email' ? (
           <>
-            <TextInput
+            <Input
               value={accountEmail}
               onChangeText={setAccountEmail}
               autoCapitalize="none"
@@ -174,8 +173,7 @@ export default function SettingsTab() {
               keyboardType="email-address"
               inputMode="email"
               placeholder="you@example.com"
-              placeholderTextColor={inputPlaceholder}
-              style={styles.accountInput}
+              style={styles.accountInputOverride}
             />
             <View style={styles.chipRow}>
               <Button
@@ -191,15 +189,14 @@ export default function SettingsTab() {
         ) : (
           <>
             <Text style={styles.cardBody}>We sent a code to {accountEmail}.</Text>
-            <TextInput
+            <Input
               value={accountCode}
               onChangeText={setAccountCode}
               keyboardType="number-pad"
               inputMode="numeric"
               maxLength={6}
               placeholder="6-digit code"
-              placeholderTextColor={inputPlaceholder}
-              style={styles.accountInput}
+              style={styles.accountInputOverride}
             />
             <View style={styles.chipRow}>
               <Button
@@ -213,16 +210,16 @@ export default function SettingsTab() {
             </View>
           </>
         )}
-      </View>
+      </Card>
 
       {profile?.display_name && (
-        <View style={styles.card}>
+        <Card style={styles.cardGap}>
           <Text style={styles.cardLabel}>Signed in as</Text>
           <Text style={styles.cardValue}>{profile.display_name}</Text>
-        </View>
+        </Card>
       )}
 
-      <View style={styles.card}>
+      <Card style={styles.cardGap}>
         <Text style={styles.cardLabel}>Daily reminder</Text>
         <Text style={styles.cardBody}>
           A gentle nudge to come back and start one small thing. Pick a time, or
@@ -233,45 +230,37 @@ export default function SettingsTab() {
             const active = preset.time === activeTime;
             const saving = savingKey === preset.key;
             return (
-              <Pressable
+              <Chip
                 key={preset.key}
+                label={saving ? '...' : preset.label}
+                selected={active}
                 onPress={() => handleSelectPreset(preset.time, preset.key)}
                 disabled={savingKey !== null}
                 accessibilityRole="button"
-                accessibilityState={{ selected: active }}
-                style={[styles.chip, active && styles.chipActive]}
-              >
-                <Text style={[styles.chipText, active && styles.chipTextActive]}>
-                  {saving ? '...' : preset.label}
-                </Text>
-              </Pressable>
+              />
             );
           })}
         </View>
-      </View>
+      </Card>
 
-      <View style={styles.card}>
+      <Card style={styles.cardGap}>
         <Text style={styles.cardLabel}>Appearance</Text>
         <Text style={styles.cardBody}>Choose how Otterly looks.</Text>
         <View style={styles.chipRow}>
           {(['light', 'dark'] as const).map((s) => {
             const active = scheme === s;
             return (
-              <Pressable
+              <Chip
                 key={s}
+                label={s === 'light' ? 'Light' : 'Dark'}
+                selected={active}
                 onPress={() => setScheme(s)}
                 accessibilityRole="button"
-                accessibilityState={{ selected: active }}
-                style={[styles.chip, active && styles.chipActive]}
-              >
-                <Text style={[styles.chipText, active && styles.chipTextActive]}>
-                  {s === 'light' ? 'Light' : 'Dark'}
-                </Text>
-              </Pressable>
+              />
             );
           })}
         </View>
-      </View>
+      </Card>
 
       <View style={styles.signOutRow}>
         <Button
@@ -282,7 +271,7 @@ export default function SettingsTab() {
         />
       </View>
 
-      <View style={styles.dangerCard}>
+      <Card borderColor={themeColors.danger} style={styles.cardGap}>
         <Text style={styles.cardLabel}>Delete account</Text>
         {!confirmingDelete ? (
           <>
@@ -321,7 +310,7 @@ export default function SettingsTab() {
             </View>
           </>
         )}
-      </View>
+      </Card>
     </ScrollView>
   );
 }
@@ -342,12 +331,7 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     fontFamily: typography.fontFamily.display,
     color: colors.text,
   },
-  card: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    padding: spacing.lg,
+  cardGap: {
     gap: spacing.xs,
   },
   cardLabel: {
@@ -376,45 +360,9 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     gap: spacing.sm,
     marginTop: spacing.md,
   },
-  chip: {
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.base,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surfaceMuted,
-  },
-  chipActive: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
-  },
-  chipText: {
-    fontSize: typography.fontSize.sm,
-    fontFamily: typography.fontFamily.bodySemibold,
-    fontWeight: typography.fontWeight.semibold,
-    color: colors.text,
-  },
-  chipTextActive: {
-    color: colors.textOnPrimary,
-  },
-  accountInput: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.base,
-    paddingVertical: spacing.md,
-    fontSize: typography.fontSize.base,
-    color: colors.text,
+  accountInputOverride: {
     backgroundColor: colors.surfaceMuted,
     marginTop: spacing.sm,
-  },
-  dangerCard: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.danger,
-    borderRadius: radius.lg,
-    padding: spacing.lg,
-    gap: spacing.xs,
   },
   signOutRow: {
     marginTop: spacing.md,

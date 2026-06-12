@@ -3,15 +3,13 @@ import { router } from 'expo-router';
 import {
   View,
   Text,
-  TextInput,
   ScrollView,
   StyleSheet,
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { typography, spacing, radius, useThemedStyles, useTheme, type ThemeColors } from '@otterly/design-system';
-import { Button } from '@otterly/design-system';
+import { Button, Input, typography, spacing, radius, useThemedStyles, useTheme, type ThemeColors } from '@otterly/design-system';
 import { CompletionCard } from '../../src/components/CompletionCard';
 import { useSession } from '../../src/lib/session';
 import { shrinkTask } from '../../src/lib/shrink';
@@ -241,19 +239,17 @@ type EmptyStateProps = {
 
 function EmptyState({ value, onChangeText, difficulty, onDifficultyChange, onSubmit }: EmptyStateProps) {
   const styles = useThemedStyles(makeStyles);
-  const { colors } = useTheme();
   return (
     <View style={styles.emptyContainer}>
       <Text style={styles.heading}>One thing at a time.</Text>
       <Text style={styles.subheading}>
         Pick the task you keep skipping. We'll break it into steps small enough to start.
       </Text>
-      <TextInput
-        style={styles.textInput}
+      <Input
+        style={styles.taskInput}
         multiline
         numberOfLines={4}
         placeholder="What's one thing you've been avoiding?"
-        placeholderTextColor={colors.textSubtle}
         value={value}
         onChangeText={onChangeText}
         textAlignVertical="top"
@@ -405,15 +401,10 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     color: colors.textMuted,
     lineHeight: typography.fontSize.base * typography.lineHeight.comfy,
   },
-  textInput: {
+  taskInput: {
     minHeight: 100,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radius.lg,
-    padding: spacing.base,
-    fontSize: typography.fontSize.base,
-    color: colors.text,
+    paddingVertical: spacing.base,
     lineHeight: typography.fontSize.base * typography.lineHeight.normal,
   },
   sectionLabel: {

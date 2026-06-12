@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { View, Text, TextInput, StyleSheet, Alert, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Alert } from 'react-native';
 import { router } from 'expo-router';
-import { Button, typography, spacing, radius, useThemedStyles, useTheme, type ThemeColors } from '@otterly/design-system';
+import { Button, Chip, Input, typography, spacing, useThemedStyles, type ThemeColors } from '@otterly/design-system';
 import { ensureAnonymousSession } from '../../src/lib/session';
 import { saveDisplayName, skipDisplayName, validateDisplayName, saveReminderTime } from '../../src/lib/profile';
 import { REMINDER_PRESETS, applyDailyReminder } from '../../src/lib/reminders';
@@ -10,7 +10,6 @@ import { REMINDER_PRESETS, applyDailyReminder } from '../../src/lib/reminders';
 // Block I throwaway test feature, now Phase 1 production.
 export default function NameInput() {
   const styles = useThemedStyles(makeStyles);
-  const { colors } = useTheme();
   const [name, setName] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [nudgeTime, setNudgeTime] = useState<string | null>(null);
@@ -68,7 +67,7 @@ export default function NameInput() {
     <View style={styles.container}>
       <View>
         <Text style={styles.label}>What should we call you?</Text>
-        <TextInput
+        <Input
           value={name}
           onChangeText={setName}
           autoFocus
@@ -76,8 +75,7 @@ export default function NameInput() {
           autoCorrect={false}
           maxLength={60}
           placeholder="Your name or nickname"
-          placeholderTextColor={colors.textSubtle}
-          style={styles.input}
+          style={styles.inputOverride}
           returnKeyType="done"
           onSubmitEditing={canSubmit ? handleSubmit : undefined}
         />
@@ -92,17 +90,13 @@ export default function NameInput() {
           {REMINDER_PRESETS.filter((p) => p.time !== null).map((preset) => {
             const active = nudgeTime === preset.time;
             return (
-              <Pressable
+              <Chip
                 key={preset.key}
+                label={preset.label}
+                selected={active}
                 onPress={() => setNudgeTime(active ? null : preset.time)}
                 accessibilityRole="button"
-                accessibilityState={{ selected: active }}
-                style={[styles.chip, active && styles.chipActive]}
-              >
-                <Text style={[styles.chipText, active && styles.chipTextActive]}>
-                  {preset.label}
-                </Text>
-              </Pressable>
+              />
             );
           })}
         </View>
@@ -141,15 +135,8 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     marginBottom: spacing.base,
     marginTop: spacing['2xl'],
   },
-  input: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.base,
-    paddingVertical: spacing.md,
+  inputOverride: {
     fontSize: typography.fontSize.lg,
-    color: colors.text,
-    backgroundColor: colors.surface,
   },
   error: {
     color: colors.danger,
@@ -176,26 +163,5 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     flexWrap: 'wrap',
     gap: spacing.sm,
     marginTop: spacing.md,
-  },
-  chip: {
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.base,
-    borderRadius: radius.pill,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surfaceMuted,
-  },
-  chipActive: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
-  },
-  chipText: {
-    fontSize: typography.fontSize.sm,
-    fontFamily: typography.fontFamily.bodySemibold,
-    fontWeight: typography.fontWeight.semibold,
-    color: colors.text,
-  },
-  chipTextActive: {
-    color: colors.textOnPrimary,
   },
 });

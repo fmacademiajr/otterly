@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
 import { Redirect, useRouter, useFocusEffect } from 'expo-router';
-import { Button, typography, spacing, radius, useThemedStyles, useTheme, type ThemeColors } from '@otterly/design-system';
+import { Button, Card, typography, spacing, radius, useThemedStyles, useTheme, type ThemeColors } from '@otterly/design-system';
 import { CompletionCard } from '../../src/components/CompletionCard';
 import { useSession } from '../../src/lib/session';
 import { getProfile, type Profile } from '../../src/lib/profile';
@@ -118,7 +118,7 @@ export default function HomeTab() {
       {streak && <StreakCard stats={streak} />}
 
       {openRoom && (
-        <View style={[styles.card, styles.resumeCard]}>
+        <Card style={styles.resumeCard}>
           <Text style={styles.cardLabel}>Your room is still open</Text>
           <Text style={styles.cardBody}>You stepped away. Come back when you're ready.</Text>
           <View style={styles.cardAction}>
@@ -134,11 +134,11 @@ export default function HomeTab() {
               }
             />
           </View>
-        </View>
+        </Card>
       )}
 
       {!task && (
-        <View style={styles.card}>
+        <Card>
           <Text style={styles.cardTitle}>Nothing on your plate yet</Text>
           <Text style={styles.cardBody}>
             Pick one thing you've been avoiding. We'll break it into small steps you can
@@ -152,11 +152,11 @@ export default function HomeTab() {
               onPress={() => router.push('/room?from=home_card')}
             />
           </View>
-        </View>
+        </Card>
       )}
 
       {task && !allDone && (
-        <View style={styles.card}>
+        <Card>
           <Text style={styles.cardLabel}>Your current task</Text>
           <Text style={styles.cardTitle}>{task.title}</Text>
           <View style={styles.progressRow}>
@@ -174,7 +174,7 @@ export default function HomeTab() {
             />
             <Button label="Keep going" variant="ghost" onPress={() => router.push('/shrink')} />
           </View>
-        </View>
+        </Card>
       )}
 
       {task && allDone && (
@@ -221,13 +221,6 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     fontFamily: typography.fontFamily.display,
     color: colors.text,
     marginBottom: spacing.lg,
-  },
-  card: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    padding: spacing.lg,
   },
   cardLabel: {
     fontSize: typography.fontSize.sm,

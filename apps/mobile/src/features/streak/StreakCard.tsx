@@ -1,5 +1,5 @@
 import { View, Text, StyleSheet } from 'react-native';
-import { typography, spacing, radius, useThemedStyles, type ThemeColors } from '@otterly/design-system';
+import { Card, typography, spacing, radius, useThemedStyles, type ThemeColors } from '@otterly/design-system';
 import type { StreakStats } from './streak';
 
 // A calm streak surface. The honest "X of 7 days" sits next to a gentle streak
@@ -13,7 +13,7 @@ export function StreakCard({ stats }: { stats: StreakStats }) {
       : 'Ready when you are';
 
   return (
-    <View style={styles.card} accessibilityRole="summary">
+    <Card style={styles.wrapper} accessibilityRole="summary">
       <View style={styles.row}>
         <Text style={styles.streak}>{streakLabel}</Text>
         <Text style={styles.week}>{daysThisWeek} of 7 days</Text>
@@ -26,17 +26,12 @@ export function StreakCard({ stats }: { stats: StreakStats }) {
           />
         ))}
       </View>
-    </View>
+    </Card>
   );
 }
 
 const makeStyles = (colors: ThemeColors) => StyleSheet.create({
-  card: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.lg,
-    padding: spacing.lg,
+  wrapper: {
     marginBottom: spacing.lg,
   },
   row: {
