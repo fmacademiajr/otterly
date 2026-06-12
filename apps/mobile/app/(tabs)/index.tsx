@@ -7,7 +7,7 @@ import { useSession } from '../../src/lib/session';
 import { getProfile, type Profile } from '../../src/lib/profile';
 import { getLatestTask, setTaskCompleted } from '../../src/lib/tasks';
 import { getActiveDates, localDateString } from '../../src/lib/activity';
-import { closeStaleSessions } from '../../src/lib/bodyDouble';
+import { closeStaleSessions, getOpenSession } from '../../src/lib/bodyDouble';
 import { refreshDailyReminder } from '../../src/lib/reminders';
 import { computeStreak, type StreakStats } from '../../src/features/streak/streak';
 import { StreakCard } from '../../src/features/streak/StreakCard';
@@ -29,6 +29,7 @@ export default function HomeTab() {
   const [steps, setSteps] = useState<Step[]>([]);
   const [streak, setStreak] = useState<StreakStats | null>(null);
   const [loading, setLoading] = useState(true);
+  const [openRoom, setOpenRoom] = useState<{ taskId: string | null } | null>(null);
 
   // Reload every time Home gains focus, so progress made on the Shrink tab shows.
   useFocusEffect(
@@ -40,15 +41,17 @@ export default function HomeTab() {
         return;
       }
       setLoading(true);
-      // Lazy abandonment closure for Sit-With-Me sessions (fire and forget).
-      closeStaleSessions().catch(() => {});
       Promise.all([
         getProfile(session.user.id),
         getLatestTask(),
         // Non-fatal: degrades to no streak card until the daily_activity table exists.
         getActiveDates().catch(() => [] as string[]),
+        // Lazy abandonment closure first, then check for a live room to resume.
+        closeStaleSessions()
+          .then(() => getOpenSession())
+          .catch(() => null),
       ])
-        .then(([p, latest, dates]) => {
+        .then(([p, latest, dates, open]) => {
           if (!mounted) return;
           setProfile(p);
           setTask(latest?.task ?? null);
@@ -57,6 +60,7 @@ export default function HomeTab() {
           // Keep the daily reminder's copy in step with the real week.
           const days = dates.length > 0 ? computeStreak(dates, localDateString()).daysThisWeek : 0;
           refreshDailyReminder(p?.reminder_time ?? null, days).catch(() => {});
+          setOpenRoom(open ? { taskId: open.taskId } : null);
         })
         .catch(() => {
           if (!mounted) return;
@@ -112,6 +116,26 @@ export default function HomeTab() {
       </Text>
 
       {streak && <StreakCard stats={streak} />}
+
+      {openRoom && (
+        <View style={[styles.card, styles.resumeCard]}>
+          <Text style={styles.cardLabel}>Your room is still open</Text>
+          <Text style={styles.cardBody}>You stepped away. Come back when you're ready.</Text>
+          <View style={styles.cardAction}>
+            <Button
+              label="Go back in"
+              variant="secondary"
+              onPress={() =>
+                router.push(
+                  openRoom.taskId
+                    ? `/room?taskId=${openRoom.taskId}&from=home_card`
+                    : '/room?from=home_card',
+                )
+              }
+            />
+          </View>
+        </View>
+      )}
 
       {!task && (
         <View style={styles.card}>
@@ -242,4 +266,5 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     marginTop: spacing.lg,
     gap: spacing.sm,
   },
+  resumeCard: { marginBottom: spacing.lg },
 });

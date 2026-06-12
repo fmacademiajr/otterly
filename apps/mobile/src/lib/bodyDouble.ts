@@ -35,6 +35,19 @@ export async function closeStaleSessions(): Promise<void> {
     .lt('last_event_at', cutoff);
 }
 
+/** The user's open (non-stale) session, if any. Call after closeStaleSessions. */
+export async function getOpenSession(): Promise<BodyDoubleSession | null> {
+  const { data, error } = await supabase
+    .from('body_double_sessions')
+    .select('id, task_id, started_at')
+    .is('ended_at', null)
+    .order('started_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error || !data) return null;
+  return { id: data.id, taskId: data.task_id, startedAt: data.started_at };
+}
+
 // Single open session: close-before-insert, then create.
 export async function startSession(
   taskId: string | null,
