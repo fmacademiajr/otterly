@@ -118,17 +118,22 @@ function RootLayoutNav({ initialScheme }: { initialScheme: ColorScheme }) {
   );
 }
 
-// Drive React Navigation's theme (header, tab bar, screen backgrounds) from the
-// Otterly palette so the nav chrome follows the same light/dark toggle as content.
-function ThemedNav() {
-  const { scheme, colors } = useOtterlyTheme();
-
-  // Route reminder taps to the URL in the notification payload.
+// Routes reminder taps to the URL in the notification payload. Lives in its
+// own component because useLastNotificationResponse crashes on web at mount
+// (no web implementation) — render this on native only.
+function NotificationTapRouter() {
   const lastResponse = Notifications.useLastNotificationResponse();
   useEffect(() => {
     const url = lastResponse?.notification.request.content.data?.url;
     if (typeof url === 'string') router.push(url as never);
   }, [lastResponse]);
+  return null;
+}
+
+// Drive React Navigation's theme (header, tab bar, screen backgrounds) from the
+// Otterly palette so the nav chrome follows the same light/dark toggle as content.
+function ThemedNav() {
+  const { scheme, colors } = useOtterlyTheme();
 
   const navTheme = useMemo(() => {
     const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
@@ -151,6 +156,7 @@ function ThemedNav() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="room" options={{ title: 'Sit with me' }} />
       </Stack>
+      {Platform.OS !== 'web' && <NotificationTapRouter />}
     </ThemeProvider>
   );
 }
