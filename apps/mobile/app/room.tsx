@@ -349,12 +349,12 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     fontStyle: 'italic',
     color: colors.text,
     textAlign: 'center',
-    lineHeight: typography.fontSize.lg * 1.5,
+    lineHeight: typography.fontSize.lg * typography.lineHeight.normal,
     maxWidth: 420,
   },
   greetingPlaceholder: {
     fontSize: typography.fontSize.lg,
-    lineHeight: typography.fontSize.lg * 1.5,
+    lineHeight: typography.fontSize.lg * typography.lineHeight.normal,
   },
   taskBlock: {
     width: '100%',
@@ -391,7 +391,7 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     fontSize: typography.fontSize.base,
     fontFamily: typography.fontFamily.body,
     color: colors.text,
-    lineHeight: typography.fontSize.base * 1.5,
+    lineHeight: typography.fontSize.base * typography.lineHeight.normal,
   },
   allDone: {
     fontSize: typography.fontSize.base,

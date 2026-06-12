@@ -179,7 +179,7 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   subheading: {
     fontSize: typography.fontSize.base,
     color: colors.textMuted,
-    lineHeight: typography.fontSize.base * 1.6,
+    lineHeight: typography.fontSize.base * typography.lineHeight.comfy,
   },
   textInput: {
     minHeight: 100,
@@ -190,7 +190,7 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     padding: spacing.base,
     fontSize: typography.fontSize.base,
     color: colors.text,
-    lineHeight: typography.fontSize.base * 1.5,
+    lineHeight: typography.fontSize.base * typography.lineHeight.normal,
   },
 
   // Proof state
@@ -221,7 +221,7 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     flex: 1,
     fontSize: typography.fontSize.base,
     color: colors.text,
-    lineHeight: typography.fontSize.base * 1.4,
+    lineHeight: typography.fontSize.base * typography.lineHeight.snug,
   },
 
   // Error state

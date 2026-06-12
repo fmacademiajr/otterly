@@ -61,7 +61,7 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     color: colors.textOnPrimary,
     fontSize: typography.fontSize.xl,
     fontWeight: typography.fontWeight.bold,
-    lineHeight: typography.fontSize.xl * 1.2,
+    lineHeight: typography.fontSize.xl * typography.lineHeight.tight,
   },
   eyebrow: {
     fontSize: typography.fontSize.sm,
@@ -83,6 +83,6 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     fontFamily: typography.fontFamily.body,
     color: colors.textMuted,
     textAlign: 'center',
-    lineHeight: typography.fontSize.base * 1.6,
+    lineHeight: typography.fontSize.base * typography.lineHeight.comfy,
   },
 });

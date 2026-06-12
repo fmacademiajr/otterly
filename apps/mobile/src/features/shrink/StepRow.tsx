@@ -69,7 +69,7 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   checkbox: {
     width: 24,
     height: 24,
-    borderRadius: 12,
+    borderRadius: radius.pill,
     borderWidth: 2,
     borderColor: colors.border,
     alignItems: 'center',
@@ -91,7 +91,7 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
     flex: 1,
     fontSize: typography.fontSize.base,
     color: colors.text,
-    lineHeight: typography.fontSize.base * 1.5,
+    lineHeight: typography.fontSize.base * typography.lineHeight.normal,
   },
   stepTextDone: {
     color: colors.textSubtle,

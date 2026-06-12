@@ -1,4 +1,5 @@
 import { ScrollViewStyleReset } from 'expo-router/html';
+import { colorsLight } from '@otterly/design-system';
 
 // This file is web-only and used to configure the root HTML for every
 // web page during static rendering.
@@ -27,12 +28,10 @@ export default function Root({ children }: { children: React.ReactNode }) {
   );
 }
 
+// The app repaints over <body> once the manual theme loads (DESIGN.md: theme
+// is a manual toggle, never system-following), so the shell only needs the
+// light background to avoid a white-to-brand flicker.
 const responsiveBackground = `
 body {
-  background-color: #fff;
-}
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: #000;
-  }
+  background-color: ${colorsLight.background};
 }`;

@@ -44,7 +44,9 @@ export const typography = {
   },
   lineHeight: {
     tight: 1.2,
+    snug: 1.4,
     normal: 1.5,
+    comfy: 1.6,
     relaxed: 1.75,
   },
 } as const;
