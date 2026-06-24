@@ -72,6 +72,14 @@ describe('computeStreak', () => {
     expect(s.daysThisWeek).toBe(1);
   });
 
+  test('future-dated activity cannot inflate a streak', () => {
+    // Security property: a forged or client-clock date after today must grant
+    // nothing. A single far-future date counts for neither streak nor totals.
+    const s = computeStreak(['2099-01-01'], '2026-06-24');
+    expect(s.currentStreak).toBe(0);
+    expect(s.totalDays).toBe(0);
+  });
+
   test('week window counts exactly the trailing 7 days', () => {
     // 7 days ago should fall outside the window
     const s = computeStreak(['2026-05-24', '2026-05-25'], '2026-05-31');
