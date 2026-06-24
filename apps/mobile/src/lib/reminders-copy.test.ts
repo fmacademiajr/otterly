@@ -14,4 +14,9 @@ describe('reminderBody', () => {
     expect(reminderBody(9)).toBe('You showed up 7 of 7 days this week. One small thing today counts too.');
     expect(reminderBody(-1)).toBe("Open Otterly and start the task you've been avoiding.");
   });
+
+  test('floors fractional inputs to lock the day-count boundary', () => {
+    expect(reminderBody(0.9)).toBe("Open Otterly and start the task you've been avoiding.");
+    expect(reminderBody(1.0)).toBe('You showed up 1 of 7 days this week. One small thing today counts too.');
+  });
 });
