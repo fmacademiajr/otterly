@@ -76,4 +76,21 @@ describe('validateDisplayName', () => {
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.value.length).toBe(50);
   });
+
+  test('counts code points, not UTF-16 units (matches DB char_length)', () => {
+    // Each emoji is one code point but two UTF-16 code units (a surrogate
+    // pair). The DB CHECK uses char_length (code points), so 50 emoji must
+    // be accepted even though String.length reports 100.
+    const fiftyEmoji = '😀'.repeat(50);
+    expect([...fiftyEmoji].length).toBe(50);
+    expect(fiftyEmoji.length).toBe(100);
+    const ok = validateDisplayName(fiftyEmoji);
+    expect(ok.ok).toBe(true);
+
+    // 51 code points must be rejected, mirroring the DB.
+    const fiftyOneEmoji = '😀'.repeat(51);
+    const tooLong = validateDisplayName(fiftyOneEmoji);
+    expect(tooLong.ok).toBe(false);
+    if (!tooLong.ok) expect(tooLong.error).toMatch(/50 characters/i);
+  });
 });

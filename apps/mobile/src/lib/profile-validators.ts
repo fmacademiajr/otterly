@@ -6,10 +6,14 @@ export function validateDisplayName(
   raw: string,
 ): { ok: true; value: string } | { ok: false; error: string } {
   const trimmed = raw.trim();
-  if (trimmed.length === 0) {
+  // Count Unicode code points, not UTF-16 code units, so this agrees with the
+  // DB CHECK on profiles.display_name (char_length, which counts code points).
+  // Names with emoji or surrogate pairs would otherwise fail the DB insert.
+  const codePoints = [...trimmed].length;
+  if (codePoints === 0) {
     return { ok: false, error: 'Please tell me what to call you.' };
   }
-  if (trimmed.length > 50) {
+  if (codePoints > 50) {
     return { ok: false, error: 'Keep it under 50 characters.' };
   }
   return { ok: true, value: trimmed };
