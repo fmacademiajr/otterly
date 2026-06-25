@@ -9,11 +9,8 @@
       ]
     },
     "gbrain": {
-      "command": "/Users/fernandoacademiajr/.bun/bin/gbrain",
-      "args": ["serve"],
-      "env": {
-        "NODE_OPTIONS": "--dns-result-order=ipv4first"
-      }
+      "command": "ssh",
+      "args": ["root@72.62.251.188", "PATH=/root/.bun/bin:$PATH gbrain serve"]
     }
   }
 }
