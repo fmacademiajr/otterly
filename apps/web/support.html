@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#EDF4F1">
+  <meta name="description" content="Get help with Otterly. Contact, account deletion, subscriptions, and crisis resources.">
+  <meta property="og:title" content="Otterly. Support">
+  <meta property="og:description" content="Get help with Otterly. Contact, account deletion, subscriptions, and crisis resources.">
+  <meta property="og:type" content="website">
+  <title>Otterly. Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Palette + type per DESIGN.md (repo root). Calm teal, warm sand accent,
+    // Fraunces display over General Sans body. No purple.
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#5E8B82",
+            "primary-container": "#4E7670",
+            "primary-surface": "#EDF4F1",
+            accent: "#D4A24F",
+            background: "#ffffff",
+            surface: "#FAFAFA",
+            "surface-container-lowest": "#FAFAFA",
+            "surface-container-low": "#F4F4F5",
+            "surface-container": "#F4F4F5",
+            "on-surface": "#18181B",
+            "on-surface-variant": "#52525B",
+            "on-primary": "#ffffff",
+            outline: "#71717A",
+            "outline-variant": "#E4E4E7",
+            error: "#A04848",
+            success: "#3F7D58",
+          },
+          fontFamily: {
+            sans: ["General Sans", "system-ui", "-apple-system", "sans-serif"],
+            display: ["Fraunces", "Georgia", "serif"],
+          },
+          fontSize: {
+            "hero-mobile": ["30px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "500" }],
+            "hero": ["46px", { lineHeight: "1.12", letterSpacing: "-0.015em", fontWeight: "500" }],
+            "section-header": ["12px", { lineHeight: "1.2", letterSpacing: "0.08em", fontWeight: "600" }],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-background text-on-surface antialiased font-sans min-h-screen flex flex-col">
+  <header class="bg-background/90 backdrop-blur-sm border-b border-outline-variant/30 sticky top-0 z-50">
+    <div class="flex justify-between items-center w-full px-5 md:px-6 h-16 max-w-3xl mx-auto">
+      <a href="/" class="text-xl font-display font-medium tracking-tight text-primary">Otterly<span class="text-accent">.</span></a>
+      <a href="index.html" class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">Home</a>
+    </div>
+  </header>
+
+  <main class="flex-grow w-full max-w-3xl mx-auto px-5 md:px-6 pt-10 md:pt-16 pb-16 flex flex-col gap-y-12">
+    <section class="flex flex-col gap-4">
+      <h1 class="font-display text-hero-mobile md:text-hero text-on-surface">Support</h1>
+      <p class="text-base text-on-surface leading-relaxed max-w-2xl">Something not working, or a question about your account? Write to us. A real person reads it.</p>
+    </section>
+
+    <section class="bg-primary-surface rounded-2xl px-6 py-8 md:px-8 -mx-1 flex flex-col gap-3">
+      <h2 class="font-display text-xl font-medium text-on-surface">Email us</h2>
+      <p class="text-base text-on-surface leading-relaxed">The fastest way to reach us is email. We usually reply within two business days.</p>
+      <a href="mailto:support@getotterly.com" class="text-base font-medium text-primary hover:text-primary-container transition-colors">support@getotterly.com</a>
+    </section>
+
+    <section class="flex flex-col gap-4 max-w-2xl">
+      <h2 class="font-display text-xl font-medium text-on-surface">Delete your account</h2>
+      <p class="text-base text-on-surface leading-relaxed">Open Otterly, go to the You tab, and tap Delete account. That removes your tasks, steps, streak, and Room history. It cannot be undone.</p>
+      <p class="text-base text-on-surface leading-relaxed">If you cannot open the app, email us and we will delete it for you.</p>
+    </section>
+
+    <section class="flex flex-col gap-4 max-w-2xl">
+      <h2 class="font-display text-xl font-medium text-on-surface">Manage your subscription</h2>
+      <p class="text-base text-on-surface leading-relaxed">Otter Premium is billed by Apple, not by us. To change or cancel it, open Settings on your iPhone, tap your name, then Subscriptions.</p>
+      <p class="text-base text-on-surface leading-relaxed">Deleting your Otterly account does not cancel a subscription. Cancel it in Settings first.</p>
+    </section>
+
+    <section class="flex flex-col gap-4 max-w-2xl">
+      <h2 class="font-display text-xl font-medium text-on-surface">A voucher code</h2>
+      <p class="text-base text-on-surface leading-relaxed">If someone gave you a code for free access, open Otterly, go to the You tab, tap Have a voucher, and enter it.</p>
+    </section>
+
+    <section class="flex flex-col gap-4 max-w-2xl">
+      <h2 class="font-display text-xl font-medium text-on-surface">If you are struggling</h2>
+      <p class="text-base text-on-surface leading-relaxed">Otterly is a companion, not a therapist. It does not diagnose or treat anything. If you are in crisis, please reach a real person.</p>
+      <ul class="list-disc pl-5 flex flex-col gap-2 text-base text-on-surface leading-relaxed">
+        <li>US: call or text 988</li>
+        <li>UK: call 116 123 (Samaritans)</li>
+        <li>Philippines: call the National Center for Mental Health at 1553</li>
+      </ul>
+      <p class="text-base text-on-surface leading-relaxed">If you are in immediate danger, call your local emergency number.</p>
+    </section>
+  </main>
+
+  <footer class="border-t border-outline-variant/30 mt-auto">
+    <div class="w-full max-w-3xl mx-auto px-5 md:px-6 py-10 flex flex-col md:flex-row justify-between gap-6">
+      <div>
+        <p class="text-sm text-on-surface-variant max-w-md">Built by Fernando Academia Jr., 16 years in CRM and martech. Manila, Philippines.</p>
+        <p class="text-sm text-on-surface-variant max-w-md mt-2">Otterly is a wellness companion, not therapy. In crisis in the Philippines? Call the National Center for Mental Health at 1553.</p>
+        <p class="text-xs text-on-surface-variant mt-3">&copy; 2026 Otterly.</p>
+      </div>
+      <nav class="flex flex-col gap-2 text-sm">
+        <a href="index.html" class="text-on-surface-variant hover:text-primary transition-colors">Home</a>
+        <a href="body-doubling.html" class="text-on-surface-variant hover:text-primary transition-colors">Body-doubling</a>
+        <a href="privacy.html" class="text-on-surface-variant hover:text-primary transition-colors">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
