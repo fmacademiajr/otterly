@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#EDF4F1">
-  <meta name="description" content="Body-doubling for ADHD brains, on your phone. Philippines-first. Launching 2026.">
-  <meta property="og:title" content="Otterly. Body-doubling for ADHD brains">
-  <meta property="og:description" content="The app that sits with you while you start hard tasks. Philippines-first. Launching 2026.">
+  <meta name="description" content="Type the task you have been avoiding. Otterly shrinks it into a step small enough to start. Philippines-first. Launching 2026.">
+  <meta property="og:title" content="Otterly. Shrink the task you can't start">
+  <meta property="og:description" content="Type the task you have been avoiding. Otterly shrinks it into a step small enough to start, then sits with you while you do it.">
   <meta property="og:type" content="website">
-  <title>Otterly. Body-doubling for ADHD brains</title>
+  <title>Otterly. Shrink the task you can't start</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
@@ -77,7 +77,7 @@
 <body class="bg-background text-on-surface antialiased font-sans min-h-screen flex flex-col">
   <header class="bg-background/90 backdrop-blur-sm border-b border-outline-variant/30 sticky top-0 z-50">
     <div class="flex justify-between items-center w-full px-5 md:px-6 h-16 max-w-3xl mx-auto">
-      <span class="text-xl font-display font-medium tracking-tight text-primary">Otterly<span class="text-accent">.</span></span>
+      <a href="/" class="text-xl font-display font-medium tracking-tight text-primary">Otterly<span class="text-accent">.</span></a>
       <a href="#waitlist" class="text-sm font-medium text-on-primary bg-primary hover:bg-primary-container transition-colors px-4 py-2 rounded-full hidden md:inline-block">Join waitlist</a>
     </div>
   </header>
@@ -87,8 +87,8 @@
       <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-10 items-center">
         <div class="flex flex-col gap-6">
           <p class="fade-up text-sm font-medium text-primary tracking-wide">What's one thing you've been avoiding?</p>
-          <h1 class="fade-up fade-up-1 font-display text-hero-mobile md:text-hero text-on-surface max-w-2xl">Body-doubling for ADHD brains, on your phone.</h1>
-          <p class="fade-up fade-up-2 text-lg text-on-surface-variant max-w-xl leading-relaxed">Otterly sits with you while you start the hard task. Quiet company, no camera, no judgment. Philippines-first. Launching 2026.</p>
+          <h1 class="fade-up fade-up-1 font-display text-hero-mobile md:text-hero text-on-surface max-w-2xl">Too big to start. So Otterly makes it smaller.</h1>
+          <p class="fade-up fade-up-2 text-lg text-on-surface-variant max-w-xl leading-relaxed">Type the task you've been avoiding. Otterly shrinks it into a step small enough to start today, then quietly sits with you while you do it. Built for ADHD brains. Philippines-first. Launching 2026.</p>
           <form id="waitlist" class="fade-up fade-up-3 flex flex-col sm:flex-row gap-3 max-w-md mt-2">
             <label for="email" class="sr-only">Email address</label>
             <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" class="flex-grow border border-outline-variant bg-background rounded-lg px-4 py-3 text-base text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
@@ -102,33 +102,41 @@
             poster="videos/demo-poster.png"
             class="w-[240px] md:w-[270px] aspect-[9/16] rounded-3xl border border-outline-variant/60 shadow-lg bg-background object-cover"
             autoplay muted loop playsinline
-            aria-label="A 60 second demo of Otterly: the Sit-With-Me room, the task shrinker, and a completed step.">
+            aria-label="A 60 second demo of Otterly: the task shrinker, the Sit-With-Me room, and a completed step.">
           </video>
         </div>
       </div>
     </section>
 
-    <section class="flex flex-col gap-3 max-w-2xl">
-      <h2 class="text-section-header text-outline uppercase">What body-doubling is</h2>
-      <p class="text-base text-on-surface leading-relaxed">Body-doubling is the ADHD trick of having someone in the room while you work. Their presence makes hard tasks easier to start. Otterly puts that companion in your pocket. No camera, no judgment.</p>
+    <section class="flex flex-col gap-5 max-w-3xl">
+      <h2 class="text-section-header text-outline uppercase">You are not lazy</h2>
+      <p class="text-base text-on-surface leading-relaxed max-w-2xl">Laziness feels relaxing. What you feel is the opposite. Researchers describe executive dysfunction as being painfully, exhaustively aware of the unfinished task while unable to cross the gap between intending and starting. The motivation is there. The start is not. That gap has a name, and it is not a character flaw.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-1">
+        <div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 flex flex-col gap-3">
+          <h3 class="font-display text-lg font-medium text-on-surface">The task does not fit in your head</h3>
+          <p class="text-base text-on-surface-variant leading-relaxed">Working memory holds about three to four new things at once. Everyone's does. "Do the taxes" holds twenty. When a task carries more than the mind can hold, the brain reads it as a threat and freezes.</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 flex flex-col gap-3">
+          <h3 class="font-display text-lg font-medium text-on-surface">Avoiding it brings relief</h3>
+          <p class="text-base text-on-surface-variant leading-relaxed">Procrastination research calls it short-term mood repair. The task feels bad. Avoiding it feels better right now. The relief teaches your brain to avoid again, and shame tightens the loop instead of breaking it.</p>
+        </div>
+      </div>
     </section>
 
     <section class="flex flex-col gap-5 max-w-3xl">
-      <h2 class="text-section-header text-outline uppercase">Two things, one app</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 shadow-sm flex flex-col gap-3">
-          <div class="flex items-center gap-3">
-            <span class="breathe inline-block w-3.5 h-3.5 rounded-full bg-primary" aria-hidden="true"></span>
-            <h3 class="font-display text-lg font-medium text-on-surface">Sit-With-Me Room</h3>
-          </div>
-          <p class="text-base text-on-surface-variant leading-relaxed">One tap into a quiet room. A gentle hello, then quiet company while you work. One soft check-in, never more. Stuck on a step? Otterly shrinks it smaller.</p>
-        </div>
-        <div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 shadow-sm flex flex-col gap-3">
-          <h3 class="font-display text-lg font-medium text-on-surface">Task Shrinker</h3>
-          <p class="text-base text-on-surface-variant leading-relaxed">It asks one question: what's one thing you've been avoiding? Type it. Otterly shrinks it into a step small enough to start, then offers to sit with you on it.</p>
-        </div>
+      <h2 class="text-section-header text-outline uppercase">So Otterly shrinks it</h2>
+      <p class="text-base text-on-surface leading-relaxed max-w-2xl">Otterly asks one question: what's one thing you've been avoiding? Type it. Otterly breaks it into steps small enough to hold in your head. "Open the drawer next to the sink" fits. "Clean the kitchen" does not.</p>
+      <p class="text-base text-on-surface leading-relaxed max-w-2xl">Then it shows you one step. Never a list. In a famous grocery-store study, shoppers offered 24 jams bought 3 percent of the time. Offered 6, they bought 30 percent of the time. Fewer options move people. One option moves them most. Your home screen holds a single step and a Start button.</p>
+      <p class="text-base text-on-surface-variant leading-relaxed max-w-2xl">Progress counts in steps done, never in tasks finished. You may never finish "file taxes" in one sitting. You did three real steps today. That is the win Otterly counts.</p>
+    </section>
+
+    <section class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 md:p-8 flex flex-col gap-3 max-w-3xl">
+      <div class="flex items-center gap-3">
+        <span class="breathe inline-block w-3.5 h-3.5 rounded-full bg-primary" aria-hidden="true"></span>
+        <h2 class="font-display text-lg font-medium text-on-surface">Then it sits with you</h2>
       </div>
-      <p class="text-base text-on-surface-variant leading-relaxed max-w-2xl">When you stop, Otterly says what it always says: <span class="font-display text-on-surface">however far you got, you started. That counts.</span></p>
+      <p class="text-base text-on-surface-variant leading-relaxed max-w-2xl">Starting is half of it. For the other half, Otterly has a quiet room. One tap, a gentle hello, then silent company while you work. No camera, no stranger, no judgment. The ADHD community calls it body-doubling.</p>
+      <a href="body-doubling.html" class="text-sm font-semibold text-primary hover:text-primary-container transition-colors">How the Sit-With-Me Room works</a>
     </section>
 
     <section class="flex flex-col gap-5 max-w-3xl">
@@ -152,11 +160,11 @@
 
     <section class="flex flex-col gap-3 max-w-2xl">
       <h2 class="text-section-header text-outline uppercase">What is different</h2>
-      <p class="text-base text-on-surface leading-relaxed">Most body-double apps need a scheduled session with a stranger, video on, US dollar pricing. Otterly is on-demand, silent by default, and priced in pesos. No streaks to break. No shame nudges. One founder making the app he wished existed at 2 AM with a deadline.</p>
+      <p class="text-base text-on-surface leading-relaxed">Task apps hand you a list and a red badge when you fail it. Otterly hands you one small step and quiet company. No streaks to break. No shame nudges. Priced in pesos. One founder making the app he wished existed at 2 AM with a deadline.</p>
     </section>
 
     <section class="flex flex-col items-start gap-4 bg-primary-surface rounded-2xl px-6 py-8 md:px-10 md:py-10 -mx-1">
-      <p class="font-display text-xl md:text-2xl text-on-surface max-w-xl">The next hard task does not have to be started alone.</p>
+      <p class="font-display text-xl md:text-2xl text-on-surface max-w-xl">However far you get, you started. That counts.</p>
       <a href="#waitlist" class="bg-primary text-on-primary text-sm font-semibold px-6 py-3 rounded-lg hover:bg-primary-container transition-colors inline-block">Join the waitlist</a>
     </section>
   </main>
@@ -169,6 +177,10 @@
         <p class="text-sm text-on-surface-variant max-w-md mt-2">Otterly is a wellness companion, not therapy. In crisis in the Philippines? Call the National Center for Mental Health at 1553.</p>
         <p class="text-xs text-on-surface-variant mt-3">&copy; 2026 Otterly.</p>
       </div>
+      <nav class="flex flex-col gap-2 text-sm">
+        <a href="body-doubling.html" class="text-on-surface-variant hover:text-primary transition-colors">Body-doubling</a>
+        <a href="privacy.html" class="text-on-surface-variant hover:text-primary transition-colors">Privacy</a>
+      </nav>
     </div>
   </footer>
 

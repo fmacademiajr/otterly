@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#EDF4F1">
+  <meta name="description" content="Body-doubling is the ADHD practice of working next to someone. Otterly puts that companion in your pocket. No camera, no stranger, no judgment.">
+  <meta property="og:title" content="Otterly. Body-doubling for ADHD brains">
+  <meta property="og:description" content="Body-doubling is the ADHD practice of working next to someone. Otterly puts that companion in your pocket. No camera, no stranger, no judgment.">
+  <meta property="og:type" content="website">
+  <title>Otterly. Body-doubling for ADHD brains</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Calm entrances per DESIGN.md motion rules: gentle fades, ease-out, no bounce. */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; animation: fadeUp 450ms ease-out forwards; }
+    .fade-up-1 { animation-delay: 60ms; }
+    .fade-up-2 { animation-delay: 140ms; }
+    .fade-up-3 { animation-delay: 220ms; }
+    /* The room's breathing pulse. ~4s period, like the app. */
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    .breathe { animation: breathe 4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { animation: none; opacity: 1; }
+      .breathe { animation: none; }
+    }
+  </style>
+  <script>
+    // Palette + type per DESIGN.md (repo root). Calm teal, warm sand accent,
+    // Fraunces display over General Sans body. No purple.
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#5E8B82",
+            "primary-container": "#4E7670",
+            "primary-surface": "#EDF4F1",
+            accent: "#D4A24F",
+            background: "#ffffff",
+            surface: "#FAFAFA",
+            "surface-container-lowest": "#FAFAFA",
+            "surface-container-low": "#F4F4F5",
+            "surface-container": "#F4F4F5",
+            "on-surface": "#18181B",
+            "on-surface-variant": "#52525B",
+            "on-primary": "#ffffff",
+            outline: "#71717A",
+            "outline-variant": "#E4E4E7",
+            error: "#A04848",
+            success: "#3F7D58",
+          },
+          fontFamily: {
+            sans: ["General Sans", "system-ui", "-apple-system", "sans-serif"],
+            display: ["Fraunces", "Georgia", "serif"],
+          },
+          fontSize: {
+            "hero-mobile": ["30px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "500" }],
+            "hero": ["46px", { lineHeight: "1.12", letterSpacing: "-0.015em", fontWeight: "500" }],
+            "section-header": ["12px", { lineHeight: "1.2", letterSpacing: "0.08em", fontWeight: "600" }],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-background text-on-surface antialiased font-sans min-h-screen flex flex-col">
+  <header class="bg-background/90 backdrop-blur-sm border-b border-outline-variant/30 sticky top-0 z-50">
+    <div class="flex justify-between items-center w-full px-5 md:px-6 h-16 max-w-3xl mx-auto">
+      <a href="/" class="text-xl font-display font-medium tracking-tight text-primary">Otterly<span class="text-accent">.</span></a>
+      <a href="#waitlist" class="text-sm font-medium text-on-primary bg-primary hover:bg-primary-container transition-colors px-4 py-2 rounded-full hidden md:inline-block">Join waitlist</a>
+    </div>
+  </header>
+
+  <main class="flex-grow w-full max-w-3xl mx-auto px-5 md:px-6 pt-10 md:pt-16 pb-10 flex flex-col gap-y-16 md:gap-y-20">
+    <section class="bg-primary-surface rounded-2xl px-6 py-10 md:px-10 md:py-14 -mx-1">
+      <div class="flex flex-col gap-6">
+        <p class="fade-up text-sm font-medium text-primary tracking-wide">Sit-With-Me</p>
+        <h1 class="fade-up fade-up-1 font-display text-hero-mobile md:text-hero text-on-surface max-w-2xl">Body-doubling, on your phone.</h1>
+        <p class="fade-up fade-up-2 text-lg text-on-surface-variant max-w-xl leading-relaxed">Body-doubling is the ADHD practice of working with someone else in the room. They do not help. They do not watch. They are just there, and the task gets easier to start. Otterly puts that companion in your pocket.</p>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-3 max-w-2xl">
+      <h2 class="text-section-header text-outline uppercase">What it is</h2>
+      <p class="text-base text-on-surface leading-relaxed">A body double is a person who sits nearby while you do the hard thing. A friend on a video call while you clean. A stranger in a library while you write. Their presence lowers the wall between intending to start and starting. People with ADHD have passed this trick around for decades because it works for them, again and again.</p>
+      <p class="text-base text-on-surface leading-relaxed">Task paralysis is not laziness. Researchers describe it as being painfully aware of the task, wanting to do it, and still not being able to begin. Company changes that state in a way willpower does not.</p>
+    </section>
+
+    <section class="flex flex-col gap-5 max-w-3xl">
+      <h2 class="text-section-header text-outline uppercase">The Sit-With-Me Room</h2>
+      <div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-6 md:p-8 flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <span class="breathe inline-block w-3.5 h-3.5 rounded-full bg-primary" aria-hidden="true"></span>
+          <p class="font-display text-lg font-medium text-on-surface">I'm here.</p>
+        </div>
+        <p class="text-base text-on-surface-variant leading-relaxed">One tap opens a quiet room. A gentle hello, then silent company while you work. Say anything or say nothing. One soft check-in, never more. Stuck on a step? Otterly shrinks it smaller.</p>
+        <p class="text-base text-on-surface-variant leading-relaxed">When you stop, Otterly says what it always says: <span class="font-display text-on-surface">however far you got, you started. That counts.</span></p>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-3 max-w-2xl">
+      <h2 class="text-section-header text-outline uppercase">No camera, no stranger, no schedule</h2>
+      <p class="text-base text-on-surface leading-relaxed">Most body-double services pair you with a stranger on video at a booked time. That works for some people. For many it adds the exact load it should remove: a face to perform for, a slot to keep, US dollar pricing. Otterly is on-demand, silent by default, and priced in pesos. The room is open at 2 AM when the deadline is real.</p>
+    </section>
+
+    <section class="flex flex-col gap-3 max-w-2xl">
+      <h2 class="text-section-header text-outline uppercase">Half of the story</h2>
+      <p class="text-base text-on-surface leading-relaxed">Sitting with you is what Otterly does after you start. Getting you to the start is the other half. Otterly asks what you have been avoiding and shrinks it into a step small enough to begin.</p>
+      <a href="index.html" class="text-sm font-semibold text-primary hover:text-primary-container transition-colors">How the task shrinker works</a>
+    </section>
+
+    <section class="flex flex-col items-start gap-4 bg-primary-surface rounded-2xl px-6 py-8 md:px-10 md:py-10 -mx-1">
+      <p class="font-display text-xl md:text-2xl text-on-surface max-w-xl">The next hard task does not have to be started alone.</p>
+      <form id="waitlist" class="flex flex-col sm:flex-row gap-3 w-full max-w-md">
+        <label for="email" class="sr-only">Email address</label>
+        <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" class="flex-grow border border-outline-variant bg-background rounded-lg px-4 py-3 text-base text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+        <button id="submit" type="submit" class="bg-primary text-on-primary text-sm font-semibold px-6 py-3 rounded-lg hover:bg-primary-container transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-primary-surface whitespace-nowrap">Join the waitlist</button>
+      </form>
+      <p id="status" role="status" aria-live="polite" class="text-sm min-h-[20px]"></p>
+    </section>
+  </main>
+
+  <footer class="bg-background border-t border-outline-variant/50 mt-auto">
+    <div class="w-full px-5 md:px-6 py-10 max-w-3xl mx-auto flex flex-col md:flex-row justify-between items-start gap-6">
+      <div class="flex flex-col gap-2">
+        <span class="text-sm font-bold text-on-surface">Otterly</span>
+        <p class="text-sm text-on-surface-variant max-w-md">Built by Fernando Academia Jr., 16 years in CRM and martech. Manila, Philippines.</p>
+        <p class="text-sm text-on-surface-variant max-w-md mt-2">Otterly is a wellness companion, not therapy. In crisis in the Philippines? Call the National Center for Mental Health at 1553.</p>
+        <p class="text-xs text-on-surface-variant mt-3">&copy; 2026 Otterly.</p>
+      </div>
+      <nav class="flex flex-col gap-2 text-sm">
+        <a href="index.html" class="text-on-surface-variant hover:text-primary transition-colors">Home</a>
+        <a href="privacy.html" class="text-on-surface-variant hover:text-primary transition-colors">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const ENDPOINT = (window.OTTERLY_WAITLIST_ENDPOINT) || "https://otterly-waitlist-api.fernando-856.workers.dev";
+    const form = document.getElementById("waitlist");
+    const btn = document.getElementById("submit");
+    const status = document.getElementById("status");
+    const input = document.getElementById("email");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      status.textContent = "";
+      status.className = "text-sm min-h-[20px]";
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.textContent = "That email looks off. Check it and try again.";
+        status.className = "text-sm min-h-[20px] text-error";
+        return;
+      }
+      btn.disabled = true;
+      btn.classList.add("opacity-50", "cursor-not-allowed");
+      const original = btn.textContent;
+      btn.textContent = "Saving...";
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          status.textContent = data.error || "Could not save right now. Try again in a minute.";
+          status.className = "text-sm min-h-[20px] text-error";
+        } else {
+          status.textContent = "You are on the list.";
+          status.className = "text-sm min-h-[20px] text-success";
+          input.value = "";
+        }
+      } catch (err) {
+        status.textContent = "Network is being uncooperative. Try again in a minute.";
+        status.className = "text-sm min-h-[20px] text-error";
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("opacity-50", "cursor-not-allowed");
+        btn.textContent = original;
+      }
+    });
+  </script>
+</body>
+</html>

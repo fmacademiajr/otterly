@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#EDF4F1">
+  <meta name="description" content="Otterly's privacy policy. What Otterly collects, who receives it, how long it is kept, and how to delete it.">
+  <meta property="og:title" content="Otterly. Privacy policy">
+  <meta property="og:description" content="What Otterly collects, who receives it, how long it is kept, and how to delete it.">
+  <meta property="og:type" content="website">
+  <title>Otterly. Privacy policy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Palette + type per DESIGN.md (repo root). Calm teal, warm sand accent,
+    // Fraunces display over General Sans body. No purple.
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#5E8B82",
+            "primary-container": "#4E7670",
+            "primary-surface": "#EDF4F1",
+            accent: "#D4A24F",
+            background: "#ffffff",
+            surface: "#FAFAFA",
+            "surface-container-lowest": "#FAFAFA",
+            "surface-container-low": "#F4F4F5",
+            "surface-container": "#F4F4F5",
+            "on-surface": "#18181B",
+            "on-surface-variant": "#52525B",
+            "on-primary": "#ffffff",
+            outline: "#71717A",
+            "outline-variant": "#E4E4E7",
+            error: "#A04848",
+            success: "#3F7D58",
+          },
+          fontFamily: {
+            sans: ["General Sans", "system-ui", "-apple-system", "sans-serif"],
+            display: ["Fraunces", "Georgia", "serif"],
+          },
+          fontSize: {
+            "hero-mobile": ["30px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "500" }],
+            "hero": ["46px", { lineHeight: "1.12", letterSpacing: "-0.015em", fontWeight: "500" }],
+            "section-header": ["12px", { lineHeight: "1.2", letterSpacing: "0.08em", fontWeight: "600" }],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-background text-on-surface antialiased font-sans min-h-screen flex flex-col">
+  <header class="bg-background/90 backdrop-blur-sm border-b border-outline-variant/30 sticky top-0 z-50">
+    <div class="flex justify-between items-center w-full px-5 md:px-6 h-16 max-w-3xl mx-auto">
+      <a href="/" class="text-xl font-display font-medium tracking-tight text-primary">Otterly<span class="text-accent">.</span></a>
+      <a href="index.html" class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors">Home</a>
+    </div>
+  </header>
+
+  <main class="flex-grow w-full max-w-3xl mx-auto px-5 md:px-6 pt-10 md:pt-16 pb-16 flex flex-col gap-y-12">
+    <section class="flex flex-col gap-4">
+      <h1 class="font-display text-hero-mobile md:text-hero text-on-surface">Privacy policy</h1>
+      <p class="text-sm text-on-surface-variant">Last updated: 17 July 2026</p>
+      <p class="text-base text-on-surface leading-relaxed max-w-2xl">Otterly helps you start tasks when starting feels impossible. To do that, it handles some of the most private text you will ever type. This page says exactly what happens to it. No hedging.</p>
+    </section>
+
+    <section class="bg-primary-surface rounded-2xl px-6 py-8 md:px-8 -mx-1 flex flex-col gap-3">
+      <h2 class="font-display text-xl font-medium text-on-surface">The short version</h2>
+      <ul class="list-disc pl-5 flex flex-col gap-2 text-base text-on-surface leading-relaxed">
+        <li>Your task text, braindumps and Room messages go to an AI model to be processed. They leave your device.</li>
+        <li>We do not sell your data. We do not run ads. There is no tracking for advertising.</li>
+        <li>You can delete your account and everything in it from inside the app.</li>
+        <li>Otterly is not a therapist and not a medical service.</li>
+      </ul>
+    </section>
+
+    <section class="flex flex-col gap-4 max-w-2xl">
+      <h2 class="font-display text-xl font-medium text-on-surface">What Otterly collects</h2>
+      <p class="text-base text-on-surface leading-relaxed"><strong>When you use the app without signing in.</strong> A device identifier that Otterly generates. It is not your Apple ID and not your phone's serial number. It exists so your tasks stay yours on this device.</p>
+      <p class="text-base text-on-surface leading-relaxed"><strong>When you sign in.</strong> Your email address, your name, and your profile picture from the provider you chose.</p>
+      <p class="text-base text-on-surface leading-relaxed"><strong>What you type or say.</strong> Task titles and notes. Braindump text. Messages you send in the Room. Voice notes you record. The name you set. Your reminder time.</p>
+      <p class="text-base text-on-surface leading-relaxed"><strong>What you do.</strong> Which steps you finish and when. That is what the streak counts.</p>
+      <p class="text-base text-on-surface leading-relaxed"><strong>If you subscribe.</strong> A purchase record and which plan you are on. Otterly never sees your card. Apple handles payment.</p>
+      <p class="text-base text-on-surface leading-relaxed"><strong>If something crashes.</strong> A crash report with your user id attached, so a bug can be traced to a session. Crash reports are configured to exclude personal data.</p>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="font-display text-xl font-medium text-on-surface">Who else receives it</h2>
+      <p class="text-base text-on-surface leading-relaxed max-w-2xl">Otterly is built by one person. Some of it runs on other companies' systems.</p>
+      <div class="overflow-x-auto -mx-1">
+        <table class="w-full text-sm text-left border-collapse min-w-[560px]">
+          <thead>
+            <tr class="border-b border-outline-variant">
+              <th scope="col" class="py-3 pr-4 font-semibold text-on-surface">Who</th>
+              <th scope="col" class="py-3 pr-4 font-semibold text-on-surface">What they receive</th>
+              <th scope="col" class="py-3 font-semibold text-on-surface">Why</th>
+            </tr>
+          </thead>
+          <tbody class="text-on-surface-variant">
+            <tr class="border-b border-outline-variant/50 align-top">
+              <td class="py-3 pr-4 font-semibold text-on-surface">Emergent</td>
+              <td class="py-3 pr-4">Your sign-in details. Everything sent to the AI passes through their key proxy.</td>
+              <td class="py-3">They run the backend and broker the AI calls.</td>
+            </tr>
+            <tr class="border-b border-outline-variant/50 align-top">
+              <td class="py-3 pr-4 font-semibold text-on-surface">Anthropic</td>
+              <td class="py-3 pr-4">Your task titles and notes, your braindump text, and your Room messages.</td>
+              <td class="py-3">Their model breaks tasks into steps and replies in the Room.</td>
+            </tr>
+            <tr class="border-b border-outline-variant/50 align-top">
+              <td class="py-3 pr-4 font-semibold text-on-surface">OpenAI</td>
+              <td class="py-3 pr-4">Voice notes you record.</td>
+              <td class="py-3">Their model turns speech into text.</td>
+            </tr>
+            <tr class="border-b border-outline-variant/50 align-top">
+              <td class="py-3 pr-4 font-semibold text-on-surface">RevenueCat</td>
+              <td class="py-3 pr-4">Your purchase record and your user id.</td>
+              <td class="py-3">They track whether a subscription is active.</td>
+            </tr>
+            <tr class="border-b border-outline-variant/50 align-top">
+              <td class="py-3 pr-4 font-semibold text-on-surface">Apple</td>
+              <td class="py-3 pr-4">Your payment details. Your name and email if you use Sign in with Apple.</td>
+              <td class="py-3">They process payment and sign-in. Otterly never sees your card.</td>
+            </tr>
+            <tr class="border-b border-outline-variant/50 align-top">
+              <td class="py-3 pr-4 font-semibold text-on-surface">Sentry</td>
+              <td class="py-3 pr-4">Crash reports with your user id.</td>
+              <td class="py-3">So crashes get fixed.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-base text-on-surface leading-relaxed max-w-2xl">Anthropic and OpenAI process this text to answer the request. They do not use it to train their models.</p>
+      <p class="text-base text-on-surface leading-relaxed max-w-2xl">Nobody else gets your data. It is not sold, rented, or shared for advertising.</p>
+    </section>
+
+    <section class="flex flex-col gap-4 max-w-2xl">
+      <h2 class="font-display text-xl font-medium text-on-surface">How long it is kept</h2>
+      <p class="text-base text-on-surface leading-relaxed">Your tasks, steps, streak and Room history stay until you delete them or delete your account. Sign-in sessions expire after 7 days. Crash reports follow Sentry's retention.</p>
+      <p class="text-base text-on-surface leading-relaxed">There is no automatic deletion of your content. If you want it gone, delete your account.</p>
+    </section>
+
+    <section class="flex flex-col gap-4 max-w-2xl">
+      <h2 class="font-display text-xl font-medium text-on-surface">Deleting your account</h2>
+      <p class="text-base text-on-surface leading-relaxed">Open Otterly, go to You, and tap Delete account. That removes your tasks, steps, streak, Room history and profile from our database. It cannot be undone.</p>
+      <p class="text-base text-on-surface leading-relaxed">Two things it does not do:</p>
+      <ul class="list-disc pl-5 flex flex-col gap-2 text-base text-on-surface leading-relaxed">
+        <li>It does not cancel a subscription. Manage that in Settings, Apple ID, Subscriptions.</li>
+        <li>If you signed in with Apple, you can also stop sharing your details. Go to Settings, tap your name, then Sign in with Apple, then Otterly.</li>
+      </ul>
+      <p class="text-base text-on-surface leading-relaxed">If you cannot reach the app, email the address below and we will delete it for you.</p>
+    </section>
+
+    <section class="flex flex-col gap-4 max-w-2xl">
+      <h2 class="font-display text-xl font-medium text-on-surface">Crisis resources are not a crisis service</h2>
+      <p class="text-base text-on-surface leading-relaxed">Otterly is a companion, not a therapist. It does not diagnose, treat, or give medical advice.</p>
+      <p class="text-base text-on-surface leading-relaxed">Otterly shows crisis phone numbers when it detects certain words, and lists them on a page you can open any time. Those numbers belong to independent organisations. Otterly does not operate them, cannot guarantee they will answer, and does not contact anyone on your behalf.</p>
+      <p class="text-base text-on-surface leading-relaxed">Detection is a keyword check. It will miss things. Never rely on Otterly to notice that you are in danger.</p>
+      <p class="text-base text-on-surface leading-relaxed">If you are in immediate danger, call your local emergency number.</p>
+    </section>
+
+    <section class="flex flex-col gap-4 max-w-2xl">
+      <h2 class="font-display text-xl font-medium text-on-surface">Children</h2>
+      <p class="text-base text-on-surface leading-relaxed">Otterly is not for children under 13 and is not directed at them.</p>
+    </section>
+
+    <section class="flex flex-col gap-4 max-w-2xl">
+      <h2 class="font-display text-xl font-medium text-on-surface">Your rights</h2>
+      <p class="text-base text-on-surface leading-relaxed">You can see your data in the app. You can delete it in the app. If you are in the EU, the UK, or another place with data-protection law, you can also ask for a copy or ask us to correct something. Email the address below.</p>
+    </section>
+
+    <section class="flex flex-col gap-4 max-w-2xl">
+      <h2 class="font-display text-xl font-medium text-on-surface">Changes</h2>
+      <p class="text-base text-on-surface leading-relaxed">If this policy changes in a way that matters, the app will say so before the change takes effect.</p>
+    </section>
+
+    <section class="flex flex-col gap-4 max-w-2xl">
+      <h2 class="font-display text-xl font-medium text-on-surface">Contact</h2>
+      <p class="text-base text-on-surface leading-relaxed"><a href="mailto:support@getotterly.com" class="text-primary hover:text-primary-container transition-colors font-medium">support@getotterly.com</a></p>
+    </section>
+  </main>
+
+  <footer class="bg-background border-t border-outline-variant/50 mt-auto">
+    <div class="w-full px-5 md:px-6 py-10 max-w-3xl mx-auto flex flex-col md:flex-row justify-between items-start gap-6">
+      <div class="flex flex-col gap-2">
+        <span class="text-sm font-bold text-on-surface">Otterly</span>
+        <p class="text-sm text-on-surface-variant max-w-md">Built by Fernando Academia Jr., 16 years in CRM and martech. Manila, Philippines.</p>
+        <p class="text-sm text-on-surface-variant max-w-md mt-2">Otterly is a wellness companion, not therapy. In crisis in the Philippines? Call the National Center for Mental Health at 1553.</p>
+        <p class="text-xs text-on-surface-variant mt-3">&copy; 2026 Otterly.</p>
+      </div>
+      <nav class="flex flex-col gap-2 text-sm">
+        <a href="index.html" class="text-on-surface-variant hover:text-primary transition-colors">Home</a>
+        <a href="body-doubling.html" class="text-on-surface-variant hover:text-primary transition-colors">Body-doubling</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
